@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Human Storm LLC — Capability Statement</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 8.5in;
+    height: 11in;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e8eef5;
+    background: #05070a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.55in 0.65in;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background grid */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,195,247,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,195,247,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Corner marks */
+  .corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: #4fc3f7;
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.5;
+    z-index: 1;
+  }
+  .corner.tl { top: 0.35in; left: 0.35in; border-top-width: 1px; border-left-width: 1px; }
+  .corner.tr { top: 0.35in; right: 0.35in; border-top-width: 1px; border-right-width: 1px; }
+  .corner.bl { bottom: 0.35in; left: 0.35in; border-bottom-width: 1px; border-left-width: 1px; }
+  .corner.br { bottom: 0.35in; right: 0.35in; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 0.2in;
+    border-bottom: 1px solid rgba(79,195,247,0.25);
+    margin-bottom: 0.25in;
+  }
+  .wordmark {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13pt;
+    letter-spacing: 0.35em;
+    font-weight: 500;
+    color: #e8eef5;
+    text-transform: uppercase;
+  }
+  .wordmark .dot { color: #4fc3f7; }
+  .doc-type {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 7pt;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #5a6b7d;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .doc-type strong {
+    color: #4fc3f7;
+    font-weight: 500;
+  }
+
+  /* Title block */
+  .title-block {
+    margin-bottom: 0.22in;
+  }
+  .title-tag {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: #3a4a5c;
+    margin-bottom: 6pt;
+  }
+  .title-main {
+    font-size: 19pt;
+    font-weight: 200;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: #e8eef5;
+    margin-bottom: 6pt;
+  }
+  .title-main .em {
+    font-weight: 500;
+    color: #4fc3f7;
+  }
+  .title-sub {
+    font-size: 8.5pt;
+    font-weight: 300;
+    line-height: 1.55;
+    color: rgba(232,238,245,0.65);
+    max-width: 6.8in;
+  }
+
+  /* Identifiers strip */
+  .identifiers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: 0.22in;
+    border-top: 1px solid rgba(79,195,247,0.2);
+    border-bottom: 1px solid rgba(79,195,247,0.2);
+  }
+  .ident {
+    padding: 8pt 10pt;
+    border-right: 1px solid rgba(79,195,247,0.1);
+  }
+  .ident:last-child { border-right: none; }
+  .ident-key {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6pt;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #3a4a5c;
+    margin-bottom: 3pt;
+  }
+  .ident-value {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 8.5pt;
+    color: #4fc3f7;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+  .ident-value.muted {
+    color: rgba(232,238,245,0.75);
+    font-size: 7.5pt;
+  }
+
+  /* Two-column body */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 0.35in;
+    flex: 1;
+  }
+
+  .col-left, .col-right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-mini {
+    margin-bottom: 0.18in;
+  }
+  .section-mini-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6pt;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 6pt;
+    padding-bottom: 3pt;
+    border-bottom: 1px solid rgba(79,195,247,0.15);
+  }
+
+  /* Capability list */
+  .cap-list {
+    list-style: none;
+  }
+  .cap-list li {
+    padding: 5pt 0;
+    font-size: 8pt;
+    line-height: 1.5;
+    color: rgba(232,238,245,0.82);
+    border-bottom: 1px solid rgba(79,195,247,0.06);
+  }
+  .cap-list li:last-child { border-bottom: none; }
+  .cap-list li strong {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: #4fc3f7;
+    letter-spacing: 0.03em;
+    display: block;
+    margin-bottom: 2pt;
+  }
+  .cap-list li span {
+    font-weight: 300;
+    color: rgba(232,238,245,0.6);
+  }
+
+  /* Past performance */
+  .perf-item {
+    padding: 6pt 0;
+    border-bottom: 1px solid rgba(79,195,247,0.06);
+  }
+  .perf-item:last-child { border-bottom: none; }
+  .perf-client {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: #4fc3f7;
+    letter-spacing: 0.03em;
+    margin-bottom: 2pt;
+  }
+  .perf-desc {
+    font-size: 7.5pt;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(232,238,245,0.68);
+  }
+
+  /* Differentiators */
+  .diff-item {
+    padding: 5pt 0;
+    font-size: 7.5pt;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(232,238,245,0.7);
+    border-left: 2px solid rgba(79,195,247,0.3);
+    padding-left: 8pt;
+    margin-bottom: 5pt;
+  }
+  .diff-item strong {
+    color: rgba(232,238,245,0.95);
+    font-weight: 500;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 0.15in;
+    padding-top: 0.12in;
+    border-top: 1px solid rgba(79,195,247,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.15em;
+    color: #5a6b7d;
+  }
+  .contact-block {
+    text-align: left;
+    line-height: 1.7;
+  }
+  .contact-block .name {
+    color: #e8eef5;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    font-size: 7pt;
+  }
+  .contact-block .role {
+    color: #5a6b7d;
+    font-size: 6pt;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .contact-block a {
+    color: #4fc3f7;
+    text-decoration: none;
+  }
+  .footer-meta {
+    text-align: right;
+    line-height: 1.7;
+    color: #3a4a5c;
+  }
+  .footer-meta .label {
+    color: #5a6b7d;
+  }
+
+  /* Watermark / ghost text */
+  .ghost {
+    position: absolute;
+    bottom: 0.32in;
+    left: 0.65in;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 5.5pt;
+    letter-spacing: 0.3em;
+    color: rgba(79,195,247,0.06);
+    text-transform: uppercase;
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="grid"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="content">
+
+    <!-- HEADER -->
+    <header>
+      <div class="wordmark">Human Storm<span class="dot">.</span></div>
+      <div class="doc-type">
+        <strong>Capability Statement</strong><br>
+        Federal Contracting · v1.0<br>
+        2026
+      </div>
+    </header>
+
+    <!-- TITLE -->
+    <div class="title-block">
+      <div class="title-tag">Software Engineering · Systems Architecture · Reliability</div>
+      <h1 class="title-main">
+        Engineering services and <span class="em">protocol-grade systems.</span>
+      </h1>
+      <p class="title-sub">
+        Human Storm LLC is a small business providing software engineering, systems architecture, and reliability services — as well as its own line of protocols and deployed systems. Federal contracting experience with NASA Goddard and the Social Security Administration. Certified Minority Business Enterprise (State of Maryland).
+      </p>
+    </div>
+
+    <!-- IDENTIFIERS -->
+    <div class="identifiers">
+      <div class="ident">
+        <div class="ident-key">UEI</div>
+        <div class="ident-value">UJLUM6F23W61</div>
+      </div>
+      <div class="ident">
+        <div class="ident-key">CAGE</div>
+        <div class="ident-value">85YH8</div>
+      </div>
+      <div class="ident">
+        <div class="ident-key">SAM.gov</div>
+        <div class="ident-value">Active</div>
+      </div>
+      <div class="ident">
+        <div class="ident-key">MD MBE</div>
+        <div class="ident-value muted">#24-491</div>
+      </div>
+    </div>
+
+    <!-- TWO COLUMN BODY -->
+    <div class="body-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="col-left">
+
+        <div class="section-mini">
+          <div class="section-mini-label">Core Competencies</div>
+          <ul class="cap-list">
+            <li>
+              <strong>Software Engineering</strong>
+              <span>Node.js · Python · Java · C++ · C# · JavaScript. Backend services, REST APIs, web applications, cross-platform build tooling.</span>
+            </li>
+            <li>
+              <strong>Systems Architecture</strong>
+              <span>Fault-tolerant infrastructure. Continuity-of-operations planning. Formal protocol design for unreliable environments.</span>
+            </li>
+            <li>
+              <strong>Reliability Engineering</strong>
+              <span>Monitoring, event inference, CI/CD pipelines, and production systems that fail gracefully.</span>
+            </li>
+            <li>
+              <strong>Cryptographic Protocol Design</strong>
+              <span>Hardware-attested signing. Nonce-based challenge-response. Entropy-based verification. Formal protocol specification.</span>
+            </li>
+            <li>
+              <strong>Test Automation &amp; SDET</strong>
+              <span>End-to-end automation architecture. Framework design. TDD adoption. Parallel cross-browser testing.</span>
+            </li>
+            <li>
+              <strong>Distributed Monitoring &amp; Event Inference</strong>
+              <span>Sensor networks. Event detection. Real-time dashboards. Inference under uncertainty.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-mini">
+          <div class="section-mini-label">Differentiators</div>
+          <div class="diff-item"><strong>Physics + CS, applied.</strong> B.S. Physics with peer-reviewed publication in <em>Physical Review E</em>, paired with B.S. Computer Science (Cum Laude).</div>
+          <div class="diff-item"><strong>Solo-built, deployed systems.</strong> ARO-27 designed, implemented, and field-validated by one person, without funding or team.</div>
+          <div class="diff-item"><strong>Protocols authored at specification level.</strong> CDP, RAP BATTLE, TEIP exist as formal specs with schemas, versioning policy, and threat models.</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-right">
+
+        <div class="section-mini">
+          <div class="section-mini-label">Past Performance</div>
+
+          <div class="perf-item">
+            <div class="perf-client">NASA Goddard Space Flight Center</div>
+            <div class="perf-desc">
+              Chief Systems Engineer for Continuity of Operations Planning (COOP). Advised the Software Engineering Division on disaster recovery and mission-essential function alignment. Nagios administration and custom plugin development.
+            </div>
+          </div>
+
+          <div class="perf-item">
+            <div class="perf-client">Social Security Administration — HACPS</div>
+            <div class="perf-desc">
+              Designed and developed an end-to-end test automation framework in Node.js, adopted by the SSA engineering team. Promoted to Test Automation Lead in under three months.
+            </div>
+          </div>
+
+          <div class="perf-item">
+            <div class="perf-client">T. Rowe Price</div>
+            <div class="perf-desc">
+              Sprint MVP Award winner. Built website test automation framework in Node.js, Protractor, and Selenium. Configured Jenkins-based functional testing on every pull request.
+            </div>
+          </div>
+
+          <div class="perf-item">
+            <div class="perf-client">Under Armour</div>
+            <div class="perf-desc">
+              Developed REST API web services in Node.js. Built automated website testing software and an AngularJS test-results dashboard. Led automation engineering team.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="section-mini">
+          <div class="section-mini-label">NAICS Codes</div>
+          <ul class="cap-list">
+            <li style="padding:4pt 0;">
+              <strong>541511</strong>
+              <span>Custom Computer Programming Services</span>
+            </li>
+            <li style="padding:4pt 0;">
+              <strong>541690</strong>
+              <span>Other Scientific and Technical Consulting Services</span>
+            </li>
+            <li style="padding:4pt 0;">
+              <strong>611710</strong>
+              <span>Educational Support Services</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-mini">
+          <div class="section-mini-label">Credentials</div>
+          <div class="perf-item" style="padding:4pt 0;">
+            <div class="perf-desc">
+              <strong style="color:rgba(232,238,245,0.9);font-weight:500;">15+ years</strong> in software engineering and systems architecture.<br>
+              B.S. Physics — University of Maryland, College Park<br>
+              B.S. Computer Science, Cum Laude — Frostburg State University<br>
+              John Mather Nobel Scholar Award (2010)
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="contact-block">
+        <div class="name">Emmanuel Cephas, Jr.</div>
+        <div class="role">Founder &amp; Principal Engineer</div>
+        <a href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a><br>
+        <span>+1.443.768.4642</span>
+      </div>
+      <div class="footer-meta">
+        <span class="label">Human Storm LLC</span><br>
+        <span class="label">Baltimore, MD</span><br>
+        humanstorm.io
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="ghost">— for those who compute, not click —</div>
+
+</div>
+</body>
+</html>

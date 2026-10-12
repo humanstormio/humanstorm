@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Storm — Infrastructure systems for unreliable environments</title>
+<meta name="description" content="Human Storm LLC. Protocols and systems built from physics, cryptography, and control theory. Deployed in the field. Built solo.">
+<!--
+  HUMAN STORM LLC
+  emmanuel.cephas@humanstorm.io
+
+  Protocols:
+    ARO-27 — Adaptive Reliability Oracle (deployed)
+    RAP BATTLE — Recognizable Agency Protocol (prototype)
+    CDP — Controlled Disclosure Protocol (spec)
+    GEO — God-Earth Optimization (spec)
+
+  Announced:
+    TEIP — Temporal Event Inference Protocol
+
+  NAICS: 541511 · 541690 · 611710
+
+  — built solo. no funding. no team. —
+-->
+<style>
+  :root{
+    --bg:#05070a;
+    --fg:#e8eef5;
+    --dim:#5a6b7d;
+    --dimmer:#3a4a5c;
+    --accent:#4fc3f7;
+    --accent-soft:rgba(79,195,247,0.15);
+    --line:rgba(79,195,247,0.22);
+    --ghost:rgba(79,195,247,0.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Every anchor target gets breathing room from the top */
+  section[id], div[id], header[id]{
+    scroll-margin-top:3rem;
+  }
+
+  .grid{
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:80px 80px;
+    opacity:0.07;
+    mask-image:radial-gradient(ellipse at center, black 15%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 15%, transparent 80%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .scanner{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    opacity:0.35;
+    animation:scan 12s linear infinite;
+    pointer-events:none;
+    z-index:1;
+  }
+  @keyframes scan{
+    0%{transform:translateY(-10px);opacity:0;}
+    15%{opacity:0.35;}
+    85%{opacity:0.35;}
+    100%{transform:translateY(100vh);opacity:0;}
+  }
+
+  main{
+    position:relative;
+    z-index:2;
+    max-width:960px;
+    margin:0 auto;
+    padding:0 2rem;
+  }
+
+  /* ─── HEADER ─── */
+  header{
+    padding:7rem 0 4rem;
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 0.2s;
+  }
+  .wordmark{
+    font-size:0.72rem;
+    letter-spacing:0.7em;
+    text-transform:uppercase;
+    color:var(--dim);
+    margin-bottom:2rem;
+  }
+  .thesis{
+    font-size:clamp(1.4rem, 3.4vw, 2.2rem);
+    font-weight:200;
+    line-height:1.35;
+    letter-spacing:-0.015em;
+    max-width:720px;
+    margin:0 auto;
+  }
+  .thesis .em{
+    font-weight:500;
+    color:var(--accent);
+    text-shadow:0 0 40px var(--accent-soft);
+  }
+
+  /* ─── ANCHOR NAV ─── */
+  .anchor-nav{
+    display:flex;
+    justify-content:center;
+    gap:0.5rem 1.75rem;
+    flex-wrap:wrap;
+    margin-top:3rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 0.6s;
+  }
+  .anchor-nav a{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.62rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-decoration:none;
+    padding:0.5rem 0;
+    transition:color 0.4s ease;
+  }
+  .anchor-nav a:hover{
+    color:var(--accent);
+  }
+  .anchor-nav .divider{
+    color:var(--dimmer);
+    opacity:0.4;
+    font-size:0.62rem;
+    padding:0.5rem 0;
+    user-select:none;
+  }
+
+  /* ─── SIGNAL ─── */
+  .signal-wrap{
+    margin:3.5rem auto 5rem;
+    max-width:760px;
+    height:120px;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 1s;
+  }
+  .signal-wrap svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+  .wave-hash{
+    fill:none;
+    stroke:rgba(232,238,245,0.35);
+    stroke-width:0.7;
+    stroke-dasharray:2 4;
+  }
+  .wave-tremor{
+    fill:none;
+    stroke:var(--accent);
+    stroke-width:1;
+    stroke-linecap:round;
+    filter:drop-shadow(0 0 5px rgba(79,195,247,0.45));
+  }
+  .wave-grid{
+    fill:none;
+    stroke:rgba(79,195,247,0.35);
+    stroke-width:0.8;
+  }
+  .signal-caption{
+    text-align:center;
+    font-size:0.62rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-top:1.5rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+
+  /* ─── THROUGH-LINE ─── */
+  .throughline{
+    max-width:680px;
+    margin:0 auto 7rem;
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 1.8s;
+  }
+  .throughline p{
+    font-size:clamp(0.95rem, 1.6vw, 1.1rem);
+    font-weight:300;
+    line-height:2;
+    color:rgba(232,238,245,0.72);
+    margin-bottom:1.5rem;
+    letter-spacing:0.01em;
+  }
+  .throughline p:last-child{
+    margin-bottom:0;
+  }
+  .throughline .punch{
+    color:var(--fg);
+    font-weight:400;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label{
+    font-size:0.6rem;
+    letter-spacing:0.6em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-align:center;
+    margin-bottom:3rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  .section-label span{color:var(--accent);}
+
+  /* ─── WORK ─── */
+    /* ─── WORK ─── */
+  .work{
+    margin-bottom:7rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2.4s;
+  }
+  .card{
+    position:relative;
+    display:block;
+    padding:2.5rem 1.5rem 2.5rem 1.5rem;
+    border-top:1px solid rgba(79,195,247,0.12);
+    text-decoration:none;
+    color:inherit;
+    transition:
+      border-color 0.5s ease,
+      background 0.5s ease,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow:hidden;
+  }
+  /* Left-edge accent bar — grows on hover */
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:var(--accent);
+    transform:scaleY(0);
+    transform-origin:center;
+    transition:transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow:0 0 20px var(--accent-soft);
+  }
+  /* Radial glow that fades in behind the content */
+  .card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+      ellipse at left center,
+      rgba(79,195,247,0.08) 0%,
+      rgba(79,195,247,0.02) 40%,
+      transparent 70%
+    );
+    opacity:0;
+    transition:opacity 0.5s ease;
+    pointer-events:none;
+  }
+  .card:last-of-type{
+    border-bottom:1px solid rgba(79,195,247,0.12);
+  }
+  .card:hover{
+    border-top-color:rgba(79,195,247,0.5);
+    transform:translateX(4px);
+  }
+  .card:hover::before{
+    transform:scaleY(1);
+  }
+  .card:hover::after{
+    opacity:1;
+  }
+  .card-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:2rem;
+    margin-bottom:0.9rem;
+    flex-wrap:wrap;
+  }
+  .card-name{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.95rem;
+    font-weight:400;
+    letter-spacing:0.05em;
+    color:var(--accent);
+    transition:text-shadow 0.5s ease;
+  }
+  .card:hover .card-name{
+    text-shadow:0 0 15px var(--accent-soft);
+  }
+  .card-status{
+    font-size:0.6rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    transition:color 0.5s ease;
+  }
+  .card:hover .card-status{
+    color:rgba(232,238,245,0.6);
+  }
+  .card-status.deployed{
+    color:var(--accent);
+  }
+  .card-line{
+    font-size:clamp(0.9rem, 1.5vw, 1rem);
+    font-weight:300;
+    line-height:1.85;
+    color:rgba(232,238,245,0.72);
+    max-width:720px;
+    letter-spacing:0.01em;
+    transition:color 0.5s ease;
+  }
+  .card:hover .card-line{
+    color:rgba(232,238,245,0.88);
+  }
+  .card-line .em{
+    color:rgba(232,238,245,0.95);
+    font-weight:400;
+  }
+  .see-all{
+    text-align:center;
+    margin-top:3rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+  }
+  .see-all a{
+    color:var(--dim);
+    text-decoration:none;
+    border-bottom:1px solid rgba(90,107,125,0.3);
+    padding-bottom:2px;
+    transition:color 0.4s ease, border-color 0.4s ease;
+  }
+  .see-all a:hover{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+
+  /* ─── CAPABILITIES ─── */
+  .capabilities{
+    margin-bottom:6rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 3s;
+  }
+  .cap-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.5rem 2rem;
+    max-width:760px;
+    margin:0 auto 2.5rem;
+  }
+  .cap-item{
+    text-align:center;
+    font-size:0.85rem;
+    font-weight:300;
+    color:rgba(232,238,245,0.7);
+    letter-spacing:0.02em;
+    padding:1rem 0;
+    border-top:1px solid rgba(79,195,247,0.1);
+  }
+  .cap-pdf{
+    text-align:center;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+  }
+  .cap-pdf a{
+    color:var(--dim);
+    text-decoration:none;
+    border-bottom:1px solid rgba(90,107,125,0.3);
+    padding-bottom:2px;
+    transition:color 0.4s ease, border-color 0.4s ease;
+  }
+  .cap-pdf a:hover{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+
+  /* ─── CREDIBILITY ─── */
+  .credibility{
+    margin-bottom:5rem;
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 3.4s;
+  }
+  .cred-line{
+    font-size:0.78rem;
+    font-weight:300;
+    color:var(--dim);
+    letter-spacing:0.08em;
+    line-height:2.2;
+  }
+  .cred-line .sep{
+    color:var(--dimmer);
+    margin:0 0.6rem;
+  }
+  .cred-line .accent{
+    color:rgba(232,238,245,0.6);
+  }
+
+  /* ─── NAICS ─── */
+  .naics{
+    text-align:center;
+    margin-bottom:5rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.7rem;
+    letter-spacing:0.25em;
+    color:var(--dimmer);
+    opacity:0;
+    animation:fadeUp 2s ease forwards 3.6s;
+  }
+  .naics span{color:rgba(232,238,245,0.45);}
+
+  /* ─── FOUNDER ─── */
+  .founder{
+    max-width:640px;
+    margin:0 auto 5rem;
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 3.8s;
+  }
+  .founder-name{
+    font-size:1rem;
+    font-weight:400;
+    letter-spacing:0.02em;
+    color:var(--fg);
+    margin-bottom:0.4rem;
+  }
+  .founder-title{
+    font-size:0.7rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:1.5rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  .founder-bio{
+    font-size:0.9rem;
+    font-weight:300;
+    line-height:2;
+    color:rgba(232,238,245,0.65);
+    letter-spacing:0.01em;
+    margin-bottom:1.75rem;
+  }
+  .founder-link{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+  }
+  .founder-link a{
+    color:var(--dim);
+    text-decoration:none;
+    border-bottom:1px solid rgba(90,107,125,0.3);
+    padding-bottom:2px;
+    transition:color 0.4s ease, border-color 0.4s ease;
+  }
+  .founder-link a:hover{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact{
+    text-align:center;
+    padding:5rem 0 4rem;
+    border-top:1px solid rgba(79,195,247,0.12);
+    opacity:0;
+    animation:fadeUp 2s ease forwards 4.2s;
+  }
+  .contact-label{
+    font-size:0.6rem;
+    letter-spacing:0.6em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:1.5rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  .contact-link{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:clamp(0.85rem, 1.6vw, 1rem);
+    letter-spacing:0.08em;
+    color:rgba(232,238,245,0.75);
+    text-decoration:none;
+    transition:color 0.4s ease;
+    display:inline-block;
+  }
+  .contact-link:hover{
+    color:var(--accent);
+    text-shadow:0 0 20px var(--accent-soft);
+  }
+
+  /* ─── FOOTER ─── */
+  footer{
+    text-align:center;
+    padding:3rem 0 4rem;
+    font-size:0.62rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 4.6s;
+  }
+
+  /* ─── GHOST ─── */
+  .ghost{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    opacity:0;
+    animation:ghostFade 5s ease forwards 6s;
+  }
+  .ghost pre{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    line-height:2;
+    color:var(--ghost);
+    letter-spacing:0.08em;
+    text-align:left;
+    white-space:pre;
+    user-select:none;
+    filter:blur(0.4px);
+  }
+  @keyframes ghostFade{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+
+  /* ─── TELL ─── */
+  .tell{
+    position:fixed;
+    bottom:1rem;
+    right:1rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.55rem;
+    letter-spacing:0.3em;
+    color:rgba(90,107,125,0.4);
+    text-transform:uppercase;
+    user-select:text;
+    z-index:10;
+    transition:color 0.6s ease;
+    cursor:default;
+  }
+  .tell:hover{
+    color:rgba(79,195,247,0.7);
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(12px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  @media (max-width:700px){
+    main{padding:0 1.25rem;}
+    header{padding:5rem 0 3rem;}
+    .anchor-nav{gap:0.4rem 1.1rem;margin-top:2.25rem;}
+    .anchor-nav a{font-size:0.58rem;letter-spacing:0.25em;}
+    .anchor-nav .divider{display:none;}
+    .signal-wrap{height:90px;margin:3rem auto 3.5rem;}
+    .throughline{margin-bottom:5rem;}
+    .work{margin-bottom:5rem;}
+    .card{padding:2rem 0;}
+    .card-head{flex-direction:column;gap:0.4rem;align-items:flex-start;}
+    .cap-grid{grid-template-columns:repeat(2, 1fr);gap:1rem 1.25rem;}
+    .cap-item{font-size:0.8rem;}
+    .cred-line{font-size:0.72rem;}
+    .cred-line .sep{margin:0 0.3rem;}
+    .founder-bio{font-size:0.85rem;}
+    .ghost pre{font-size:0.48rem;}
+  }
+  @media (max-width:420px){
+    .cap-grid{grid-template-columns:1fr;}
+    .wordmark{letter-spacing:0.4em;font-size:0.65rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid"></div>
+<div class="scanner"></div>
+
+<div class="ghost" aria-hidden="true">
+<pre>
+&gt; HUMAN_STORM :: ONLINE
+
+&gt; ARO-27 — ADAPTIVE RELIABILITY ORACLE [DEPLOYED]
+&gt; RAP BATTLE — RECOGNIZABLE AGENCY PROTOCOL [PROTOTYPE]
+&gt; CDP — CONTROLLED DISCLOSURE PROTOCOL [SPEC]
+&gt; GEO — GOD-EARTH OPTIMIZATION [SPEC]
+
+&gt; BUILT SOLO. NO FUNDING. NO TEAM.
+&gt; PHYSICS. CRYPTOGRAPHY. CONTROL THEORY.
+&gt; EVERY PROTOCOL IS A RESPONSE TO A FAILURE
+&gt; IN THE PHYSICAL WORLD.
+
+&gt; contact: emmanuel.cephas@humanstorm.io
+&gt; naics: 541511 541690 611710
+
+&gt; — for those who compute, not click —
+</pre>
+</div>
+
+<main>
+
+  <header id="top">
+    <div class="wordmark">Human Storm</div>
+    <h1 class="thesis">
+      Systems that survive <span class="em">unreliable environments.</span>
+    </h1>
+
+    <nav class="anchor-nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <span class="divider">·</span>
+      <a href="#capabilities">Capabilities</a>
+      <span class="divider">·</span>
+      <a href="#founder">Founder</a>
+      <span class="divider">·</span>
+      <a href="#contact">Contact</a>
+      <span class="divider">·</span>
+      <a href="#naics-codes">NAICS</a>
+    </nav>
+  </header>
+
+  <div class="signal-wrap" aria-hidden="true">
+    <svg viewBox="0 0 760 120" preserveAspectRatio="none">
+      <path class="wave-grid" id="waveGrid" d=""/>
+      <path class="wave-hash" id="waveHash" d=""/>
+      <path class="wave-tremor" id="waveTremor" d=""/>
+    </svg>
+    <div class="signal-caption">signal // hash // tremor // power grid</div>
+  </div>
+
+  <div class="throughline">
+    <p>Unstable power grids. Lying sensors. Unpredictable environments.</p>
+    <p>Every protocol we build is a response to one of those failures — using physics, cryptography, and control theory to make something that survives the conditions no one else wants to design for.</p>
+    <p class="punch">Some are deployed. Some are specifications. Some are still in the vault.<br>All came from a question: how do you trust a system when nothing about its environment can be trusted?</p>
+  </div>
+
+  <section class="work" id="work">
+
+    <div class="section-label">Selected <span>Work</span></div>
+
+    <a class="card" href="/protocols/aro-27">
+      <div class="card-head">
+        <div class="card-name">ARO-27</div>
+        <div class="card-status deployed">Deployed</div>
+      </div>
+      <div class="card-line">
+        Adaptive Reliability Oracle 27 (ARO-27). Real-time power outage detection using ordinary Android hardware as sensors. Deployed in Ghana. Every reading is <span class="em">cryptographically signed at the hardware level</span>, so the data can't be faked. Cryptographically provable. Using our propietary <span class="em">Temporal Event Inference Protocol</span> (TEIP) to filter erratic signals. Built solo, running live.
+      </div>
+    </a>
+
+    <a class="card" href="/protocols/rap">
+      <div class="card-head">
+        <div class="card-name">RAP BATTLE</div>
+        <div class="card-status">Prototype</div>
+      </div>
+      <div class="card-line">
+        Transaction signing with cryptographic biological provenance. <span class="em">Proof that a real person, not a bot, signed something</span> — using the physics of a living human hand combined with hardware-backed cryptography. Prototype working on consumer hardware.
+      </div>
+    </a>
+
+    <a class="card" href="/protocols/cdp">
+      <div class="card-head">
+        <div class="card-name">CDP</div>
+        <div class="card-status">Specification</div>
+      </div>
+      <div class="card-line">
+        Controlled Disclosure Protocol. A way to prove you authored something, <span class="em">on your own timeline</span>. The content exists, but nobody knows it's yours — until you decide to reveal it. Cryptographically provable. No third party required. RAP BATTLE is built on top of it.
+      </div>
+    </a>
+
+    <a class="card" href="/protocols/geo">
+      <div class="card-head">
+        <div class="card-name">GEO</div>
+        <div class="card-status">Specification</div>
+      </div>
+      <div class="card-line">
+        God-Earth Optimization. A math framework for modeling systems under stress — power grids, data centers, economies, even nations. Describes how the alignment between an actual state and an ideal state produces <span class="em">emergent behavior, including the emergence of price</span>. Programmable. Testable. Built from physics and control theory.
+      </div>
+    </a>
+
+    <div class="see-all">
+      <a href="/protocols">All protocols →</a>
+    </div>
+
+  </section>
+
+  <section class="capabilities" id="capabilities">
+
+    <div class="section-label">Capabilities</div>
+
+    <div class="cap-grid">
+      <div class="cap-item">Systems Architecture</div>
+      <div class="cap-item">Software Engineering</div>
+      <div class="cap-item">Reliability Engineering</div>
+      <div class="cap-item">Cryptographic Protocol Design</div>
+      <div class="cap-item">Software Development Engineer in Test (SDET)</div>
+      <div class="cap-item">Distributed Monitoring &amp; Event Inference</div>
+    </div>
+
+    <div class="cap-pdf">
+      <a href="/capabilities.pdf">Download Capability Statement (PDF) →</a>
+    </div>
+
+  </section>
+
+  <section class="credibility">
+    <div class="cred-line">
+      <span class="accent">15+ years</span>
+      <span class="sep">·</span>
+      NASA Goddard
+      <span class="sep">·</span>
+      Social Security Administration
+      <span class="sep">·</span>
+      T. Rowe Price
+      <span class="sep">·</span>
+      Under Armour
+    </div>
+    <div class="cred-line">
+      Published in <span class="accent">Physical Review E</span>
+      <span class="sep">·</span>
+      John Mather Nobel Scholar
+    </div>
+  </section>
+
+  <div class="naics">
+    NAICS <span id="naics-codes">541511 · 541690 · 611710</span>
+  </div>
+
+  <section class="founder" id="founder">
+
+    <div class="founder-name">Emmanuel Cephas, Jr.</div>
+    <div class="founder-title">Founder &amp; Principal Engineer</div>
+
+    <div class="founder-bio">
+      Over the past 15 years, Emmanuel has built reliability and test automation systems for NASA Goddard, the Social Security Administration, T. Rowe Price, and Under Armour — with a background in physics, computer science, and a peer-reviewed publication in granular flow dynamics.
+      <br><br>
+      His current work sits at the intersection of cryptography, physical infrastructure, and control theory: protocols that have to work when the environment cannot be trusted.
+    </div>
+
+    <div class="founder-link">
+      <a href="/founder">Full resume →</a>
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <div class="contact-label">Contact</div>
+
+    <a class="contact-link" href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
+
+  </section>
+
+  <footer>
+    Human Storm LLC · 2026
+  </footer>
+
+</main>
+
+<div class="tell" title="read the source.">humanstorm.io // v1.0</div>
+
+<script>
+(function(){
+  const waveGrid   = document.getElementById('waveGrid');
+  const waveHash   = document.getElementById('waveHash');
+  const waveTremor = document.getElementById('waveTremor');
+  const W = 760, H = 120, MID = H / 2;
+
+  function grid(t){
+    return (
+      Math.sin(t * 0.35) * 14 +
+      Math.sin(t * 0.9) * 4
+    );
+  }
+
+  function hashNoise(t){
+    const v = Math.sin(t * 14.9898) * 43758.5453;
+    return (v - Math.floor(v)) * 2 - 1;
+  }
+  function hash(t){
+    return hashNoise(t) * 22;
+  }
+
+  function tremor(t){
+    return (
+      Math.sin(t * 0.9) * 5 +
+      Math.sin(t * 2.3) * 2.5 +
+      Math.sin(t * 5.7) * 1.2 +
+      (Math.random() - 0.5) * 1.8
+    );
+  }
+
+  let phase = 0;
+
+  function buildPath(fn, step){
+    let d = '';
+    for(let x = 0; x <= W; x += step){
+      const t = (x / W) * 22 + phase;
+      const y = MID + fn(t);
+      d += (x === 0 ? 'M' : 'L') + x + ',' + y.toFixed(2) + ' ';
+    }
+    return d;
+  }
+
+  function loop(){
+    phase += 0.035;
+    waveGrid.setAttribute('d',   buildPath(grid,   6));
+    waveHash.setAttribute('d',   buildPath(hash,   3));
+    waveTremor.setAttribute('d', buildPath(tremor, 2));
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+
+</body>
+</html>
