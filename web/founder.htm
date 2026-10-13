@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder — Emmanuel Cephas, Jr. · Human Storm</title>
+<meta name="description" content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Software engineering, systems architecture, and reliability work. 15+ years. Baltimore, Maryland.">
+<!--
+  HUMAN STORM LLC — FOUNDER
+  emmanuel.cephas@humanstorm.io
+
+  CHANGE · FREEDOM · OPERATE · RETURN
+
+  "When a problem can't be solved in its current form,
+   change the representation. Find a new shape where
+   the solution becomes visible. Operate there.
+   Then return — with the answer."
+
+  — for those who compute, not click —
+-->
+<style>
+  :root{
+    --bg:#05070a;
+    --fg:#e8eef5;
+    --dim:#5a6b7d;
+    --dimmer:#3a4a5c;
+    --accent:#4fc3f7;
+    --accent-soft:rgba(79,195,247,0.15);
+    --line:rgba(79,195,247,0.22);
+    --ghost:rgba(79,195,247,0.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  section[id], div[id]{ scroll-margin-top:3rem; }
+
+  .grid{
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:80px 80px;
+    opacity:0.07;
+    mask-image:radial-gradient(ellipse at center, black 15%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 15%, transparent 80%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .scanner{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    opacity:0.35;
+    animation:scan 12s linear infinite;
+    pointer-events:none;
+    z-index:1;
+  }
+  @keyframes scan{
+    0%{transform:translateY(-10px);opacity:0;}
+    15%{opacity:0.35;}
+    85%{opacity:0.35;}
+    100%{transform:translateY(100vh);opacity:0;}
+  }
+
+  main{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    margin:0 auto;
+    padding:0 2rem;
+  }
+
+  /* ─── BACK ─── */
+  .back{
+    display:inline-block;
+    margin-top:3rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-decoration:none;
+    transition:color 0.4s ease;
+  }
+  .back:hover{color:var(--accent);}
+
+  /* ─── MOTTO ─── */
+  .motto{
+    text-align:center;
+    padding:4rem 0 3rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 0.2s;
+  }
+  .motto-line{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:clamp(0.7rem, 1.4vw, 0.85rem);
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:rgba(232,238,245,0.55);
+  }
+  .motto-line span{
+    color:var(--accent);
+    text-shadow:0 0 20px var(--accent-soft);
+    margin:0 0.4em;
+  }
+
+  /* ─── PORTRAIT HEADER ─── */
+  .portrait-header{
+    text-align:center;
+    padding:1rem 0 3rem;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards 0.6s;
+  }
+  .portrait-frame{
+    width:180px;
+    height:180px;
+    margin:0 auto 2rem;
+    border-radius:50%;
+    border:1px solid rgba(79,195,247,0.3);
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(79,195,247,0.08), transparent 60%),
+      linear-gradient(135deg, rgba(79,195,247,0.04) 0%, transparent 100%);
+    box-shadow:0 0 40px rgba(79,195,247,0.08);
+  }
+  .portrait-frame::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:50%;
+    background:conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(79,195,247,0.35) 60deg,
+      transparent 120deg,
+      transparent 360deg
+    );
+    animation:portraitSpin 12s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes portraitSpin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+  .portrait-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:relative;
+    z-index:1;
+    border-radius:50%;
+  }
+  /* Placeholder state — shown until a photo is provided */
+  .portrait-placeholder{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.5rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:rgba(79,195,247,0.35);
+    z-index:1;
+  }
+
+  .portrait-name{
+    font-size:clamp(1.6rem, 3.6vw, 2.2rem);
+    font-weight:200;
+    letter-spacing:-0.01em;
+    color:var(--fg);
+    margin-bottom:0.5rem;
+    line-height:1.2;
+  }
+  .portrait-role{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.68rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:0.75rem;
+  }
+  .portrait-location{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.68rem;
+    letter-spacing:0.15em;
+    color:rgba(232,238,245,0.5);
+  }
+
+  /* ─── OPENING QUOTE ─── */
+  .opening-quote{
+    text-align:center;
+    padding:3rem 0 3rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 1.1s;
+  }
+  .opening-quote blockquote{
+    font-size:clamp(1rem, 1.8vw, 1.2rem);
+    font-weight:300;
+    font-style:italic;
+    color:rgba(232,238,245,0.85);
+    letter-spacing:0.01em;
+    line-height:1.7;
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+    padding:0 1.5rem;
+  }
+  .opening-quote blockquote::before,
+  .opening-quote blockquote::after{
+    font-family:Georgia, serif;
+    font-size:1.5em;
+    color:var(--accent);
+    opacity:0.4;
+    position:absolute;
+    line-height:1;
+  }
+  .opening-quote blockquote::before{
+    content:"\201C";
+    left:0;
+    top:-0.1em;
+  }
+  .opening-quote blockquote::after{
+    content:"\201D";
+    right:0;
+    bottom:-0.4em;
+  }
+
+  /* ─── BIO ─── */
+  .bio{
+    padding:1rem 0 2rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 1.5s;
+  }
+  .bio p{
+    font-size:clamp(0.95rem, 1.5vw, 1.05rem);
+    font-weight:300;
+    line-height:2;
+    color:rgba(232,238,245,0.72);
+    letter-spacing:0.01em;
+    margin-bottom:1.75rem;
+  }
+  .bio p:last-child{ margin-bottom:0; }
+  .bio p .em{
+    color:rgba(232,238,245,0.95);
+    font-weight:400;
+  }
+
+  /* Pull-quote mid-bio */
+  .bio .method{
+    margin:2.5rem 0;
+    padding:2rem 0;
+    border-top:1px solid rgba(79,195,247,0.15);
+    border-bottom:1px solid rgba(79,195,247,0.15);
+    text-align:center;
+  }
+  .bio .method blockquote{
+    font-size:clamp(0.95rem, 1.6vw, 1.1rem);
+    font-weight:300;
+    font-style:italic;
+    color:rgba(232,238,245,0.88);
+    line-height:1.9;
+    letter-spacing:0.02em;
+    max-width:560px;
+    margin:0 auto;
+  }
+
+  /* ─── FIELDS ─── */
+  .fields{
+    padding:3rem 0 3rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2s;
+  }
+  .section-label{
+    font-size:0.6rem;
+    letter-spacing:0.6em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-align:center;
+    margin-bottom:2.5rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  .section-label span{ color:var(--accent); }
+
+  .fields-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0.6rem 1.5rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .fields-item{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.78rem;
+    font-weight:400;
+    color:rgba(232,238,245,0.7);
+    padding:0.85rem 0;
+    border-top:1px solid rgba(79,195,247,0.1);
+    letter-spacing:0.02em;
+  }
+  .fields-item:nth-last-of-type(-n+2){
+    border-bottom:1px solid rgba(79,195,247,0.1);
+  }
+
+  /* ─── CREDENTIALS ─── */
+  .credentials{
+    padding:3rem 0 4rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2.4s;
+  }
+  .cred-list{
+    list-style:none;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .cred-list li{
+    font-size:0.85rem;
+    font-weight:300;
+    line-height:1.7;
+    color:rgba(232,238,245,0.7);
+    padding:1rem 0;
+    border-bottom:1px solid rgba(79,195,247,0.08);
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+  }
+  .cred-list li:last-child{ border-bottom:none; }
+  .cred-list li .cred-mark{
+    color:var(--accent);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.7rem;
+    padding-top:0.15em;
+    min-width:14px;
+    opacity:0.6;
+  }
+  .cred-list li .cred-text{
+    flex:1;
+  }
+  .cred-list li .cred-text strong{
+    color:rgba(232,238,245,0.9);
+    font-weight:500;
+  }
+  .cred-list li .cred-text .dim{
+    color:rgba(232,238,245,0.45);
+  }
+
+  /* ─── CV LINK ─── */
+  .cv-link{
+    text-align:center;
+    padding:2rem 0 3rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2.8s;
+  }
+  .cv-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:1.25rem;
+  }
+  .cv-anchor{
+    display:inline-block;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    color:var(--dim);
+    text-decoration:none;
+    padding:0.9rem 1.75rem;
+    border:1px solid rgba(79,195,247,0.25);
+    transition:all 0.4s ease;
+  }
+  .cv-anchor:hover{
+    color:var(--accent);
+    border-color:var(--accent);
+    box-shadow:0 0 30px rgba(79,195,247,0.15);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact{
+    text-align:center;
+    padding:4rem 0 4rem;
+    border-top:1px solid rgba(79,195,247,0.12);
+    opacity:0;
+    animation:fadeUp 2s ease forwards 3.2s;
+  }
+  .contact-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.6em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:1.75rem;
+  }
+  .contact-line{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    margin:0.5rem 0;
+  }
+  .contact-line a{
+    color:rgba(232,238,245,0.75);
+    text-decoration:none;
+    transition:color 0.4s ease;
+  }
+  .contact-line a:hover{
+    color:var(--accent);
+    text-shadow:0 0 20px var(--accent-soft);
+  }
+
+  /* ─── FOOTER ─── */
+  footer{
+    text-align:center;
+    padding:3rem 0 4rem;
+    font-size:0.62rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  footer a{
+    color:var(--dimmer);
+    text-decoration:none;
+    transition:color 0.4s ease;
+  }
+  footer a:hover{ color:var(--accent); }
+
+  /* ─── GHOST ─── */
+  .ghost{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    opacity:0;
+    animation:ghostFade 5s ease forwards 5s;
+  }
+  .ghost pre{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    line-height:2;
+    color:var(--ghost);
+    letter-spacing:0.08em;
+    text-align:left;
+    white-space:pre;
+    user-select:none;
+    filter:blur(0.4px);
+  }
+  @keyframes ghostFade{from{opacity:0;}to{opacity:1;}}
+
+  /* ─── TELL ─── */
+  .tell{
+    position:fixed;
+    bottom:1rem;
+    right:1rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.55rem;
+    letter-spacing:0.3em;
+    color:rgba(90,107,125,0.4);
+    text-transform:uppercase;
+    user-select:text;
+    z-index:10;
+    transition:color 0.6s ease;
+    cursor:default;
+  }
+  .tell:hover{ color:rgba(79,195,247,0.7); }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(12px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  @media (max-width:640px){
+    main{padding:0 1.25rem;}
+    .motto{padding:3rem 0 2rem;}
+    .motto-line{letter-spacing:0.3em;font-size:0.6rem;}
+    .motto-line span{margin:0 0.2em;}
+    .portrait-frame{width:140px;height:140px;}
+    .fields-grid{grid-template-columns:1fr;gap:0;}
+    .cred-list li{font-size:0.8rem;}
+    .ghost pre{font-size:0.48rem;}
+    .back{margin-top:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid"></div>
+<div class="scanner"></div>
+
+<div class="ghost" aria-hidden="true">
+<pre>
+&gt; HUMAN_STORM :: FOUNDER
+
+&gt; CHANGE. FREEDOM. OPERATE. RETURN.
+&gt; WHEN A PROBLEM CAN'T BE SOLVED IN ITS CURRENT FORM,
+&gt; CHANGE THE REPRESENTATION. FIND A NEW SHAPE WHERE
+&gt; THE SOLUTION BECOMES VISIBLE. OPERATE THERE.
+&gt; THEN RETURN — WITH THE ANSWER.
+
+&gt; EMMANUEL CEPHAS, JR.
+&gt; BALTIMORE, MARYLAND, USA. US CITIZEN.
+
+&gt; 15+ YEARS. NASA GODDARD. SSA. T. ROWE PRICE. UNDER ARMOUR.
+&gt; PUBLISHED — PHYSICAL REVIEW E.
+&gt; JOHN MATHER NOBEL SCHOLAR.
+
+&gt; contact: emmanuel.cephas@humanstorm.io
+&gt; — for those who compute, not click —
+</pre>
+</div>
+
+<main>
+
+  <a class="back" href="/">← Human Storm</a>
+
+  <!-- ─── MOTTO ─── -->
+  <div class="motto">
+    <div class="motto-line">
+      Change<span>·</span>Freedom<span>·</span>Operate<span>·</span>Return
+    </div>
+  </div>
+
+  <!-- ─── PORTRAIT HEADER ─── -->
+  <div class="portrait-header">
+    <div class="portrait-frame">
+      <!-- Replace this placeholder with your photo:
+           <img src="/founder.jpg" alt="Emmanuel Cephas, Jr.">  -->
+      <div class="portrait-placeholder">photo pending</div>
+    </div>
+    <h1 class="portrait-name">Emmanuel Cephas, Jr.</h1>
+    <div class="portrait-role">Founder &amp; Principal Engineer</div>
+    <div class="portrait-location">Baltimore, Maryland, USA · US Citizen</div>
+  </div>
+
+  <!-- ─── OPENING QUOTE ─── -->
+  <div class="opening-quote">
+    <blockquote>
+      I created my own code to follow.
+    </blockquote>
+  </div>
+
+  <!-- ─── BIO ─── -->
+  <div class="bio">
+
+    <p>
+      Emmanuel Cephas, Jr. is the founder of Human Storm LLC, a software engineering and systems architecture firm based in Baltimore, Maryland. Over fifteen years he has built reliability and test automation systems for NASA Goddard, the Social Security Administration, T. Rowe Price, and Under Armour — with a background in physics and computer science, and a peer-reviewed publication in granular flow dynamics.
+    </p>
+
+    <p>
+      He came of age in Baltimore in a household that could not hold. As a teenager, with nothing but a porch light and his family's single phone line, he engineered a covert communications system — so he could speak with someone he cared about, without anyone in the house knowing. He built it himself, with no tools and no training. At seventeen, he defended himself in court and won freedom for himself and his siblings from an extremely unsafe home. Not long after, he made contact with NASA. The career that followed has since circled back to NASA as a client rather than an employer.
+    </p>
+
+    <div class="method">
+      <blockquote>
+        "When a problem can't be solved in its current form, change the representation. Find a new shape where the solution becomes visible. Operate there. Then return — with the answer."
+      </blockquote>
+    </div>
+
+    <p>
+      He discovered this in mathematics. Then in money. Then in physics. Then in his own life — where freedom, he learned, is just a change of representation.
+    </p>
+
+    <p>
+      His current work sits at the intersection of cryptography, physical infrastructure, and control theory — systems and protocols that have to work when the environment cannot be trusted. Some are deployed. Some are specifications. Some are still in the vault.
+    </p>
+
+    <p>
+      He has spent time in West and East Africa, where parts of his current work are informed and field-validated.
+    </p>
+
+  </div>
+
+  <!-- ─── FIELDS OF PRACTICE ─── -->
+  <section class="fields">
+    <div class="section-label">Fields of <span>Practice</span></div>
+    <div class="fields-grid">
+      <div class="fields-item">Systems Architecture</div>
+      <div class="fields-item">Software Engineering</div>
+      <div class="fields-item">Reliability Engineering</div>
+      <div class="fields-item">Cryptographic Protocol Design</div>
+      <div class="fields-item">Test Automation &amp; SDET</div>
+      <div class="fields-item">Distributed Monitoring &amp; Event Inference</div>
+    </div>
+  </section>
+
+  <!-- ─── CREDENTIALS ─── -->
+  <section class="credentials">
+    <div class="section-label">Credentials</div>
+    <ul class="cred-list">
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>US Citizen</strong> <span class="dim">·</span> Baltimore, Maryland, USA</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>15+ years</strong> in software engineering and systems architecture</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity of Operations Planning (COOP), Software Engineering Division</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>Social Security Administration</strong> — Test Automation Lead, HACPS</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>T. Rowe Price</strong> — Sprint MVP Award, Self Serve Digital Journey</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>Under Armour</strong> — Automation Engineering Team Lead</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>B.S. Physics</strong> — University of Maryland, College Park</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>B.S. Computer Science, Cum Laude</strong> — Frostburg State University</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>Published</strong> — <em>Physical Review E</em> 83:061303, June 2011</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>John Mather Nobel Scholar Award</strong> (2010)</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>National Black Engineer of the Year Award for Student Leadership</strong> (2004)</span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>Certified Minority Business Enterprise</strong> — State of Maryland #24-491</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ─── CV ─── -->
+  <div class="cv-link">
+    <div class="cv-label">Full CV available on request</div>
+    <a class="cv-anchor" href="/resume.pdf">Download full resume →</a>
+  </div>
+
+  <!-- ─── CONTACT ─── -->
+  <section class="contact">
+    <div class="contact-label">Contact</div>
+    <div class="contact-line">
+      <a href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
+    </div>
+    <div class="contact-line">
+      <a href="tel:+14437684642">+1.443.768.4642</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="/">Human Storm LLC · 2026</a>
+  </footer>
+
+</main>
+
+<div class="tell" title="read the source.">humanstorm.io // founder v1.0</div>
+
+</body>
+</html>
