@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Founder — Emmanuel Cephas, Jr. · Human Storm</title>
-<meta name="description" content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Software engineering, systems architecture, and reliability work. 15+ years. Baltimore, Maryland. Available for client, contract, and fractional engagements.">
+<meta name="description" content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Software engineering, systems architecture, and reliability work. 15+ years. Baltimore, Maryland. Open to new work.">
 <!--
   HUMAN STORM LLC — FOUNDER
   emmanuel.cephas@humanstorm.io
@@ -29,6 +29,8 @@
     --line:rgba(79,195,247,0.22);
     --ghost:rgba(79,195,247,0.05);
     --available:#4ade80;
+    --spark:#fbbf24;
+    --spark-soft:rgba(251,191,36,0.45);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -41,7 +43,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  section[id], div[id]{ scroll-margin-top:3rem; }
+  section[id], div[id]{ scroll-margin-top:4rem; }
 
   .grid{
     position:fixed;
@@ -157,12 +159,12 @@
   }
 
   .portrait-name{
-    font-size:clamp(1.5rem, 3.2vw, 2rem);
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
     font-weight:200;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.015em;
     color:var(--fg);
-    margin-bottom:0.4rem;
-    line-height:1.2;
+    margin-bottom:0.5rem;
+    line-height:1.15;
   }
   .portrait-role{
     font-family:"SF Mono",Menlo,Consolas,monospace;
@@ -170,7 +172,7 @@
     letter-spacing:0.4em;
     text-transform:uppercase;
     color:var(--dimmer);
-    margin-bottom:0.5rem;
+    margin-bottom:0.6rem;
   }
   .portrait-location{
     font-family:"SF Mono",Menlo,Consolas,monospace;
@@ -188,6 +190,9 @@
     display:inline-flex;
     align-items:center;
     gap:0.4rem;
+    color:inherit;
+    text-decoration:none;
+    transition:color 0.4s ease, text-shadow 0.4s ease;
   }
   .portrait-location .availability-dot{
     display:inline-block;
@@ -203,24 +208,123 @@
     50% { opacity:0.5; }
   }
 
+  /* ─── TLDR ─── */
+  .tldr{
+    padding:1rem 0 3rem;
+    max-width:640px;
+    margin:0 auto;
+    text-align:left;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 0.5s;
+  }
+  .tldr-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:1.5rem;
+  }
+  .tldr-p{
+    font-size:clamp(1rem, 1.7vw, 1.15rem);
+    font-weight:300;
+    line-height:1.85;
+    color:rgba(232,238,245,0.85);
+    letter-spacing:0.005em;
+    margin-bottom:1rem;
+    padding-left:1.25rem;
+    border-left:2px solid rgba(79,195,247,0.25);
+  }
+  .tldr-p:last-child{ margin-bottom:0; }
+  .tldr-p strong{
+    color:rgba(232,238,245,0.98);
+    font-weight:500;
+  }
+  .tldr-link{
+    color:var(--accent);
+    text-decoration:none;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.9em;
+    letter-spacing:0.05em;
+    border-bottom:1px solid rgba(79,195,247,0.3);
+    padding-bottom:1px;
+    transition:color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
+    white-space:nowrap;
+  }
+  .tldr-link:hover{
+    color:var(--fg);
+    border-bottom-color:var(--fg);
+    text-shadow:0 0 15px var(--accent-soft);
+  }
+
+  /* ─── ANCHOR NAV ─── */
+  .anchor-nav{
+    display:flex;
+    justify-content:center;
+    gap:0.4rem 1.25rem;
+    flex-wrap:wrap;
+    margin:0 auto 4rem;
+    padding:1.25rem 0;
+    border-top:1px solid rgba(79,195,247,0.08);
+    border-bottom:1px solid rgba(79,195,247,0.08);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 0.8s;
+  }
+  .anchor-nav a{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-decoration:none;
+    padding:0.5rem 0;
+    transition:color 0.4s ease, text-shadow 0.4s ease;
+  }
+  .anchor-nav a:hover{
+    color:var(--accent);
+    text-shadow:0 0 12px var(--accent-soft);
+  }
+  .anchor-nav .divider{
+    color:var(--dimmer);
+    opacity:0.4;
+    font-size:0.6rem;
+    padding:0.5rem 0;
+    user-select:none;
+  }
+
   /* ─── MOTTO ─── */
   .motto{
     text-align:center;
-    padding:1.5rem 0 3rem;
+    padding:0 0 3rem;
     opacity:0;
-    animation:fadeUp 1.5s ease forwards 0.5s;
+    animation:fadeUp 1.5s ease forwards 1s;
   }
   .motto-line{
     font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:clamp(0.65rem, 1.2vw, 0.78rem);
-    letter-spacing:0.5em;
+    font-size:clamp(0.7rem, 1.3vw, 0.85rem);
+    letter-spacing:0.4em;
     text-transform:uppercase;
-    color:rgba(232,238,245,0.55);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
   }
-  .motto-line span{
+  .motto-word{
+    display:inline-block;
+    color:rgba(232,238,245,0.55);
+    transition:color 0.4s ease, text-shadow 0.4s ease;
+    cursor:default;
+    padding:0 0.1em;
+  }
+  .motto-word:hover{
+    color:var(--spark);
+    text-shadow:0 0 20px var(--spark-soft);
+  }
+  .motto-dot{
     color:var(--accent);
     text-shadow:0 0 20px var(--accent-soft);
-    margin:0 0.4em;
+    margin:0 0.5em;
+    display:inline-block;
   }
 
   /* ─── OPENING QUOTE ─── */
@@ -230,16 +334,25 @@
     border-top:1px solid rgba(79,195,247,0.1);
     border-bottom:1px solid rgba(79,195,247,0.1);
     opacity:0;
-    animation:fadeUp 2s ease forwards 0.9s;
+    animation:fadeUp 2s ease forwards 1.2s;
   }
   .opening-quote-text{
-    font-size:clamp(1.5rem, 3.4vw, 2.2rem);
-    font-weight:200;
-    letter-spacing:-0.015em;
+    font-size:clamp(1.3rem, 3vw, 1.9rem);
+    font-weight:400;
+    letter-spacing:-0.01em;
     line-height:1.4;
     color:var(--fg);
-    max-width:560px;
+    max-width:600px;
     margin:0 auto 1.25rem;
+  }
+  .opening-quote-text .q-mark{
+    color:inherit;
+    font-weight:400;
+    margin:0 0.05em;
+    font-family:Georgia, "Times New Roman", serif;
+    font-size:1.05em;
+    line-height:0;
+    vertical-align:-0.15em;
   }
   .opening-quote-attrib{
     font-family:"SF Mono",Menlo,Consolas,monospace;
@@ -249,11 +362,11 @@
     color:var(--dimmer);
   }
 
-  /* ─── BIO ─── */
+  /* ─── BIO / ABOUT ─── */
   .bio{
     padding:4rem 0 2rem;
     opacity:0;
-    animation:fadeUp 2s ease forwards 1.4s;
+    animation:fadeUp 2s ease forwards 1.5s;
   }
 
   .bio-block{ margin-bottom:3rem; }
@@ -277,12 +390,11 @@
     margin-bottom:1rem;
   }
   .bio-p:last-child{ margin-bottom:0; }
-  .bio-p .em{
+  .bio-p strong{
     color:rgba(232,238,245,0.98);
-    font-weight:400;
+    font-weight:500;
   }
 
-  /* Payoff stanza — emphasized with accent bar */
   .bio-payoff{
     color:rgba(232,238,245,0.98);
     font-weight:400;
@@ -293,52 +405,38 @@
     margin-bottom:1.5rem;
   }
 
-  /* Fields inline with anchors */
-  .fields-inline{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:0.45rem 0.9rem;
-    font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:0.72rem;
-    letter-spacing:0.02em;
-  }
-  .fields-inline a{
-    color:rgba(232,238,245,0.65);
-    text-decoration:none;
-    border-bottom:1px solid rgba(79,195,247,0.15);
-    padding-bottom:1px;
-    transition:color 0.3s ease, border-color 0.3s ease;
-  }
-  .fields-inline a:hover{
-    color:var(--accent);
-    border-bottom-color:var(--accent);
-  }
-  .fields-inline .dot{
-    color:var(--dimmer);
-  }
-
   /* ─── METHOD BLOCK ─── */
   .method{
-    margin:3rem 0;
+    margin:5rem 0 3rem;
     padding:3rem 2rem;
     border-top:1px solid rgba(79,195,247,0.15);
     border-bottom:1px solid rgba(79,195,247,0.15);
     text-align:center;
     position:relative;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 1.8s;
+  }
+  .method-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    margin-bottom:2rem;
+    display:inline-block;
   }
   .method-text{
-    font-size:clamp(1rem, 1.8vw, 1.2rem);
-    font-weight:300;
-    line-height:1.9;
+    font-size:clamp(1.1rem, 2vw, 1.35rem);
+    font-weight:400;
+    line-height:1.85;
     color:rgba(232,238,245,0.92);
-    letter-spacing:0.01em;
-    max-width:540px;
+    letter-spacing:0.005em;
+    max-width:560px;
     margin:0 auto 2rem;
   }
   .method-text .em{
     color:var(--accent);
-    font-weight:400;
+    font-weight:500;
   }
 
   .audio-btn{
@@ -427,14 +525,148 @@
     50% { height:12px; opacity:1; }
   }
 
+  /* ─── WORK ─── */
+  .work-section{
+    padding:3rem 0 4rem;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2.1s;
+  }
+
+  .work-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.6rem;
+    letter-spacing:0.6em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-align:center;
+    margin-bottom:2.5rem;
+  }
+
+  .fields-inline{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:0.45rem 0.9rem;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.02em;
+    margin-bottom:3rem;
+    text-align:center;
+  }
+  .fields-inline a{
+    color:rgba(232,238,245,0.65);
+    text-decoration:none;
+    border-bottom:1px solid rgba(79,195,247,0.15);
+    padding-bottom:1px;
+    transition:color 0.3s ease, border-color 0.3s ease;
+  }
+  .fields-inline a:hover{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+  .fields-inline .dot{
+    color:var(--dimmer);
+  }
+
+  .cred-list{
+    list-style:none;
+    max-width:620px;
+    margin:0 auto;
+  }
+  .cred-list li{
+    position:relative;
+    font-size:0.85rem;
+    font-weight:300;
+    line-height:1.65;
+    color:rgba(232,238,245,0.72);
+    padding:0.85rem 1rem;
+    border-bottom:1px solid rgba(79,195,247,0.08);
+    display:flex;
+    gap:1rem;
+    align-items:baseline;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.4s ease,
+      border-color 0.4s ease;
+    cursor:default;
+  }
+  .cred-list li::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+      ellipse at left center,
+      rgba(79,195,247,0.07) 0%,
+      rgba(79,195,247,0.02) 40%,
+      transparent 75%
+    );
+    opacity:0;
+    transition:opacity 0.5s ease;
+    pointer-events:none;
+    z-index:0;
+  }
+  .cred-list li:hover{
+    transform:translateX(4px);
+    color:rgba(232,238,245,0.95);
+    border-bottom-color:rgba(79,195,247,0.25);
+  }
+  .cred-list li:hover::after{ opacity:1; }
+  .cred-list li:last-child{ border-bottom:none; }
+
+  .cred-list li .cred-mark{
+    position:relative;
+    z-index:1;
+    color:var(--accent);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.7rem;
+    min-width:14px;
+    opacity:0.55;
+    transition:opacity 0.4s ease, text-shadow 0.4s ease;
+  }
+  .cred-list li:hover .cred-mark{
+    opacity:1;
+    text-shadow:0 0 12px var(--accent-soft);
+  }
+  .cred-list li .cred-text{
+    position:relative;
+    z-index:1;
+    flex:1;
+  }
+  .cred-list li .cred-text strong{
+    color:rgba(232,238,245,0.95);
+    font-weight:500;
+    transition:color 0.4s ease;
+  }
+  .cred-list li:hover .cred-text strong{ color:var(--fg); }
+  .cred-list li .cred-text .dim{
+    color:rgba(232,238,245,0.45);
+    transition:color 0.4s ease;
+  }
+  .cred-list li:hover .cred-text .dim{ color:rgba(232,238,245,0.6); }
+
+  .subsection-label{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.55rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:var(--dimmer);
+    text-align:center;
+    margin:3rem 0 1.5rem;
+  }
+
   /* ─── AVAILABLE FOR ─── */
   .available{
-    margin:3rem 0;
-    padding:2.5rem 2rem;
+    margin:3rem 0 4rem;
+    padding:3rem 2rem;
     border:1px solid rgba(79,195,247,0.2);
     background:linear-gradient(135deg, rgba(79,195,247,0.04), transparent 60%);
     text-align:center;
     position:relative;
+    scroll-margin-top:5rem;
+    overflow:hidden;
+    opacity:0;
+    animation:fadeUp 2s ease forwards 2.4s;
   }
   .available::before{
     content:"";
@@ -445,52 +677,92 @@
     background:var(--accent);
     box-shadow:0 0 12px var(--accent-soft);
   }
+  .available::after{
+    content:"OPEN";
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%, -50%);
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:clamp(6rem, 18vw, 12rem);
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:rgba(79,195,247,0.035);
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+    line-height:1;
+  }
+  .available-inner{
+    position:relative;
+    z-index:1;
+  }
   .available-label{
     font-family:"SF Mono",Menlo,Consolas,monospace;
     font-size:0.6rem;
     letter-spacing:0.5em;
     text-transform:uppercase;
     color:var(--accent);
-    margin-bottom:1.5rem;
+    margin-bottom:1.75rem;
+    display:inline-block;
   }
   .available-list{
     list-style:none;
     display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:0.5rem 0.75rem;
-    margin-bottom:1.5rem;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+    margin-bottom:2rem;
   }
   .available-list li{
+    position:relative;
     font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:0.75rem;
+    font-size:0.78rem;
     letter-spacing:0.05em;
-    color:rgba(232,238,245,0.82);
-    padding:0.5rem 1rem;
+    color:rgba(232,238,245,0.85);
+    padding:0.55rem 1.2rem;
     border:1px solid rgba(79,195,247,0.18);
     background:rgba(79,195,247,0.03);
-    transition:border-color 0.3s ease, color 0.3s ease;
+    overflow:hidden;
+    isolation:isolate;
+    transition:
+      border-color 0.5s ease,
+      color 0.5s ease,
+      box-shadow 0.6s ease,
+      transform 0.4s ease;
+    min-width:280px;
+  }
+  .available-list li::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+      90deg,
+      rgba(79,195,247,0.28) 0%,
+      rgba(79,195,247,0.18) 60%,
+      rgba(79,195,247,0.10) 100%
+    );
+    transform:translateX(-101%);
+    transition:transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+    z-index:-1;
   }
   .available-list li:hover{
-    border-color:rgba(79,195,247,0.4);
+    border-color:rgba(79,195,247,0.5);
     color:var(--fg);
+    box-shadow:
+      0 0 20px rgba(79,195,247,0.14),
+      inset 0 0 14px rgba(79,195,247,0.06);
+    transform:translateY(-1px);
   }
-  .available-note{
-    font-size:0.9rem;
-    font-weight:300;
-    color:rgba(232,238,245,0.68);
-    line-height:1.8;
-    letter-spacing:0.01em;
-    max-width:520px;
-    margin:0 auto 1.5rem;
+  .available-list li:hover::before{
+    transform:translateX(0);
   }
   .available-link{
     font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:0.78rem;
+    font-size:0.85rem;
     letter-spacing:0.1em;
     color:var(--accent);
     text-decoration:none;
-    transition:opacity 0.4s ease;
+    transition:opacity 0.4s ease, text-shadow 0.4s ease;
     display:inline-block;
   }
   .available-link:hover{
@@ -498,72 +770,23 @@
     text-shadow:0 0 20px var(--accent-soft);
   }
 
-  /* ─── CREDENTIALS ─── */
-  .credentials{
+  /* ─── RESUME ─── */
+  .resume-section{
+    text-align:center;
     padding:3rem 0 4rem;
     opacity:0;
-    animation:fadeUp 2s ease forwards 1.9s;
+    animation:fadeUp 2s ease forwards 2.7s;
   }
-  .section-label{
+  .resume-label{
     font-family:"SF Mono",Menlo,Consolas,monospace;
     font-size:0.6rem;
     letter-spacing:0.6em;
     text-transform:uppercase;
     color:var(--dimmer);
-    text-align:center;
-    margin-bottom:2.5rem;
+    margin-bottom:1.5rem;
   }
-  .section-label span{ color:var(--accent); }
-
-  .cred-list{
-    list-style:none;
-    max-width:600px;
-    margin:0 auto;
-  }
-  .cred-list li{
-    font-size:0.85rem;
-    font-weight:300;
-    line-height:1.65;
-    color:rgba(232,238,245,0.72);
-    padding:0.85rem 0;
-    border-bottom:1px solid rgba(79,195,247,0.08);
-    display:flex;
-    gap:1rem;
-    align-items:baseline;
-  }
-  .cred-list li:last-child{ border-bottom:none; }
-  .cred-list li .cred-mark{
-    color:var(--accent);
-    font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:0.7rem;
-    min-width:14px;
-    opacity:0.55;
-  }
-  .cred-list li .cred-text{ flex:1; }
-  .cred-list li .cred-text strong{
-    color:rgba(232,238,245,0.95);
-    font-weight:500;
-  }
-  .cred-list li .cred-text .dim{
-    color:rgba(232,238,245,0.45);
-  }
-
-  /* ─── CV LINK ─── */
-  .cv-link{
-    text-align:center;
-    padding:2rem 0 3rem;
-    opacity:0;
-    animation:fadeUp 2s ease forwards 2.3s;
-  }
-  .cv-label{
-    font-family:"SF Mono",Menlo,Consolas,monospace;
-    font-size:0.6rem;
-    letter-spacing:0.5em;
-    text-transform:uppercase;
-    color:var(--dimmer);
-    margin-bottom:1.25rem;
-  }
-  .cv-anchor{
+  .resume-anchor{
+    position:relative;
     display:inline-block;
     font-family:"SF Mono",Menlo,Consolas,monospace;
     font-size:0.78rem;
@@ -572,12 +795,37 @@
     text-decoration:none;
     padding:0.9rem 1.75rem;
     border:1px solid rgba(79,195,247,0.25);
-    transition:all 0.4s ease;
+    background:transparent;
+    overflow:hidden;
+    isolation:isolate;
+    transition:
+      color 0.5s ease,
+      border-color 0.5s ease,
+      box-shadow 0.6s ease;
   }
-  .cv-anchor:hover{
-    color:var(--accent);
+  .resume-anchor::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+      90deg,
+      rgba(79,195,247,0.28) 0%,
+      rgba(79,195,247,0.18) 60%,
+      rgba(79,195,247,0.10) 100%
+    );
+    transform:translateX(-101%);
+    transition:transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+    z-index:-1;
+  }
+  .resume-anchor:hover{
+    color:var(--fg);
     border-color:var(--accent);
-    box-shadow:0 0 30px rgba(79,195,247,0.15);
+    box-shadow:
+      0 0 30px rgba(79,195,247,0.22),
+      inset 0 0 24px rgba(79,195,247,0.10);
+  }
+  .resume-anchor:hover::before{
+    transform:translateX(0);
   }
 
   /* ─── CONTACT ─── */
@@ -586,7 +834,7 @@
     padding:4rem 0 4rem;
     border-top:1px solid rgba(79,195,247,0.12);
     opacity:0;
-    animation:fadeUp 2s ease forwards 2.7s;
+    animation:fadeUp 2s ease forwards 3s;
   }
   .contact-label{
     font-family:"SF Mono",Menlo,Consolas,monospace;
@@ -605,7 +853,7 @@
   .contact-line a{
     color:rgba(232,238,245,0.75);
     text-decoration:none;
-    transition:color 0.4s ease;
+    transition:color 0.4s ease, text-shadow 0.4s ease;
   }
   .contact-line a:hover{
     color:var(--accent);
@@ -673,26 +921,74 @@
     to{opacity:1;transform:translateY(0);}
   }
 
+  /* ─── LABEL & CONTEXT HOVER ─── */
+  .tldr-label,
+  .bio-label,
+  .section-label,
+  .cv-label,
+  .resume-label,
+  .available-label,
+  .contact-label,
+  .method-label,
+  .work-label,
+  .subsection-label,
+  .portrait-role,
+  .portrait-location {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+    cursor: default;
+  }
+
+  .tldr-label:hover,
+  .bio-label:hover,
+  .section-label:hover,
+  .cv-label:hover,
+  .resume-label:hover,
+  .available-label:hover,
+  .contact-label:hover,
+  .method-label:hover,
+  .work-label:hover,
+  .subsection-label:hover,
+  .portrait-role:hover,
+  .portrait-location:hover {
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent-soft);
+  }
+
+  .portrait-location .availability:hover{
+    color: var(--fg);
+    text-shadow: 0 0 15px var(--accent-soft);
+  }
+
   @media (max-width:640px){
     main{padding:0 1.25rem;}
     .portrait-frame{width:130px;height:130px;}
-    .opening-quote-text{font-size:1.35rem;}
-    .method{padding:2rem 1rem;}
+    .opening-quote-text{font-size:1.2rem;}
+    .tldr{padding:0.5rem 0 2.5rem;}
+    .tldr-p{padding-left:1rem;}
+    .anchor-nav{gap:0.3rem 0.9rem;padding:1rem 0;margin-bottom:3rem;}
+    .anchor-nav a{font-size:0.55rem;letter-spacing:0.22em;}
+    .anchor-nav .divider{display:none;}
+    .method{padding:2rem 1rem;margin:4rem 0 2rem;}
+    .method-text{font-size:1.05rem;}
     .bio-block{margin-bottom:2.25rem;}
     .fields-inline{font-size:0.68rem;}
     .available{padding:2rem 1rem;}
-    .available-list{flex-direction:column;gap:0.5rem;}
-    .available-list li{width:100%;}
+    .available-list li{min-width:0;width:100%;font-size:0.72rem;}
+    .available::after{font-size:5rem;}
     .ghost pre{font-size:0.48rem;}
     .back{margin-top:2rem;}
     .audio-btn{font-size:0.58rem;padding:0.65rem 1rem;letter-spacing:0.28em;}
     .bio-payoff{padding-left:1rem;}
+    .cred-list li{padding:0.75rem 0.75rem;}
+    .subsection-label{margin:2rem 0 1rem;}
   }
 
   @media (prefers-reduced-motion: reduce){
     .portrait-frame::before,
     .audio-wave span,
     .portrait-location .availability-dot{ animation:none; }
+    .resume-anchor::before,
+    .available-list li::before{ transition:none; }
   }
 
   /* ─── PRINT ─── */
@@ -706,10 +1002,14 @@
       --accent-soft:rgba(10,110,163,0.06);
       --line:rgba(10,110,163,0.15);
       --available:#0a6ea3;
+      --spark:#a16207;
     }
     html, body { background:#fff; color:#0a0a0a; }
-    .grid, .scanner, .ghost, .tell, .back,
-    .portrait-frame::before, .audio-btn, .audio-wave { display:none !important; }
+    .grid, .scanner, .ghost, .tell, .back, .anchor-nav,
+    .portrait-frame::before, .audio-btn, .audio-wave,
+    .available::after,
+    .available-list li::before,
+    .resume-anchor::before { display:none !important; }
     * {
       opacity:1 !important;
       animation:none !important;
@@ -721,14 +1021,17 @@
     main { max-width:100%; padding:0; margin:0; }
     .portrait-frame { border-color:#ccc; background:#f5f5f5; }
     .opening-quote, .method, .available { border-color:#ccc; }
+    .tldr-p { border-left:2px solid #0a6ea3; }
     .cred-list li, .contact { border-color:#ddd; }
     .available-list li { border-color:#ccc; background:transparent; }
     .bio-payoff { border-left:2px solid #0a6ea3; }
+    .motto-word { color:#0a0a0a !important; }
+    .motto-dot { color:#0a6ea3 !important; }
     a[href^="mailto:"]::after { content:" (" attr(href) ")"; font-size:0.85em; color:#555; }
     a[href^="tel:"]::after { content:" (" attr(href) ")"; font-size:0.85em; color:#555; }
-    a[href^="/"]::after, a[href^="http"]::after { content:" (humanstorm.io" attr(href) ")"; font-size:0.85em; color:#555; }
+    a[href^="/"]::after, a[href^="#"]::after, a[href^="http"]::after { content:" (humanstorm.io" attr(href) ")"; font-size:0.85em; color:#555; }
     @page { size:letter; margin:0.75in; }
-    .bio-block, .cred-list li, section, .available { break-inside: avoid; page-break-inside: avoid; }
+    .bio-block, .cred-list li, section, .available, .tldr { break-inside: avoid; page-break-inside: avoid; }
     h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
   }
 </style>
@@ -755,6 +1058,8 @@
 &gt; 15+ YEARS. NASA GODDARD. SSA. T. ROWE PRICE. UNDER ARMOUR.
 &gt; PUBLISHED — PHYSICAL REVIEW E.
 &gt; JOHN MATHER NOBEL SCHOLAR.
+&gt; UNDERGRADUATE RESEARCH UNDER DR. SYLVESTER JAMES GATES, JR.
+&gt; INVITED TO THE WHITE HOUSE — CHAMPIONS OF CHANGE.
 
 &gt; contact: emmanuel.cephas@humanstorm.io
 &gt; — for those who compute, not click —
@@ -765,6 +1070,7 @@
 
   <a class="back" href="/">← Human Storm</a>
 
+  <!-- ─── PORTRAIT HEADER ─── -->
   <div class="portrait-header">
     <div class="portrait-frame">
       <!-- Replace placeholder with:
@@ -778,33 +1084,70 @@
       <span class="sep">·</span>
       <span>US Citizen</span>
       <span class="sep">·</span>
-      <span class="availability">
+      <a href="#available" class="availability">
         <span class="availability-dot"></span>
         <span>Available for work</span>
-      </span>
+      </a>
     </div>
   </div>
 
-  <div class="motto">
+  <!-- ─── TLDR ─── -->
+  <div class="tldr">
+    <div class="tldr-label">TLDR</div>
+    <p class="tldr-p">
+      As a teenager, with <strong>no training</strong>, I built a <strong>covert communication protocol</strong> using a porch light and my family's shared phone line — just to talk to someone I cared about.
+    </p>
+    <p class="tldr-p">
+      Now: <strong>15+ years of engineering</strong> across <strong>NASA Goddard</strong>, the <strong>Social Security Administration</strong>, <strong>T. Rowe Price</strong>, and <strong>Under Armour</strong>. Founder of Human Storm LLC. Open to new work. <a class="tldr-link" href="#resume">Résumé →</a>
+    </p>
+  </div>
+
+  <!-- ─── ANCHOR NAV ─── -->
+  <nav class="anchor-nav" aria-label="Sections">
+    <a href="#motto">Motto</a>
+    <span class="divider">·</span>
+    <a href="#method">Method</a>
+    <span class="divider">·</span>
+    <a href="#work">Work</a>
+    <span class="divider">·</span>
+    <a href="#available">Available</a>
+    <span class="divider">·</span>
+    <a href="#resume">Résumé</a>
+    <span class="divider">·</span>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ─── MOTTO ─── -->
+  <div class="motto" id="motto">
     <div class="motto-line">
-      Change<span>·</span>Freedom<span>·</span>Operate<span>·</span>Return
+      <span class="motto-word">Change</span>
+      <span class="motto-dot">·</span>
+      <span class="motto-word">Freedom</span>
+      <span class="motto-dot">·</span>
+      <span class="motto-word">Operate</span>
+      <span class="motto-dot">·</span>
+      <span class="motto-word">Return</span>
     </div>
   </div>
 
+  <!-- ─── OPENING QUOTE ─── -->
   <div class="opening-quote">
-    <div class="opening-quote-text">I created my own code to follow.</div>
+    <div class="opening-quote-text">
+      <span class="q-mark">“</span>I created my own code to follow.<span class="q-mark">”</span>
+    </div>
     <div class="opening-quote-attrib">E.C.</div>
   </div>
 
+  <!-- ─── ABOUT ─── -->
   <div class="bio">
 
     <div class="bio-block">
       <div class="bio-label">What he does</div>
       <p class="bio-p">
-        Founder of Human Storm LLC, a software engineering and systems architecture firm based in Baltimore, Maryland.
+        Founder of <strong>Human Storm LLC</strong>, a software engineering and systems architecture firm based in Baltimore, Maryland.
       </p>
       <p class="bio-p">
-        Fifteen years building reliability and test automation systems for NASA Goddard, the Social Security Administration, T. Rowe Price, and Under Armour. Physics and computer science background. Peer-reviewed publication in <em>Physical Review E</em>.
+        Fifteen years building reliability and test automation systems for <strong>NASA Goddard</strong>, the <strong>Social Security Administration</strong>, <strong>T. Rowe Price</strong>, and <strong>Under Armour</strong>. Physics and computer science background, with undergraduate research in <strong>supersymmetry</strong> and <strong>M-theory</strong> under Dr. Sylvester James Gates, Jr. Peer-reviewed publication in <em>Physical Review E</em>.
       </p>
     </div>
 
@@ -816,7 +1159,7 @@
       </p>
 
       <p class="bio-p">
-        As a teenager, with nothing but a porch light and his family's single phone line, he engineered a covert communications system.
+        As a teenager, with nothing but a porch light and his family's single phone line, he engineered a <strong>covert communications system</strong>.
       </p>
 
       <p class="bio-p">
@@ -824,145 +1167,159 @@
       </p>
 
       <p class="bio-p bio-payoff">
-        He built it himself. No tools. No training.
+        He built it himself. <strong>No tools. No training.</strong>
       </p>
 
       <p class="bio-p">
-        While still in high school, he made contact with NASA — and persuaded a NASA official to meet him there.
+        While still in high school, he made contact with <strong>NASA</strong> — and persuaded a NASA official to meet him there.
       </p>
 
       <p class="bio-p">
-        At seventeen, he defended himself in court and won freedom for himself and his siblings from an extremely unsafe home.
+        At seventeen, he defended himself in court and <strong>won freedom</strong> for himself and his siblings from an extremely unsafe home.
       </p>
-    </div>
-
-    <div class="method">
-      <div class="method-text">
-        <span class="em">"When a problem can't be solved in its current form, change the representation. Find a new shape where the solution becomes visible. Operate there. Then return — with the answer."</span>
-      </div>
-
-      <button class="audio-btn" id="audioBtn" aria-label="Play mantra in Emmanuel's voice">
-        <span class="audio-icon"></span>
-        <span class="audio-label" id="audioLabel">hear this in my voice</span>
-      </button>
-
-      <div class="audio-wave" id="audioWave" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
-
-      <!-- Replace src with your recording:
-           /mantra.mp3 (or .wav, .m4a)  -->
-      <audio id="mantraAudio" preload="metadata" src="/mantra.mp3"></audio>
     </div>
 
     <div class="bio-block">
       <div class="bio-label">What he's building now</div>
       <p class="bio-p">
-        His current work sits at the intersection of cryptography, physical infrastructure, and control theory — systems and protocols that have to work when the environment cannot be trusted.
+        His current work sits at the intersection of <strong>cryptography</strong>, <strong>physical infrastructure</strong>, and <strong>control theory</strong> — systems that sense their own state, reject noise, and act only when the signal has stabilized. Designed to work when the environment cannot be trusted.
       </p>
       <p class="bio-p">
-        Some are deployed. Some are specifications. Some are still in the vault.
+        Some are <strong>deployed</strong>. Some are <strong>specifications</strong>. Some are still in the vault.
       </p>
-    </div>
-
-    <div class="bio-block">
-      <div class="bio-label">Fields of practice</div>
-      <div class="fields-inline">
-        <a href="/capabilities#areas">Systems Architecture</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Software Engineering</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Reliability Engineering</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Cryptographic Protocol Design</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Test Automation &amp; SDET</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Distributed Monitoring</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Continuity of Operations Planning</a>
-      </div>
-    </div>
-
-    <div class="available">
-      <div class="available-label">Available for</div>
-      <ul class="available-list">
-        <li>Client engagements</li>
-        <li>Technical advisory</li>
-        <li>Full-time roles</li>
-        <li>Part-time roles</li>
-        <li>Fractional roles</li>
-        <li>Contract work</li>
-      </ul>
-      <p class="available-note">
-        Currently accepting work. Direct inquiries to the address below.
-      </p>
-      <a class="available-link" href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
     </div>
 
   </div>
 
-  <section class="credentials">
-    <div class="section-label">Credentials</div>
+  <!-- ─── METHOD ─── -->
+  <div class="method" id="method">
+    <div class="method-label">Method</div>
+    <div class="method-text">
+      <span class="em">"When a problem can't be solved in its current form, change the representation. Find a new shape where the solution becomes visible. Operate there. Then return — with the answer."</span>
+    </div>
+
+    <button class="audio-btn" id="audioBtn" aria-label="Play mantra in Emmanuel's voice">
+      <span class="audio-icon"></span>
+      <span class="audio-label" id="audioLabel">hear this in my voice</span>
+    </button>
+
+    <div class="audio-wave" id="audioWave" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- Replace src with your recording:
+         /mantra.mp3 (or .wav, .m4a)  -->
+    <audio id="mantraAudio" preload="metadata" src="/mantra.mp3"></audio>
+  </div>
+
+  <!-- ─── WORK ─── -->
+  <section class="work-section" id="work">
+    <div class="work-label">Work</div>
+
+    <div class="fields-inline">
+      <a href="/capabilities#areas">Systems Architecture</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Software Engineering</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Reliability Engineering</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Cryptographic Protocol Design</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Test Automation &amp; SDET</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Distributed Monitoring</a>
+      <span class="dot">·</span>
+      <a href="/capabilities#areas">Continuity of Operations Planning</a>
+    </div>
+
+    <div class="subsection-label">Experience</div>
     <ul class="cred-list">
-      <li>
-        <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>US Citizen</strong> <span class="dim">·</span> Baltimore, Maryland, USA</span>
-      </li>
       <li>
         <span class="cred-mark">—</span>
         <span class="cred-text"><strong>15+ years</strong> in software engineering and systems architecture</span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity of Operations Planning (COOP)</span>
+        <span class="cred-text"><strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity of Operations Planning (COOP) <span class="dim">· 2018–2025</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>Social Security Administration</strong> — Test Automation Lead, HACPS</span>
+        <span class="cred-text"><strong>Social Security Administration</strong> — Test Automation Lead, HACPS <span class="dim">· 2018–2020</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>T. Rowe Price</strong> — Sprint MVP Award, Self Serve Digital Journey</span>
+        <span class="cred-text"><strong>T. Rowe Price</strong> — Senior Software Development Engineer in Test <span class="dim">· 2017–2018</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>Under Armour</strong> — Automation Engineering Team Lead</span>
+        <span class="cred-text"><strong>Under Armour</strong> — Automated testing and REST API development <span class="dim">· 2014–2015</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>B.S. Physics</strong> — University of Maryland, College Park</span>
+        <span class="cred-text"><strong>Undergraduate Research</strong> — Supersymmetry and M-theory under Dr. Sylvester James Gates, Jr. <span class="dim">· 2003</span></span>
+      </li>
+    </ul>
+
+    <div class="subsection-label">Credentials</div>
+    <ul class="cred-list">
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>B.S. Physics</strong> — University of Maryland, College Park <span class="dim">· 2007</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>B.S. Computer Science, Cum Laude</strong> — Frostburg State University</span>
+        <span class="cred-text"><strong>B.S. Computer Science, Cum Laude</strong> — Frostburg State University <span class="dim">· 2007</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>Published</strong> — <em>Physical Review E</em> 83:061303, June 2011</span>
+        <span class="cred-text"><strong>Published</strong> — <em>Physical Review E</em> 83:061303 <span class="dim">· June 2011</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>John Mather Nobel Scholar Award</strong> (2010)</span>
+        <span class="cred-text"><strong>Invited to the White House</strong> — <em>Champions of Change</em> event for <strong>Miyagi</strong>, a gesture-based math education platform. <span class="dim">· 2013</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>National Black Engineer of the Year Award for Student Leadership</strong> (2004)</span>
+        <span class="cred-text"><strong>Sprint MVP Award</strong> — T. Rowe Price, Self Serve Digital Journey <span class="dim">· 2017</span></span>
       </li>
       <li>
         <span class="cred-mark">—</span>
-        <span class="cred-text"><strong>Certified Minority Business Enterprise</strong> — State of Maryland #24-491</span>
+        <span class="cred-text"><strong>John Mather Nobel Scholar Award</strong> <span class="dim">· 2010</span></span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>National Black Engineer of the Year Award for Student Leadership</strong> <span class="dim">· 2004</span></span>
+      </li>
+      <li>
+        <span class="cred-mark">—</span>
+        <span class="cred-text"><strong>Certified Minority Business Enterprise</strong> — State of Maryland #24-491 <span class="dim">· active</span></span>
       </li>
     </ul>
   </section>
 
-  <div class="cv-link">
-    <div class="cv-label">Full CV available on request</div>
-    <a class="cv-anchor" href="/resume.pdf">Download full resume →</a>
+  <!-- ─── AVAILABLE FOR ─── -->
+  <div class="available" id="available">
+    <div class="available-inner">
+      <div class="available-label">Available for</div>
+      <ul class="available-list">
+        <li>Full-time, part-time, or fractional roles</li>
+        <li>Client engagements and advisory</li>
+        <li>Contract work</li>
+        <li>Paid pilots — ARO-27, RAP BATTLE, CDP</li>
+      </ul>
+      <a class="available-link" href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
+    </div>
   </div>
 
-  <section class="contact">
+  <!-- ─── RESUME ─── -->
+  <div class="resume-section" id="resume">
+    <div class="resume-label">Full CV available on request</div>
+    <a class="resume-anchor" href="/resume.pdf">Download full résumé →</a>
+  </div>
+
+  <!-- ─── CONTACT ─── -->
+  <section class="contact" id="contact">
     <div class="contact-label">Contact</div>
     <div class="contact-line">
       <a href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
@@ -978,7 +1335,7 @@
 
 </main>
 
-<div class="tell" title="read the source.">humanstorm.io // founder v1.3</div>
+<div class="tell" title="read the source.">humanstorm.io // founder v3.3</div>
 
 <script>
 (function(){
