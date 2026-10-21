@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Founder — Emmanuel Cephas, Jr. · Human Storm</title>
   <meta name="description"
-    content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Systems architecture, aerospace resilience, and <strong>catastrophic-failure prevention</strong>. For environments that <strong>cannot afford to fail</strong>. 15+ years. Baltimore, Maryland. Open to new work.">
+    content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Systems architecture, aerospace resilience, and catastrophic-failure prevention. For environments that cannot afford to fail. 15+ years. Baltimore, Maryland. Open to new work.">
   <!--
   HUMAN STORM LLC — FOUNDER
   emmanuel.cephas@humanstorm.io
 
   CHANGE · FREEDOM · OPERATE · RETURN
-
+F
   "When a problem can't be solved in its current form,
    change the representation. Find a new shape where
    the solution becomes visible. Operate there.
@@ -21,1381 +21,1435 @@
   — for those who compute, not click —
 -->
   <style>
+  :root {
+    --bg: #05070a;
+    --fg: #e8eef5;
+    --dim: #5a6b7d;
+    --dimmer: #3a4a5c;
+    --accent: #4fc3f7;
+    --accent-soft: rgba(79, 195, 247, 0.15);
+    --line: rgba(79, 195, 247, 0.22);
+    --ghost: rgba(79, 195, 247, 0.05);
+    --available: #4ade80;
+    --spark: #fbbf24;
+    --spark-soft: rgba(251, 191, 36, 0.45);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  /* ─── GLOBAL LINK RESET + BASE ─── */
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease, opacity 0.3s ease;
+  }
+
+  a:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.07;
+    mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scanner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.35;
+    animation: scan 12s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    z-index: 3; 
+    mix-blend-mode: screen; 
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-10px); opacity: 0; }
+    15% { opacity: 0.35; }
+    85% { opacity: 0.35; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 3rem;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    text-decoration: none;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  .back:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  /* ─── PORTRAIT HEADER ─── */
+  .portrait-header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards 0.2s;
+  }
+
+  .portrait-frame {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 1.75rem;
+    border-radius: 50%;
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(79, 195, 247, 0.08), transparent 60%),
+      linear-gradient(135deg, rgba(79, 195, 247, 0.04) 0%, transparent 100%);
+    box-shadow: 0 0 40px rgba(79, 195, 247, 0.08);
+  }
+
+  .portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+        transparent 0deg,
+        rgba(79, 195, 247, 0.35) 60deg,
+        transparent 120deg,
+        transparent 360deg);
+    animation: portraitSpin 12s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes portraitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    border-radius: 50%;
+  }
+
+  .portrait-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(79, 195, 247, 0.35);
+    z-index: 1;
+  }
+
+  .portrait-name {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 200;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    margin-bottom: 0.5rem;
+    line-height: 1.15;
+  }
+
+  .portrait-role {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 0.6rem;
+  }
+
+  .portrait-location {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: rgba(232, 238, 245, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .portrait-location .sep {
+    color: var(--dimmer);
+  }
+
+  .portrait-location .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  .portrait-location .availability-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--available);
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    animation: availabilityPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes availabilityPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* ─── TLDR ─── */
+  .tldr {
+    padding: 1rem 0 3rem;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 0.5s;
+  }
+
+  .tldr-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 1.5rem;
+  }
+
+  .tldr-p {
+    font-size: clamp(1rem, 1.7vw, 1.15rem);
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(232, 238, 245, 0.85);
+    letter-spacing: 0.005em;
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgba(79, 195, 247, 0.25);
+  }
+
+  .tldr-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tldr-p strong {
+    color: rgba(232, 238, 245, 0.98);
+    font-weight: 500;
+  }
+
+  /* ─── UNIFIED INLINE LINK (prose) ─── */
+  .bio-link,
+  .bio-p a,
+  .cred-text a,
+  .tldr-link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(79, 195, 247, 0.35);
+    padding-bottom: 1px;
+    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .bio-link:hover,
+  .bio-p a:hover,
+  .cred-text a:hover,
+  .tldr-link:hover {
+    color: var(--fg);
+    border-bottom-color: var(--fg);
+    text-shadow: 0 0 15px var(--accent-soft);
+  }
+
+  .tldr-link {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* ─── ANCHOR NAV ─── */
+  .anchor-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem 1.25rem;
+    flex-wrap: wrap;
+    margin: 0 auto 4rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(79, 195, 247, 0.08);
+    border-bottom: 1px solid rgba(79, 195, 247, 0.08);
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards 0.8s;
+  }
+
+  .anchor-nav a {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  .anchor-nav a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .anchor-nav .divider {
+    color: var(--dimmer);
+    opacity: 0.4;
+    font-size: 0.6rem;
+    padding: 0.5rem 0;
+    user-select: none;
+  }
+
+  /* ─── MOTTO ─── */
+  .motto {
+    text-align: center;
+    padding: 0 0 3rem;
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards 1s;
+  }
+
+  .motto-line {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .motto-word {
+    display: inline-block;
+    color: rgba(232, 238, 245, 0.55);
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+    cursor: default;
+    padding: 0 0.1em;
+  }
+
+  .motto-word:hover {
+    color: var(--spark);
+    text-shadow: 0 0 20px var(--spark-soft);
+  }
+
+  .motto-dot {
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-soft);
+    margin: 0 0.5em;
+    display: inline-block;
+  }
+
+  /* ─── OPENING QUOTE ─── */
+  .opening-quote {
+    text-align: center;
+    padding: 2rem 0 4rem;
+    border-top: 1px solid rgba(79, 195, 247, 0.1);
+    border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 1.2s;
+  }
+
+  .opening-quote-text {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: var(--fg);
+    max-width: 600px;
+    margin: 0 auto 1.25rem;
+  }
+
+  .opening-quote-text .q-mark {
+    color: inherit;
+    font-weight: 400;
+    margin: 0 0.05em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05em;
+    line-height: 0;
+    vertical-align: -0.15em;
+  }
+
+  .opening-quote-attrib {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+  }
+
+  /* ─── BIO / ABOUT ─── */
+  .bio {
+    padding: 4rem 0 2rem;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 1.5s;
+  }
+
+  .bio-block {
+    margin-bottom: 3rem;
+  }
+
+  .bio-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .bio-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 1.25rem;
+  }
+
+  .bio-p {
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(232, 238, 245, 0.78);
+    letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .bio-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .bio-p strong {
+    color: rgba(232, 238, 245, 0.98);
+    font-weight: 500;
+  }
+
+  .bio-payoff {
+    color: rgba(232, 238, 245, 0.98);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── METHOD BLOCK ─── */
+  .method {
+    margin: 5rem 0 3rem;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(79, 195, 247, 0.15);
+    border-bottom: 1px solid rgba(79, 195, 247, 0.15);
+    text-align: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 1.8s;
+  }
+
+  .method-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 2rem;
+    display: inline-block;
+  }
+
+  .method-text {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-weight: 400;
+    line-height: 1.85;
+    color: rgba(232, 238, 245, 0.92);
+    letter-spacing: 0.005em;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+
+  .method-text .em {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: transparent;
+    border: 1px solid rgba(79, 195, 247, 0.25);
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .audio-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 25px rgba(79, 195, 247, 0.15);
+  }
+
+  .audio-btn:focus {
+    outline: none;
+  }
+
+  .audio-icon {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    position: relative;
+    color: currentColor;
+  }
+
+  .audio-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid currentColor;
+    transition: opacity 0.3s ease;
+  }
+
+  .audio-btn.playing .audio-icon::before {
+    opacity: 0;
+  }
+
+  .audio-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 10px;
+    background:
+      linear-gradient(currentColor 0 0) 0 0 / 3px 100% no-repeat,
+      linear-gradient(currentColor 0 0) 5px 0 / 3px 100% no-repeat;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .audio-btn.playing .audio-icon::after {
+    opacity: 1;
+  }
+
+  .audio-wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 1.5rem;
+    opacity: 0;
+    height: 0;
+    transition: opacity 0.4s ease, height 0.4s ease;
+  }
+
+  .audio-wave.visible {
+    opacity: 1;
+    height: 14px;
+  }
+
+  .audio-wave span {
+    display: inline-block;
+    width: 2px;
+    height: 4px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  .audio-wave span:nth-child(1) { animation: pulse 0.9s ease-in-out infinite 0.0s; }
+  .audio-wave span:nth-child(2) { animation: pulse 0.9s ease-in-out infinite 0.15s; }
+  .audio-wave span:nth-child(3) { animation: pulse 0.9s ease-in-out infinite 0.3s; }
+  .audio-wave span:nth-child(4) { animation: pulse 0.9s ease-in-out infinite 0.45s; }
+  .audio-wave span:nth-child(5) { animation: pulse 0.9s ease-in-out infinite 0.3s; }
+  .audio-wave span:nth-child(6) { animation: pulse 0.9s ease-in-out infinite 0.15s; }
+  .audio-wave span:nth-child(7) { animation: pulse 0.9s ease-in-out infinite 0.0s; }
+
+  @keyframes pulse {
+    0%, 100% { height: 4px; opacity: 0.5; }
+    50% { height: 12px; opacity: 1; }
+  }
+
+  /* ─── WORK ─── */
+  .work-section {
+    padding: 3rem 0 4rem;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 2.1s;
+  }
+
+  .work-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .fields-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem 0.9rem;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .fields-inline a {
+    color: rgba(232, 238, 245, 0.65);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(79, 195, 247, 0.15);
+    padding-bottom: 1px;
+    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .fields-inline a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .fields-inline .dot {
+    color: var(--dimmer);
+  }
+
+  .cred-list {
+    list-style: none;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .cred-list li {
+    position: relative;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(232, 238, 245, 0.72);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(79, 195, 247, 0.08);
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.4s ease,
+      border-color 0.4s ease;
+    cursor: default;
+  }
+
+  .cred-list li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at left center,
+        rgba(79, 195, 247, 0.07) 0%,
+        rgba(79, 195, 247, 0.02) 40%,
+        transparent 75%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cred-list li:hover {
+    transform: translateX(4px);
+    color: rgba(232, 238, 245, 0.95);
+    border-bottom-color: rgba(79, 195, 247, 0.25);
+  }
+
+  .cred-list li:hover::after {
+    opacity: 1;
+  }
+
+  .cred-list li:last-child {
+    border-bottom: none;
+  }
+
+  .cred-list li .cred-mark {
+    position: relative;
+    z-index: 1;
+    color: var(--accent);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    min-width: 14px;
+    opacity: 0.55;
+    transition: opacity 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  .cred-list li:hover .cred-mark {
+    opacity: 1;
+    text-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .cred-list li .cred-text {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+  }
+
+  .cred-list li .cred-text strong {
+    color: rgba(232, 238, 245, 0.95);
+    font-weight: 500;
+    transition: color 0.4s ease;
+  }
+
+  .cred-list li:hover .cred-text strong {
+    color: var(--fg);
+  }
+
+  .cred-list li .cred-text .dim {
+    color: rgba(232, 238, 245, 0.45);
+    transition: color 0.4s ease;
+  }
+
+  .cred-list li:hover .cred-text .dim {
+    color: rgba(232, 238, 245, 0.6);
+  }
+
+  .subsection-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    text-align: center;
+    margin: 3rem 0 1.5rem;
+  }
+
+  /* ─── AVAILABLE FOR (v3) ─── */
+  .available {
+    margin: 3rem 0 4rem;
+    padding: 3rem 2rem;
+    border: 1px solid rgba(79, 195, 247, 0.2);
+    background: linear-gradient(135deg, rgba(79, 195, 247, 0.04), transparent 60%);
+    text-align: center;
+    position: relative;
+    scroll-margin-top: 5rem;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 2.4s;
+  }
+
+  .available::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .available::after {
+    content: "OPEN";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(6rem, 18vw, 12rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(79, 195, 247, 0.035);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    line-height: 1;
+  }
+
+  .available-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .available-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    display: inline-block;
+  }
+
+  .available-sub {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(232, 238, 245, 0.45);
+    margin: -0.75rem 0 2rem;
+    text-transform: uppercase;
+  }
+
+  .availability-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 0 auto 2rem;
+    text-align: left;
+    max-width: 900px;
+  }
+
+  .availability-square {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #000;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 20px 20px 18px;
+    min-height: 175px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .availability-square::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .availability-square:hover {
+    border-color: rgba(79, 195, 247, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79, 195, 247, 0.10);
+  }
+
+  .availability-square:hover::before {
+    transform: scaleY(1);
+  }
+
+  .availability-square:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .sq-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+  }
+
+  .sq-index {
+    color: var(--accent);
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+  }
+
+  .availability-square:hover .sq-index {
+    opacity: 1;
+  }
+
+  .sq-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    font-size: 0.5rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    border: 1px solid rgba(79, 195, 247, 0.4);
+    background: rgba(79, 195, 247, 0.06);
+    line-height: 1;
+  }
+
+  .sq-badge { background: var(--spark); color: #0a0a0a; }
+
+  .sq-arrow {
+    margin-left: auto;
+    color: var(--dim);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    opacity: 0.4;
+    transform: translate(0, 0);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  }
+
+  .availability-square:hover .sq-arrow {
+    opacity: 1;
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .availability-square strong {
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: rgba(232, 238, 245, 0.98);
+  }
+
+  .sq-hint {
+    font-size: 0.68rem;
+    line-height: 1.55;
+    color: rgba(232, 238, 245, 0.5);
+    margin-top: auto;
+    transition: color 0.3s ease;
+  }
+
+  .availability-square:hover .sq-hint {
+    color: rgba(232, 238, 245, 0.78);
+  }
+
+ .availability-square.is-pilot .sq-index { color: var(--spark); }
+
+  .available-cta {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 auto 1rem;
+    max-width: 900px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid rgba(79, 195, 247, 0.35);
+    padding: 0.85rem 1.4rem;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .cta-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(79, 195, 247, 0.22) 0%,
+        rgba(79, 195, 247, 0.12) 60%,
+        rgba(79, 195, 247, 0.06) 100%);
+    transform: translateX(-101%);
+    transition: transform 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+    z-index: -1;
+  }
+
+  .cta-btn:hover {
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow:
+      0 0 25px rgba(79, 195, 247, 0.18),
+      inset 0 0 18px rgba(79, 195, 247, 0.08);
+  }
+
+  .cta-btn:hover::before {
+    transform: translateX(0);
+  }
+
+  .cta-btn:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .cta-arrow {
+    color: var(--accent);
+    transition: transform 0.3s ease;
+  }
+
+  .cta-btn:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+
+  .cta-btn-pilot {
+    border-color: rgba(79, 195, 247, 0.55);
+  }
+
+  .cta-star {
+    color: var(--accent);
+    font-size: 0.85em;
+    margin-left: 1px;
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  .available-fineprint {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    color: rgba(232, 238, 245, 0.42);
+    max-width: 560px;
+    margin: 0 auto 1rem;
+    text-align: center;
+  }
+
+  .fineprint-star {
+    color: var(--accent);
+    margin-right: 0.15em;
+  }
+
+  .available-meta {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(232, 238, 245, 0.32);
+    text-align: center;
+    margin: 0;
+  }
+
+  /* ─── RESUME ─── */
+  .resume-section {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 2.7s;
+  }
+
+  .resume-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 1.5rem;
+  }
+
+  .resume-anchor {
+    position: relative;
+    display: inline-block;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-decoration: none;
+    padding: 0.9rem 1.75rem;
+    border: 1px solid rgba(79, 195, 247, 0.25);
+    background: transparent;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 0.5s ease,
+      border-color 0.5s ease,
+      box-shadow 0.6s ease;
+  }
+
+  .resume-anchor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(79, 195, 247, 0.28) 0%,
+        rgba(79, 195, 247, 0.18) 60%,
+        rgba(79, 195, 247, 0.10) 100%);
+    transform: translateX(-101%);
+    transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+    z-index: -1;
+  }
+
+  .resume-anchor:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+    box-shadow:
+      0 0 30px rgba(79, 195, 247, 0.22),
+      inset 0 0 24px rgba(79, 195, 247, 0.10);
+  }
+
+  .resume-anchor:hover::before {
+    transform: translateX(0);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    text-align: center;
+    padding: 4rem 0 4rem;
+    border-top: 1px solid rgba(79, 195, 247, 0.12);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards 3s;
+  }
+
+  .contact-label {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-line {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    margin: 0.5rem 0;
+  }
+
+  .contact-line a {
+    color: rgba(232, 238, 245, 0.75);
+    text-decoration: none;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  .contact-line a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-soft);
+  }
+
+  footer {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  footer a {
+    color: var(--dimmer);
+    text-decoration: none;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+
+  footer a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .ghost {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    animation: ghostFade 5s ease forwards 5s;
+  }
+
+  .ghost pre {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6rem;
+    line-height: 2;
+    color: var(--ghost);
+    letter-spacing: 0.08em;
+    text-align: left;
+    white-space: pre;
+    user-select: none;
+    filter: blur(0.4px);
+  }
+
+  @keyframes ghostFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .tell {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(90, 107, 125, 0.4);
+    text-transform: uppercase;
+    user-select: text;
+    z-index: 10;
+    transition: color 0.6s ease;
+    cursor: default;
+  }
+
+  .tell:hover {
+    color: rgba(79, 195, 247, 0.7);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── LABEL & CONTEXT HOVER ─── */
+  .tldr-label,
+  .bio-label,
+  .section-label,
+  .cv-label,
+  .resume-label,
+  .available-label,
+  .available-sub-label,
+  .contact-label,
+  .method-label,
+  .work-label,
+  .subsection-label,
+  .portrait-role,
+  .portrait-location {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+    cursor: default;
+  }
+
+  .tldr-label:hover,
+  .bio-label:hover,
+  .section-label:hover,
+  .cv-label:hover,
+  .resume-label:hover,
+  .available-label:hover,
+  .available-sub-label:hover,
+  .contact-label:hover,
+  .method-label:hover,
+  .work-label:hover,
+  .subsection-label:hover,
+  .portrait-role:hover,
+  .portrait-location:hover {
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent-soft);
+  }
+
+  .portrait-location .availability:hover {
+    color: var(--fg);
+    text-shadow: 0 0 15px var(--accent-soft);
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 0 1.25rem; }
+    .portrait-frame { width: 130px; height: 130px; }
+    .opening-quote-text { font-size: 1.2rem; }
+    .tldr { padding: 0.5rem 0 2.5rem; }
+    .tldr-p { padding-left: 1rem; }
+    .anchor-nav { gap: 0.3rem 0.9rem; padding: 1rem 0; margin-bottom: 3rem; }
+    .anchor-nav a { font-size: 0.55rem; letter-spacing: 0.22em; }
+    .anchor-nav .divider { display: none; }
+    .method { padding: 2rem 1rem; margin: 4rem 0 2rem; }
+    .method-text { font-size: 1.05rem; }
+    .bio-block { margin-bottom: 2.25rem; }
+    .fields-inline { font-size: 0.68rem; }
+    .available { padding: 2rem 1rem; }
+    .availability-grid { grid-template-columns: 1fr; gap: 10px; }
+    .availability-square { min-height: 0; padding: 18px; gap: 0.6rem; }
+    .available-cta { flex-direction: column; align-items: stretch; }
+    .cta-btn { justify-content: center; }
+    .available-fineprint,
+    .available-meta { font-size: 0.58rem; padding: 0 0.5rem; }
+    .available::after { font-size: 5rem; }
+    .ghost pre { font-size: 0.48rem; }
+    .back { margin-top: 2rem; }
+    .audio-btn { font-size: 0.58rem; padding: 0.65rem 1rem; letter-spacing: 0.28em; }
+    .bio-payoff { padding-left: 1rem; }
+    .cred-list li { padding: 0.75rem 0.75rem; }
+    .subsection-label { margin: 2rem 0 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-frame::before,
+    .audio-wave span,
+    .portrait-location .availability-dot {
+      animation: none;
+    }
+    .resume-anchor::before,
+    .availability-square::before,
+    .cta-btn::before {
+      transition: none;
+    }
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
     :root {
-      --bg: #05070a;
-      --fg: #e8eef5;
-      --dim: #5a6b7d;
-      --dimmer: #3a4a5c;
-      --accent: #4fc3f7;
-      --accent-soft: rgba(79, 195, 247, 0.15);
-      --line: rgba(79, 195, 247, 0.22);
-      --ghost: rgba(79, 195, 247, 0.05);
-      --available: #4ade80;
-      --spark: #fbbf24;
-      --spark-soft: rgba(251, 191, 36, 0.45);
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --dim: #555555;
+      --dimmer: #888888;
+      --accent: #0a6ea3;
+      --accent-soft: rgba(10, 110, 163, 0.06);
+      --line: rgba(10, 110, 163, 0.15);
+      --available: #0a6ea3;
+      --spark: #a16207;
+    }
+
+    html, body {
+      background: #fff;
+      color: #0a0a0a;
+    }
+
+    .grid, .scanner, .ghost, .tell, .back, .anchor-nav,
+    .portrait-frame::before, .audio-btn, .audio-wave,
+    .available::after, .resume-anchor::before,
+    .availability-square::before, .cta-btn::before {
+      display: none !important;
     }
 
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-      position: relative;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    section[id],
-    div[id] {
-      scroll-margin-top: 4rem;
-    }
-
-    .grid {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 80px 80px;
-      opacity: 0.07;
-      mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .scanner {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.35;
-      animation: scan 12s linear infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes scan {
-      0% {
-        transform: translateY(-10px);
-        opacity: 0;
-      }
-
-      15% {
-        opacity: 0.35;
-      }
-
-      85% {
-        opacity: 0.35;
-      }
-
-      100% {
-        transform: translateY(100vh);
-        opacity: 0;
-      }
-    }
-
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .back {
-      display: inline-block;
-      margin-top: 3rem;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      text-decoration: none;
-      transition: color 0.4s ease;
-    }
-
-    .back:hover {
-      color: var(--accent);
-    }
-
-    /* ─── PORTRAIT HEADER ─── */
-    .portrait-header {
-      text-align: center;
-      padding: 3rem 0 2rem;
-      opacity: 0;
-      animation: fadeUp 1.5s ease forwards 0.2s;
-    }
-
-    .portrait-frame {
-      width: 160px;
-      height: 160px;
-      margin: 0 auto 1.75rem;
-      border-radius: 50%;
-      border: 1px solid rgba(79, 195, 247, 0.3);
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(79, 195, 247, 0.08), transparent 60%),
-        linear-gradient(135deg, rgba(79, 195, 247, 0.04) 0%, transparent 100%);
-      box-shadow: 0 0 40px rgba(79, 195, 247, 0.08);
-    }
-
-    .portrait-frame::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg,
-          transparent 0deg,
-          rgba(79, 195, 247, 0.35) 60deg,
-          transparent 120deg,
-          transparent 360deg);
-      animation: portraitSpin 12s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes portraitSpin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: relative;
-      z-index: 1;
-      border-radius: 50%;
-    }
-
-    .portrait-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.5rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: rgba(79, 195, 247, 0.35);
-      z-index: 1;
-    }
-
-    .portrait-name {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 200;
-      letter-spacing: -0.015em;
-      color: var(--fg);
-      margin-bottom: 0.5rem;
-      line-height: 1.15;
-    }
-
-    .portrait-role {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 0.6rem;
-    }
-
-    .portrait-location {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      color: rgba(232, 238, 245, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .portrait-location .sep {
-      color: var(--dimmer);
-    }
-
-    .portrait-location .availability {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.4s ease, text-shadow 0.4s ease;
-    }
-
-    .portrait-location .availability-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--available);
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-      animation: availabilityPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes availabilityPulse {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.5;
-      }
-    }
-
-    /* ─── TLDR ─── */
-    .tldr {
-      padding: 1rem 0 3rem;
-      max-width: 640px;
-      margin: 0 auto;
-      text-align: left;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 0.5s;
-    }
-
-    .tldr-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 1.5rem;
-    }
-
-    .tldr-p {
-      font-size: clamp(1rem, 1.7vw, 1.15rem);
-      font-weight: 300;
-      line-height: 1.85;
-      color: rgba(232, 238, 245, 0.85);
-      letter-spacing: 0.005em;
-      margin-bottom: 1rem;
-      padding-left: 1.25rem;
-      border-left: 2px solid rgba(79, 195, 247, 0.25);
-    }
-
-    .tldr-p:last-child {
-      margin-bottom: 0;
-    }
-
-    .tldr-p strong {
-      color: rgba(232, 238, 245, 0.98);
-      font-weight: 500;
-    }
-
-    .tldr-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid rgba(79, 195, 247, 0.3);
-      padding-bottom: 1px;
-      transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
-      white-space: nowrap;
-    }
-
-    .tldr-link:hover {
-      color: var(--fg);
-      border-bottom-color: var(--fg);
-      text-shadow: 0 0 15px var(--accent-soft);
-    }
-
-    /* ─── ANCHOR NAV ─── */
-    .anchor-nav {
-      display: flex;
-      justify-content: center;
-      gap: 0.4rem 1.25rem;
-      flex-wrap: wrap;
-      margin: 0 auto 4rem;
-      padding: 1.25rem 0;
-      border-top: 1px solid rgba(79, 195, 247, 0.08);
-      border-bottom: 1px solid rgba(79, 195, 247, 0.08);
-      opacity: 0;
-      animation: fadeUp 1.5s ease forwards 0.8s;
-    }
-
-    .anchor-nav a {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      text-decoration: none;
-      padding: 0.5rem 0;
-      transition: color 0.4s ease, text-shadow 0.4s ease;
-    }
-
-    .anchor-nav a:hover {
-      color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-soft);
-    }
-
-    .anchor-nav .divider {
-      color: var(--dimmer);
-      opacity: 0.4;
-      font-size: 0.6rem;
-      padding: 0.5rem 0;
-      user-select: none;
-    }
-
-    /* ─── MOTTO ─── */
-    .motto {
-      text-align: center;
-      padding: 0 0 3rem;
-      opacity: 0;
-      animation: fadeUp 1.5s ease forwards 1s;
-    }
-
-    .motto-line {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: clamp(0.7rem, 1.3vw, 0.85rem);
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .motto-word {
-      display: inline-block;
-      color: rgba(232, 238, 245, 0.55);
-      transition: color 0.4s ease, text-shadow 0.4s ease;
-      cursor: default;
-      padding: 0 0.1em;
-    }
-
-    .motto-word:hover {
-      color: var(--spark);
-      text-shadow: 0 0 20px var(--spark-soft);
-    }
-
-    .motto-dot {
-      color: var(--accent);
-      text-shadow: 0 0 20px var(--accent-soft);
-      margin: 0 0.5em;
-      display: inline-block;
-    }
-
-    /* ─── OPENING QUOTE ─── */
-    .opening-quote {
-      text-align: center;
-      padding: 2rem 0 4rem;
-      border-top: 1px solid rgba(79, 195, 247, 0.1);
-      border-bottom: 1px solid rgba(79, 195, 247, 0.1);
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 1.2s;
-    }
-
-    .opening-quote-text {
-      font-size: clamp(1.3rem, 3vw, 1.9rem);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      color: var(--fg);
-      max-width: 600px;
-      margin: 0 auto 1.25rem;
-    }
-
-    .opening-quote-text .q-mark {
-      color: inherit;
-      font-weight: 400;
-      margin: 0 0.05em;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.05em;
-      line-height: 0;
-      vertical-align: -0.15em;
-    }
-
-    .opening-quote-attrib {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-    }
-
-    /* ─── BIO / ABOUT ─── */
-    .bio {
-      padding: 4rem 0 2rem;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 1.5s;
-    }
-
-    .bio-block {
-      margin-bottom: 3rem;
-    }
-
-    .bio-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .bio-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 1.25rem;
-    }
-
-    .bio-p {
-      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-      font-weight: 300;
-      line-height: 1.9;
-      color: rgba(232, 238, 245, 0.78);
-      letter-spacing: 0.01em;
-      margin-bottom: 1rem;
-    }
-
-    .bio-p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bio-p strong {
-      color: rgba(232, 238, 245, 0.98);
-      font-weight: 500;
-    }
-
-    .bio-payoff {
-      color: rgba(232, 238, 245, 0.98);
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      padding-left: 1.25rem;
-      border-left: 2px solid var(--accent);
-      margin-top: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* ─── METHOD BLOCK ─── */
-    .method {
-      margin: 5rem 0 3rem;
-      padding: 3rem 2rem;
-      border-top: 1px solid rgba(79, 195, 247, 0.15);
-      border-bottom: 1px solid rgba(79, 195, 247, 0.15);
-      text-align: center;
-      position: relative;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 1.8s;
-    }
-
-    .method-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 2rem;
-      display: inline-block;
-    }
-
-    .method-text {
-      font-size: clamp(1.1rem, 2vw, 1.35rem);
-      font-weight: 400;
-      line-height: 1.85;
-      color: rgba(232, 238, 245, 0.92);
-      letter-spacing: 0.005em;
-      max-width: 560px;
-      margin: 0 auto 2rem;
-    }
-
-    .method-text .em {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .audio-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--dim);
-      background: transparent;
-      border: 1px solid rgba(79, 195, 247, 0.25);
-      padding: 0.75rem 1.25rem;
-      cursor: pointer;
-      transition: all 0.4s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .audio-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 25px rgba(79, 195, 247, 0.15);
-    }
-
-    .audio-btn:focus {
-      outline: none;
-    }
-
-    .audio-icon {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      position: relative;
-      color: currentColor;
-    }
-
-    .audio-icon::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent;
-      border-left: 8px solid currentColor;
-      transition: opacity 0.3s ease;
-    }
-
-    .audio-btn.playing .audio-icon::before {
-      opacity: 0;
-    }
-
-    .audio-icon::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 8px;
-      height: 10px;
-      background:
-        linear-gradient(currentColor 0 0) 0 0 / 3px 100% no-repeat,
-        linear-gradient(currentColor 0 0) 5px 0 / 3px 100% no-repeat;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .audio-btn.playing .audio-icon::after {
-      opacity: 1;
-    }
-
-    .audio-wave {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      margin-top: 1.5rem;
-      opacity: 0;
-      height: 0;
-      transition: opacity 0.4s ease, height 0.4s ease;
-    }
-
-    .audio-wave.visible {
-      opacity: 1;
-      height: 14px;
-    }
-
-    .audio-wave span {
-      display: inline-block;
-      width: 2px;
-      height: 4px;
-      background: var(--accent);
-      opacity: 0.7;
-    }
-
-    .audio-wave span:nth-child(1) {
-      animation: pulse 0.9s ease-in-out infinite 0.0s;
-    }
-
-    .audio-wave span:nth-child(2) {
-      animation: pulse 0.9s ease-in-out infinite 0.15s;
-    }
-
-    .audio-wave span:nth-child(3) {
-      animation: pulse 0.9s ease-in-out infinite 0.3s;
-    }
-
-    .audio-wave span:nth-child(4) {
-      animation: pulse 0.9s ease-in-out infinite 0.45s;
-    }
-
-    .audio-wave span:nth-child(5) {
-      animation: pulse 0.9s ease-in-out infinite 0.3s;
-    }
-
-    .audio-wave span:nth-child(6) {
-      animation: pulse 0.9s ease-in-out infinite 0.15s;
-    }
-
-    .audio-wave span:nth-child(7) {
-      animation: pulse 0.9s ease-in-out infinite 0.0s;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        height: 4px;
-        opacity: 0.5;
-      }
-
-      50% {
-        height: 12px;
-        opacity: 1;
-      }
-    }
-
-    /* ─── WORK ─── */
-    .work-section {
-      padding: 3rem 0 4rem;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 2.1s;
-    }
-
-    .work-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.6em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .fields-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem 0.9rem;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.02em;
-      margin-bottom: 3rem;
-      text-align: center;
-    }
-
-    .fields-inline a {
-      color: rgba(232, 238, 245, 0.65);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(79, 195, 247, 0.15);
-      padding-bottom: 1px;
-      transition: color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .fields-inline a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .fields-inline .dot {
-      color: var(--dimmer);
-    }
-
-    .cred-list {
-      list-style: none;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .cred-list li {
-      position: relative;
-      font-size: 0.85rem;
-      font-weight: 300;
-      line-height: 1.65;
-      color: rgba(232, 238, 245, 0.72);
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid rgba(79, 195, 247, 0.08);
-      display: flex;
-      gap: 1rem;
-      align-items: baseline;
-      transition:
-        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-        color 0.4s ease,
-        border-color 0.4s ease;
-      cursor: default;
-    }
-
-    .cred-list li::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at left center,
-          rgba(79, 195, 247, 0.07) 0%,
-          rgba(79, 195, 247, 0.02) 40%,
-          transparent 75%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .cred-list li:hover {
-      transform: translateX(4px);
-      color: rgba(232, 238, 245, 0.95);
-      border-bottom-color: rgba(79, 195, 247, 0.25);
-    }
-
-    .cred-list li:hover::after {
-      opacity: 1;
-    }
-
-    .cred-list li:last-child {
-      border-bottom: none;
-    }
-
-    .cred-list li .cred-mark {
-      position: relative;
-      z-index: 1;
-      color: var(--accent);
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.7rem;
-      min-width: 14px;
-      opacity: 0.55;
-      transition: opacity 0.4s ease, text-shadow 0.4s ease;
-    }
-
-    .cred-list li:hover .cred-mark {
-      opacity: 1;
-      text-shadow: 0 0 12px var(--accent-soft);
-    }
-
-    .cred-list li .cred-text {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-    }
-
-    .cred-list li .cred-text strong {
-      color: rgba(232, 238, 245, 0.95);
-      font-weight: 500;
-      transition: color 0.4s ease;
-    }
-
-    .cred-list li:hover .cred-text strong {
-      color: var(--fg);
-    }
-
-    .cred-list li .cred-text .dim {
-      color: rgba(232, 238, 245, 0.45);
-      transition: color 0.4s ease;
-    }
-
-    .cred-list li:hover .cred-text .dim {
-      color: rgba(232, 238, 245, 0.6);
-    }
-
-    .subsection-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      text-align: center;
-      margin: 3rem 0 1.5rem;
-    }
-
-    /* ─── AVAILABLE FOR ─── */
-    .available {
-      margin: 3rem 0 4rem;
-      padding: 3rem 2rem;
-      border: 1px solid rgba(79, 195, 247, 0.2);
-      background: linear-gradient(135deg, rgba(79, 195, 247, 0.04), transparent 60%);
-      text-align: center;
-      position: relative;
-      scroll-margin-top: 5rem;
-      overflow: hidden;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 2.4s;
-    }
-
-    .available::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 1px;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent-soft);
-    }
-
-    .available::after {
-      content: "OPEN";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: clamp(6rem, 18vw, 12rem);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: rgba(79, 195, 247, 0.035);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      line-height: 1;
-    }
-
-    .available-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .available-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.5em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.75rem;
-      display: inline-block;
-    }
-
-    .available-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-    }
-
-    .available-list li {
-      position: relative;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      color: rgba(232, 238, 245, 0.85);
-      padding: 0.55rem 1.2rem;
-      border: 1px solid rgba(79, 195, 247, 0.18);
-      background: rgba(79, 195, 247, 0.03);
-      overflow: hidden;
-      isolation: isolate;
-      transition:
-        border-color 0.5s ease,
-        color 0.5s ease,
-        box-shadow 0.6s ease,
-        transform 0.4s ease;
-      min-width: 280px;
-    }
-
-    .available-list li::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg,
-          rgba(79, 195, 247, 0.28) 0%,
-          rgba(79, 195, 247, 0.18) 60%,
-          rgba(79, 195, 247, 0.10) 100%);
-      transform: translateX(-101%);
-      transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
-      z-index: -1;
-    }
-
-    .available-list li:hover {
-      border-color: rgba(79, 195, 247, 0.5);
-      color: var(--fg);
-      box-shadow:
-        0 0 20px rgba(79, 195, 247, 0.14),
-        inset 0 0 14px rgba(79, 195, 247, 0.06);
-      transform: translateY(-1px);
-    }
-
-    .available-list li:hover::before {
-      transform: translateX(0);
-    }
+    main { max-width: 100%; padding: 0; margin: 0; }
 
-    .available-link {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-decoration: none;
-      transition: opacity 0.4s ease, text-shadow 0.4s ease;
-      display: inline-block;
-    }
-
-    .available-link:hover {
-      opacity: 0.75;
-      text-shadow: 0 0 20px var(--accent-soft);
-    }
-
-    /* ─── RESUME ─── */
-    .resume-section {
-      text-align: center;
-      padding: 3rem 0 4rem;
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 2.7s;
-    }
-
-    .resume-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.6em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 1.5rem;
-    }
-
-    .resume-anchor {
-      position: relative;
-      display: inline-block;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      color: var(--dim);
-      text-decoration: none;
-      padding: 0.9rem 1.75rem;
-      border: 1px solid rgba(79, 195, 247, 0.25);
-      background: transparent;
-      overflow: hidden;
-      isolation: isolate;
-      transition:
-        color 0.5s ease,
-        border-color 0.5s ease,
-        box-shadow 0.6s ease;
-    }
-
-    .resume-anchor::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg,
-          rgba(79, 195, 247, 0.28) 0%,
-          rgba(79, 195, 247, 0.18) 60%,
-          rgba(79, 195, 247, 0.10) 100%);
-      transform: translateX(-101%);
-      transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
-      z-index: -1;
-    }
-
-    .resume-anchor:hover {
-      color: var(--fg);
-      border-color: var(--accent);
-      box-shadow:
-        0 0 30px rgba(79, 195, 247, 0.22),
-        inset 0 0 24px rgba(79, 195, 247, 0.10);
-    }
-
-    .resume-anchor:hover::before {
-      transform: translateX(0);
-    }
-
-    /* ─── CONTACT ─── */
-    .contact {
-      text-align: center;
-      padding: 4rem 0 4rem;
-      border-top: 1px solid rgba(79, 195, 247, 0.12);
-      opacity: 0;
-      animation: fadeUp 2s ease forwards 3s;
-    }
-
-    .contact-label {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.6em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 1.75rem;
-    }
-
-    .contact-line {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      margin: 0.5rem 0;
-    }
-
-    .contact-line a {
-      color: rgba(232, 238, 245, 0.75);
-      text-decoration: none;
-      transition: color 0.4s ease, text-shadow 0.4s ease;
-    }
-
-    .contact-line a:hover {
-      color: var(--accent);
-      text-shadow: 0 0 20px var(--accent-soft);
-    }
+    .portrait-frame { border-color: #ccc; background: #f5f5f5; }
 
-    footer {
-      text-align: center;
-      padding: 3rem 0 4rem;
-      font-size: 0.62rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-    }
+    .opening-quote, .method, .available { border-color: #ccc; }
 
-    footer a {
-      color: var(--dimmer);
-      text-decoration: none;
-      transition: color 0.4s ease;
-    }
+    .tldr-p { border-left: 2px solid #0a6ea3; }
 
-    footer a:hover {
-      color: var(--accent);
-    }
+    .cred-list li, .contact { border-color: #ddd; }
 
-    .ghost {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0;
-      animation: ghostFade 5s ease forwards 5s;
+    .availability-square {
+      border: 1px solid #ccc !important;
+      background: #f9f9f9 !important;
+      color: #0a0a0a !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
-    .ghost pre {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      line-height: 2;
-      color: var(--ghost);
-      letter-spacing: 0.08em;
-      text-align: left;
-      white-space: pre;
-      user-select: none;
-      filter: blur(0.4px);
-    }
+    .availability-square strong { color: #0a0a0a !important; }
 
-    @keyframes ghostFade {
-      from {
-        opacity: 0;
-      }
+    .sq-hint { color: #333 !important; }
+    .sq-index { color: #0a6ea3 !important; opacity: 1 !important; }
+    .sq-badge { color: #0a6ea3 !important; border-color: #0a6ea3 !important; background: transparent !important; }
+    .sq-arrow { display: none !important; }
 
-      to {
-        opacity: 1;
-      }
+    .cta-btn {
+      color: #0a6ea3 !important;
+      border-color: #0a6ea3 !important;
+      background: transparent !important;
     }
 
-    .tell {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.3em;
-      color: rgba(90, 107, 125, 0.4);
-      text-transform: uppercase;
-      user-select: text;
-      z-index: 10;
-      transition: color 0.6s ease;
-      cursor: default;
-    }
+    .available-fineprint { color: #555 !important; }
+    .available-meta { color: #888 !important; }
 
-    .tell:hover {
-      color: rgba(79, 195, 247, 0.7);
-    }
+    .bio-payoff { border-left: 2px solid #0a6ea3; }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
+    .motto-word { color: #0a0a0a !important; }
+    .motto-dot { color: #0a6ea3 !important; }
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    a { color: #0a6ea3 !important; border-bottom-color: #0a6ea3 !important; }
 
-    /* ─── LABEL & CONTEXT HOVER ─── */
-    .tldr-label,
-    .bio-label,
-    .section-label,
-    .cv-label,
-    .resume-label,
-    .available-label,
-    .contact-label,
-    .method-label,
-    .work-label,
-    .subsection-label,
-    .portrait-role,
-    .portrait-location {
-      transition: color 0.4s ease, text-shadow 0.4s ease;
-      cursor: default;
+    a[href^="mailto:"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      color: #555;
     }
 
-    .tldr-label:hover,
-    .bio-label:hover,
-    .section-label:hover,
-    .cv-label:hover,
-    .resume-label:hover,
-    .available-label:hover,
-    .contact-label:hover,
-    .method-label:hover,
-    .work-label:hover,
-    .subsection-label:hover,
-    .portrait-role:hover,
-    .portrait-location:hover {
-      color: var(--accent);
-      text-shadow: 0 0 15px var(--accent-soft);
+    a[href^="tel:"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      color: #555;
     }
 
-    .portrait-location .availability:hover {
-      color: var(--fg);
-      text-shadow: 0 0 15px var(--accent-soft);
+    a[href^="/"]::after,
+    a[href^="#"]::after,
+    a[href^="http"]::after {
+      content: " (humanstorm.io" attr(href) ")";
+      font-size: 0.85em;
+      color: #555;
     }
-
-    @media (max-width:640px) {
-      main {
-        padding: 0 1.25rem;
-      }
-
-      .portrait-frame {
-        width: 130px;
-        height: 130px;
-      }
-
-      .opening-quote-text {
-        font-size: 1.2rem;
-      }
-
-      .tldr {
-        padding: 0.5rem 0 2.5rem;
-      }
 
-      .tldr-p {
-        padding-left: 1rem;
-      }
-
-      .anchor-nav {
-        gap: 0.3rem 0.9rem;
-        padding: 1rem 0;
-        margin-bottom: 3rem;
-      }
-
-      .anchor-nav a {
-        font-size: 0.55rem;
-        letter-spacing: 0.22em;
-      }
-
-      .anchor-nav .divider {
-        display: none;
-      }
-
-      .method {
-        padding: 2rem 1rem;
-        margin: 4rem 0 2rem;
-      }
-
-      .method-text {
-        font-size: 1.05rem;
-      }
-
-      .bio-block {
-        margin-bottom: 2.25rem;
-      }
-
-      .fields-inline {
-        font-size: 0.68rem;
-      }
-
-      .available {
-        padding: 2rem 1rem;
-      }
-
-      .available-list li {
-        min-width: 0;
-        width: 100%;
-        font-size: 0.72rem;
-      }
-
-      .available::after {
-        font-size: 5rem;
-      }
-
-      .ghost pre {
-        font-size: 0.48rem;
-      }
-
-      .back {
-        margin-top: 2rem;
-      }
-
-      .audio-btn {
-        font-size: 0.58rem;
-        padding: 0.65rem 1rem;
-        letter-spacing: 0.28em;
-      }
-
-      .bio-payoff {
-        padding-left: 1rem;
-      }
-
-      .cred-list li {
-        padding: 0.75rem 0.75rem;
-      }
-
-      .subsection-label {
-        margin: 2rem 0 1rem;
-      }
+    @page {
+      size: letter;
+      margin: 0.75in;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .portrait-frame::before,
-      .audio-wave span,
-      .portrait-location .availability-dot {
-        animation: none;
-      }
 
-      .resume-anchor::before,
-      .available-list li::before {
-        transition: none;
-      }
+    .bio-block, .cred-list li, section, .available, .tldr {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
-    /* ─── PRINT ─── */
-    @media print {
-      :root {
-        --bg: #ffffff;
-        --fg: #0a0a0a;
-        --dim: #555555;
-        --dimmer: #888888;
-        --accent: #0a6ea3;
-        --accent-soft: rgba(10, 110, 163, 0.06);
-        --line: rgba(10, 110, 163, 0.15);
-        --available: #0a6ea3;
-        --spark: #a16207;
-      }
-
-      html,
-      body {
-        background: #fff;
-        color: #0a0a0a;
-      }
-
-      .grid,
-      .scanner,
-      .ghost,
-      .tell,
-      .back,
-      .anchor-nav,
-      .portrait-frame::before,
-      .audio-btn,
-      .audio-wave,
-      .available::after,
-      .available-list li::before,
-      .resume-anchor::before {
-        display: none !important;
-      }
-
-      * {
-        opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-        transition: none !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-      }
-
-      main {
-        max-width: 100%;
-        padding: 0;
-        margin: 0;
-      }
-
-      .portrait-frame {
-        border-color: #ccc;
-        background: #f5f5f5;
-      }
-
-      .opening-quote,
-      .method,
-      .available {
-        border-color: #ccc;
-      }
-
-      .tldr-p {
-        border-left: 2px solid #0a6ea3;
-      }
-
-      .cred-list li,
-      .contact {
-        border-color: #ddd;
-      }
-
-      .available-list li {
-        border-color: #ccc;
-        background: transparent;
-      }
-
-      .bio-payoff {
-        border-left: 2px solid #0a6ea3;
-      }
-
-      .motto-word {
-        color: #0a0a0a !important;
-      }
-
-      .motto-dot {
-        color: #0a6ea3 !important;
-      }
-
-      a[href^="mailto:"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
-        color: #555;
-      }
-
-      a[href^="tel:"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
-        color: #555;
-      }
-
-      a[href^="/"]::after,
-      a[href^="#"]::after,
-      a[href^="http"]::after {
-        content: " (humanstorm.io" attr(href) ")";
-        font-size: 0.85em;
-        color: #555;
-      }
-
-      @page {
-        size: letter;
-        margin: 0.75in;
-      }
-
-      .bio-block,
-      .cred-list li,
-      section,
-      .available,
-      .tldr {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
 
-      h1,
-      h2,
-      h3 {
-        break-after: avoid;
-        page-break-after: avoid;
-      }
+    h1, h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
     }
-  </style>
+  }
+</style>
 </head>
 
 <body>
@@ -1458,7 +1512,7 @@
       <div class="tldr-label">TLDR</div>
       <p class="tldr-p">
         As a teenager, with <strong>no training</strong>, I built a <strong>covert communication protocol</strong> using
-        a <strong>porch light</strong> and my family's shared phone — just to talk to someone I cared about.
+        a <strong>porch light</strong> and my family's shared <strong>phone</strong> — just to talk to someone I cared about.
       </p>
       <p class="tldr-p">
         Now: <strong>15+ years of engineering</strong> across <strong>NASA Goddard</strong>, the <strong>Social Security
@@ -1536,23 +1590,13 @@
         <p class="bio-p">
           That same <strong>first-principles drive</strong> carried him into <strong>theoretical
             physics</strong>—studying <strong>Supersymmetry</strong> &amp; <strong>M-theory</strong> under <a
-            href="https://spp.umd.edu/our-community/faculty-staff/sylvester-james-gates-jr" target="_blank" rel="noopener noreferrer">Dr. Sylvester James Gates, Jr.</a>,
-          earning a <a href="https://spacegrant.org/programs/john-mather/john-mather-2010/" target="_blank" rel="noopener noreferrer">John
-            Mather Nobel Scholarship</a>, and co-authoring peer-reviewed research on granular flows for the journal <a
-            href="https://arxiv.org/abs/1102.0324" target="_blank" rel="noopener noreferrer"><em>Physical Review E</em></a>.
-
-          For over 15 years, that geometry has translated into heavy-duty systems architecture and reliability
-          engineering across the highest-stakes environments in the country: <strong>NASA Goddard Space Flight
-            Center</strong> (where he served as Chief Systems Engineer for <strong>Continuity of Operations Planning
-            [COOP]</strong>), the <strong>Social Security Administration</strong>, T. Rowe Price, and Under Armour.
-
-        </p>
-
-        <p class="bio-p">
-          For over 15 years, that geometry has translated into heavy-duty systems architecture and reliability
-          engineering across the highest-stakes environments in the country: <strong>NASA Goddard Space Flight
-            Center</strong> (where he served as Chief Systems Engineer for COOP), the <strong>Social Security
-            Administration</strong>, T. Rowe Price, and Under Armour.
+            class="bio-link" href="https://spp.umd.edu/our-community/faculty-staff/sylvester-james-gates-jr"
+            target="_blank" rel="noopener noreferrer">Dr. Sylvester James Gates, Jr.</a>,
+          earning a <a class="bio-link" href="https://spacegrant.org/programs/john-mather/john-mather-2010/"
+            target="_blank" rel="noopener noreferrer">John Mather Nobel Scholars Award</a> directly from <strong>Nobel Prize winner</strong> Dr. John Mathers,
+          and co-authoring a peer-reviewed research publication (<a class="bio-link"
+            href="https://arxiv.org/abs/1102.0324" target="_blank" rel="noopener noreferrer"><em>Physical Review
+              E</em></a>), on <strong>applying Network theory</strong> to experimental physics.
         </p>
       </div>
 
@@ -1565,7 +1609,7 @@
         </p>
 
         <p class="bio-p">
-          He builds systems that <strong>sense their own state</strong>, reject environmental noise, and <strong>act
+          He builds systems that <strong>sense their own state</strong>, use environmental <strong>noise for leverage</strong>, and <strong>act
             only when the signal has stabilized</strong>. Engineered explicitly for infrastructure that cannot afford to
           fail when the surrounding world breaks down.
         </p>
@@ -1676,8 +1720,11 @@
         </li>
         <li>
           <span class="cred-mark">—</span>
-          <span class="cred-text"><a href="https://bmecommunity.wordpress.com/2013/08/14/bme-winner-receives-an-invitation-to-the-white-house/" target="_blank" rel="noopener noreferrer">Invited to the White House</a> — <em>Champions of Change</em> event for
-            <strong>Miyagi</strong>, a gesture-based math education platform. <span class="dim">· 2013</span></span>
+          <span class="cred-text"><a class="bio-link"
+              href="https://bmecommunity.wordpress.com/2013/08/14/bme-winner-receives-an-invitation-to-the-white-house/"
+              target="_blank" rel="noopener noreferrer">Invited to the White House</a> — <em>Champions of Change</em>
+            event — for my invention, <strong>Miyagi</strong>, a gesture-based math education platform. <span class="dim">·
+              2013</span></span>
         </li>
         <li>
           <span class="cred-mark">—</span>
@@ -1702,20 +1749,115 @@
       </ul>
     </section>
 
+    <!-- ─── AVAILABLE FOR (GRID) ─── -->
     <!-- ─── AVAILABLE FOR ─── -->
-    <div class="available" id="available">
-      <div class="available-inner">
-        <div class="available-label">Available for</div>
-        <ul class="available-list">
-          <li>High-Stakes Architecture & System Autopsies</li>
-          <li>Mission-Critical Continuity & Reliability (COOP)</li>
-          <li>Complex Protocol & Cryptographic Design</li>
-          <li>Emergency Technical Intervention / Fractional Principal</li>
-          <li>Paid pilots — <strong>ARO-27</strong> (Adaptive Reliability Oracle), <strong>CDP</strong> (Controlled Disclosure Protocol), and <strong>RAP BATTLE</strong> (Recognizable Agency Protocol: Biophysical Attestation through Temporal Tremor Local Evaluation), a cryptographic anti-bot framework utilizing device-level entropy modeling.</li>
-        </ul>
-        <a class="available-link" href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
-      </div>
+<div class="available" id="available">
+  <div class="available-inner">
+    <div class="available-label">Available for</div>
+    <p class="available-sub"><span class="available-sub-label">Selective engagements</span> · <span class="available-sub-label">Pilots available</span> · <span class="available-sub-label">Q2 2026 onward</span></p>
+
+    <div class="availability-grid">
+
+      <!-- ── Engagements ── -->
+      <a class="availability-square"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=System%20autopsy%20inquiry">
+        <span class="sq-top">
+          <span class="sq-index">01</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>High-Stakes Architecture &amp; System Autopsies</strong>
+        <span class="sq-hint">Reverse-engineer what broke, why, and what to replace.</span>
+      </a>
+
+      <a class="availability-square"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=COOP%20%2F%20reliability%20inquiry">
+        <span class="sq-top">
+          <span class="sq-index">02</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>Continuity Of Operaitons Planning (COOP)</strong>
+        <span class="sq-hint">Continuity planning for systems that cannot go dark.</span>
+      </a>
+
+      <a class="availability-square"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Protocol%20%2F%20cryptographic%20design%20inquiry">
+        <span class="sq-top">
+          <span class="sq-index">03</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>Complex Protocol &amp; Cryptographic Design</strong>
+        <span class="sq-hint">Wire formats, attestation, threat models from first principles.</span>
+      </a>
+
+      <a class="availability-square"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Emergency%20technical%20intervention">
+        <span class="sq-top">
+          <span class="sq-index">04</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>Emergency Technical Intervention</strong>
+        <span class="sq-hint">Fractional principal for incidents, migrations, and quiet fires.</span>
+      </a>
+
+      <!-- ── Pilots ── -->
+      <a class="availability-square is-pilot"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20ARO27">
+        <span class="sq-top">
+          <span class="sq-index">05</span>
+          <span class="sq-badge">PILOT</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>ARO27 · Adaptive Reliability Oracle</strong>
+        <span class="sq-hint"><strong>Zero CapEx</strong> portable power monitor. Realtime. ON/OFF notifications. Live web page viewer. <strong>Unforgeable records</strong>. Works <strong>anywhere</strong> a phone can plug in.</span>
+      </a>
+
+      <a class="availability-square is-pilot"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20CDP">
+        <span class="sq-top">
+          <span class="sq-index">06</span>
+          <span class="sq-badge">PILOT</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>CDP · Controlled Disclosure Protocol</strong>
+        <span class="sq-hint">Selective-reveal protocol for regulated or adversarial disclosure contexts.</span>
+      </a>
+
+      <a class="availability-square is-pilot"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20RAP%20BATTLE">
+        <span class="sq-top">
+          <span class="sq-index">07</span>
+          <span class="sq-badge">PILOT</span>
+          <span class="sq-arrow" aria-hidden="true">↗</span>
+        </span>
+        <strong>RAP BATTLE Protocol</strong>
+        <span class="sq-hint">To Detect Bots :: Recognizable Agency Protocol + Biophysical Attestation Temporal Tremor Local Evaluation protocol :: device-level entropy.</span>
+      </a>
+
     </div>
+
+    <!-- ── CTAs ── -->
+    <div class="available-cta">
+      <a class="cta-btn"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Problem%20brief">
+        Bring me the problem
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="cta-btn cta-btn-pilot"
+         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20conversation">
+        Start a pilot conversation<sup class="cta-star">*</sup>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <p class="available-fineprint">
+      <span class="fineprint-star">*</span> A pilot fee applies. Scope and pricing are set per engagement.
+    </p>
+
+    <p class="available-meta">— every serious inquiry gets a reply within 72h</p>
+
+  </div>
+</div>
 
     <!-- ─── RESUME ─── -->
     <div class="resume-section" id="resume">
