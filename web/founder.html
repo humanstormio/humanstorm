@@ -1,1939 +1,3040 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Founder — Emmanuel Cephas, Jr. · Human Storm</title>
-  <meta name="description"
-    content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Systems architecture, aerospace resilience, and catastrophic-failure prevention. For environments that cannot afford to fail. 15+ years. Baltimore, Maryland. Open to new work.">
-  <!--
-  HUMAN STORM LLC — FOUNDER
-  emmanuel.cephas@humanstorm.io
-
-  CHANGE · FREEDOM · OPERATE · RETURN · EMERGE
-F
-  "When a problem can't be solved in its current form,
-   change the representation. Find a new shape where
-   the solution becomes visible. Operate there.
-   Then return — with the answer."
-
-  — for those who compute, not click —
--->
-  <style>
-  :root {
-    --bg: #05070a;
-    --fg: #e8eef5;
-    --dim: #5a6b7d;
-    --dimmer: #3a4a5c;
-    --accent: #4fc3f7;
-    --accent-soft: rgba(79, 195, 247, 0.15);
-    --line: rgba(79, 195, 247, 0.22);
-    --ghost: rgba(79, 195, 247, 0.05);
-    --available: #4ade80;
-    --spark: #fbbf24;
-    --spark-soft: rgba(251, 191, 36, 0.45);
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow-x: hidden;
-    position: relative;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  section[id],
-  div[id] {
-    scroll-margin-top: 4rem;
-  }
-
-  /* ─── GLOBAL LINK RESET + BASE ─── */
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease, opacity 0.3s ease;
-  }
-
-  a:focus-visible {
-    outline: 1px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .grid {
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 80px 80px;
-    opacity: 0.07;
-    mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .scanner {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0.35;
-    animation: scan 12s linear infinite;
-    pointer-events: none;
-    z-index: 1;
-    z-index: 3; 
-    mix-blend-mode: screen; 
-  }
-
-  @keyframes scan {
-    0% { transform: translateY(-10px); opacity: 0; }
-    15% { opacity: 0.35; }
-    85% { opacity: 0.35; }
-    100% { transform: translateY(100vh); opacity: 0; }
-  }
-
-  main {
-    position: relative;
-    z-index: 2;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .back {
-    display: inline-block;
-    margin-top: 3rem;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    text-decoration: none;
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  .back:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  /* ─── PORTRAIT HEADER ─── */
-  .portrait-header {
-    text-align: center;
-    padding: 3rem 0 2rem;
-    opacity: 0;
-    animation: fadeUp 1.5s ease forwards 0.2s;
-  }
-
-  .portrait-frame {
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 1.75rem;
-    border-radius: 50%;
-    border: 1px solid rgba(79, 195, 247, 0.3);
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 30% 30%, rgba(79, 195, 247, 0.08), transparent 60%),
-      linear-gradient(135deg, rgba(79, 195, 247, 0.04) 0%, transparent 100%);
-    box-shadow: 0 0 40px rgba(79, 195, 247, 0.08);
-  }
-
-  .portrait-frame::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg,
-        transparent 0deg,
-        rgba(79, 195, 247, 0.35) 60deg,
-        transparent 120deg,
-        transparent 360deg);
-    animation: portraitSpin 12s linear infinite;
-    pointer-events: none;
-  }
-
-  @keyframes portraitSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .portrait-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: relative;
-    z-index: 1;
-    border-radius: 50%;
-  }
-
-  .portrait-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.5rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: rgba(79, 195, 247, 0.35);
-    z-index: 1;
-  }
-
-  .portrait-name {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 200;
-    letter-spacing: -0.015em;
-    color: var(--fg);
-    margin-bottom: 0.5rem;
-    line-height: 1.15;
-  }
-
-  .portrait-role {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 0.6rem;
-  }
-
-  .portrait-location {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    color: rgba(232, 238, 245, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-
-  .portrait-location .sep {
-    color: var(--dimmer);
-  }
-
-  .portrait-location .availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  .portrait-location .availability-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--available);
-    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-    animation: availabilityPulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes availabilityPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-
-  /* ─── TLDR ─── */
-  .tldr {
-    padding: 1rem 0 3rem;
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: left;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 0.5s;
-  }
-
-  .tldr-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 1.5rem;
-  }
-
-  .tldr-p {
-    font-size: clamp(1rem, 1.7vw, 1.15rem);
-    font-weight: 300;
-    line-height: 1.85;
-    color: rgba(232, 238, 245, 0.85);
-    letter-spacing: 0.005em;
-    margin-bottom: 1rem;
-    padding-left: 1.25rem;
-    border-left: 2px solid rgba(79, 195, 247, 0.25);
-  }
-
-  .tldr-p:last-child {
-    margin-bottom: 0;
-  }
-
-  .tldr-p strong {
-    color: rgba(232, 238, 245, 0.98);
-    font-weight: 500;
-  }
-
-  /* ─── UNIFIED INLINE LINK (prose) ─── */
-  .bio-link,
-  .bio-p a,
-  .cred-text a,
-  .tldr-link {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(79, 195, 247, 0.35);
-    padding-bottom: 1px;
-    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
-  }
-
-  .bio-link:hover,
-  .bio-p a:hover,
-  .cred-text a:hover,
-  .tldr-link:hover {
-    color: var(--fg);
-    border-bottom-color: var(--fg);
-    text-shadow: 0 0 15px var(--accent-soft);
-  }
-
-  .tldr-link {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.9em;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-  }
-
-  /* ─── ANCHOR NAV ─── */
-  .anchor-nav {
-    display: flex;
-    justify-content: center;
-    gap: 0.4rem 1.25rem;
-    flex-wrap: wrap;
-    margin: 0 auto 4rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid rgba(79, 195, 247, 0.08);
-    border-bottom: 1px solid rgba(79, 195, 247, 0.08);
-    opacity: 0;
-    animation: fadeUp 1.5s ease forwards 0.8s;
-  }
-
-  .anchor-nav a {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    text-decoration: none;
-    padding: 0.5rem 0;
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  .anchor-nav a:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .anchor-nav .divider {
-    color: var(--dimmer);
-    opacity: 0.4;
-    font-size: 0.6rem;
-    padding: 0.5rem 0;
-    user-select: none;
-  }
-
-  /* ─── MOTTO ─── */
-  .motto {
-    text-align: center;
-    padding: 0 0 3rem;
-    opacity: 0;
-    animation: fadeUp 1.5s ease forwards 1s;
-  }
-
-  .motto-line {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: clamp(0.7rem, 1.3vw, 0.85rem);
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .motto-word {
-    display: inline-block;
-    color: rgba(232, 238, 245, 0.55);
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-    cursor: default;
-    padding: 0 0.1em;
-  }
-
-  .motto-word:hover {
-    color: var(--spark);
-    text-shadow: 0 0 20px var(--spark-soft);
-  }
-
-  .motto-dot {
-    color: var(--accent);
-    text-shadow: 0 0 20px var(--accent-soft);
-    margin: 0 0.5em;
-    display: inline-block;
-  }
-
-  /* ─── OPENING QUOTE ─── */
-  .opening-quote {
-    text-align: center;
-    padding: 2rem 0 4rem;
-    border-top: 1px solid rgba(79, 195, 247, 0.1);
-    border-bottom: 1px solid rgba(79, 195, 247, 0.1);
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 1.2s;
-  }
-
-  .opening-quote-text {
-    font-size: clamp(1.3rem, 3vw, 1.9rem);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-    color: var(--fg);
-    max-width: 600px;
-    margin: 0 auto 1.25rem;
-  }
-
-  .opening-quote-text .q-mark {
-    color: inherit;
-    font-weight: 400;
-    margin: 0 0.05em;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.05em;
-    line-height: 0;
-    vertical-align: -0.15em;
-  }
-
-  .opening-quote-attrib {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-  }
-
-  /* ─── BIO / ABOUT ─── */
-  .bio {
-    padding: 4rem 0 2rem;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 1.5s;
-  }
-
-  .bio-block {
-    margin-bottom: 3rem;
-  }
-
-  .bio-block:last-child {
-    margin-bottom: 0;
-  }
-
-  .bio-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 1.25rem;
-  }
-
-  .bio-p {
-    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-    font-weight: 300;
-    line-height: 1.9;
-    color: rgba(232, 238, 245, 0.78);
-    letter-spacing: 0.01em;
-    margin-bottom: 1rem;
-  }
-
-  .bio-p:last-child {
-    margin-bottom: 0;
-  }
-
-  .bio-p strong {
-    color: rgba(232, 238, 245, 0.98);
-    font-weight: 500;
-  }
-
-  .bio-payoff {
-    color: rgba(232, 238, 245, 0.98);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--accent);
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  /* ─── METHOD BLOCK ─── */
-  .method {
-    margin: 5rem 0 3rem;
-    padding: 3rem 2rem;
-    border-top: 1px solid rgba(79, 195, 247, 0.15);
-    border-bottom: 1px solid rgba(79, 195, 247, 0.15);
-    text-align: center;
-    position: relative;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 1.8s;
-  }
-
-  .method-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 2rem;
-    display: inline-block;
-  }
-
-  .method-text {
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    font-weight: 400;
-    line-height: 1.85;
-    color: rgba(232, 238, 245, 0.92);
-    letter-spacing: 0.005em;
-    max-width: 560px;
-    margin: 0 auto 2rem;
-  }
-
-  .method-text .em {
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  .audio-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--dim);
-    background: transparent;
-    border: 1px solid rgba(79, 195, 247, 0.25);
-    padding: 0.75rem 1.25rem;
-    cursor: pointer;
-    transition: all 0.4s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .audio-btn:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 25px rgba(79, 195, 247, 0.15);
-  }
-
-  .audio-btn:focus {
-    outline: none;
-  }
-
-  .audio-icon {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    position: relative;
-    color: currentColor;
-  }
-
-  .audio-icon::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 8px solid currentColor;
-    transition: opacity 0.3s ease;
-  }
-
-  .audio-btn.playing .audio-icon::before {
-    opacity: 0;
-  }
-
-  .audio-icon::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 8px;
-    height: 10px;
-    background:
-      linear-gradient(currentColor 0 0) 0 0 / 3px 100% no-repeat,
-      linear-gradient(currentColor 0 0) 5px 0 / 3px 100% no-repeat;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .audio-btn.playing .audio-icon::after {
-    opacity: 1;
-  }
-
-  .audio-wave {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    margin-top: 1.5rem;
-    opacity: 0;
-    height: 0;
-    transition: opacity 0.4s ease, height 0.4s ease;
-  }
-
-  .audio-wave.visible {
-    opacity: 1;
-    height: 14px;
-  }
-
-  .audio-wave span {
-    display: inline-block;
-    width: 2px;
-    height: 4px;
-    background: var(--accent);
-    opacity: 0.7;
-  }
-
-  .audio-wave span:nth-child(1) { animation: pulse 0.9s ease-in-out infinite 0.0s; }
-  .audio-wave span:nth-child(2) { animation: pulse 0.9s ease-in-out infinite 0.15s; }
-  .audio-wave span:nth-child(3) { animation: pulse 0.9s ease-in-out infinite 0.3s; }
-  .audio-wave span:nth-child(4) { animation: pulse 0.9s ease-in-out infinite 0.45s; }
-  .audio-wave span:nth-child(5) { animation: pulse 0.9s ease-in-out infinite 0.3s; }
-  .audio-wave span:nth-child(6) { animation: pulse 0.9s ease-in-out infinite 0.15s; }
-  .audio-wave span:nth-child(7) { animation: pulse 0.9s ease-in-out infinite 0.0s; }
-
-  @keyframes pulse {
-    0%, 100% { height: 4px; opacity: 0.5; }
-    50% { height: 12px; opacity: 1; }
-  }
-
-  /* ─── WORK ─── */
-  .work-section {
-    padding: 3rem 0 4rem;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 2.1s;
-  }
-
-  .work-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.6em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-
-  .fields-inline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem 0.9rem;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-    margin-bottom: 3rem;
-    text-align: center;
-  }
-
-  .fields-inline a {
-    color: rgba(232, 238, 245, 0.65);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(79, 195, 247, 0.15);
-    padding-bottom: 1px;
-    transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
-  }
-
-  .fields-inline a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .fields-inline .dot {
-    color: var(--dimmer);
-  }
-
-  .cred-list {
-    list-style: none;
-    max-width: 620px;
-    margin: 0 auto;
-  }
-
-  .cred-list li {
-    position: relative;
-    font-size: 0.85rem;
-    font-weight: 300;
-    line-height: 1.65;
-    color: rgba(232, 238, 245, 0.72);
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid rgba(79, 195, 247, 0.08);
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    transition:
-      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-      color 0.4s ease,
-      border-color 0.4s ease;
-    cursor: default;
-  }
-
-  .cred-list li::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at left center,
-        rgba(79, 195, 247, 0.07) 0%,
-        rgba(79, 195, 247, 0.02) 40%,
-        transparent 75%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .cred-list li:hover {
-    transform: translateX(4px);
-    color: rgba(232, 238, 245, 0.95);
-    border-bottom-color: rgba(79, 195, 247, 0.25);
-  }
-
-  .cred-list li:hover::after {
-    opacity: 1;
-  }
-
-  .cred-list li:last-child {
-    border-bottom: none;
-  }
-
-  .cred-list li .cred-mark {
-    position: relative;
-    z-index: 1;
-    color: var(--accent);
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.7rem;
-    min-width: 14px;
-    opacity: 0.55;
-    transition: opacity 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  .cred-list li:hover .cred-mark {
-    opacity: 1;
-    text-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .cred-list li .cred-text {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-  }
-
-  .cred-list li .cred-text strong {
-    color: rgba(232, 238, 245, 0.95);
-    font-weight: 500;
-    transition: color 0.4s ease;
-  }
-
-  .cred-list li:hover .cred-text strong {
-    color: var(--fg);
-  }
-
-  .cred-list li .cred-text .dim {
-    color: rgba(232, 238, 245, 0.45);
-    transition: color 0.4s ease;
-  }
-
-  .cred-list li:hover .cred-text .dim {
-    color: rgba(232, 238, 245, 0.6);
-  }
-
-  .subsection-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    text-align: center;
-    margin: 3rem 0 1.5rem;
-  }
-
-  /* ─── AVAILABLE FOR (v3) ─── */
-  .available {
-    margin: 3rem 0 4rem;
-    padding: 3rem 2rem;
-    border: 1px solid rgba(79, 195, 247, 0.2);
-    background: linear-gradient(135deg, rgba(79, 195, 247, 0.04), transparent 60%);
-    text-align: center;
-    position: relative;
-    scroll-margin-top: 5rem;
-    overflow: hidden;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 2.4s;
-  }
-
-  .available::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 1px;
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .available::after {
-    content: "OPEN";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: clamp(6rem, 18vw, 12rem);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: rgba(79, 195, 247, 0.035);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    line-height: 1;
-  }
-
-  .available-inner {
-    position: relative;
-    z-index: 1;
-  }
-
-  .available-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.75rem;
-    display: inline-block;
-  }
-
-  .available-sub {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    color: rgba(232, 238, 245, 0.45);
-    margin: -0.75rem 0 2rem;
-    text-transform: uppercase;
-  }
-
-  .availability-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-    margin: 0 auto 2rem;
-    text-align: left;
-    max-width: 900px;
-  }
-
-  .availability-square {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    background: #000;
-    color: #fff;
-    border: 1px solid #333;
-    padding: 20px 20px 18px;
-    min-height: 175px;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    text-decoration: none;
-    overflow: hidden;
-    isolation: isolate;
-    transition:
-      border-color 0.25s ease,
-      transform 0.25s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .availability-square::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--accent);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .availability-square:hover {
-    border-color: rgba(79, 195, 247, 0.55);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(79, 195, 247, 0.10);
-  }
-
-  .availability-square:hover::before {
-    transform: scaleY(1);
-  }
-
-  .availability-square:focus-visible {
-    outline: 1px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .sq-top {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.55rem;
-    letter-spacing: 0.3em;
-  }
-
-  .sq-index {
-    color: var(--accent);
-    opacity: 0.55;
-    transition: opacity 0.3s ease;
-  }
-
-  .availability-square:hover .sq-index {
-    opacity: 1;
-  }
-
-  .sq-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 6px;
-    font-size: 0.5rem;
-    letter-spacing: 0.25em;
-    color: var(--accent);
-    border: 1px solid rgba(79, 195, 247, 0.4);
-    background: rgba(79, 195, 247, 0.06);
-    line-height: 1;
-  }
-
-  .sq-badge { background: var(--spark); color: #0a0a0a; }
-
-  .sq-arrow {
-    margin-left: auto;
-    color: var(--dim);
-    font-size: 0.75rem;
-    letter-spacing: 0;
-    opacity: 0.4;
-    transform: translate(0, 0);
-    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
-  }
-
-  .availability-square:hover .sq-arrow {
-    opacity: 1;
-    color: var(--accent);
-    transform: translate(2px, -2px);
-  }
-
-  .availability-square strong {
-    font-weight: 500;
-    font-size: 0.9rem;
-    line-height: 1.45;
-    letter-spacing: -0.005em;
-    color: rgba(232, 238, 245, 0.98);
-  }
-
-  .sq-hint {
-    font-size: 0.68rem;
-    line-height: 1.55;
-    color: rgba(232, 238, 245, 0.5);
-    margin-top: auto;
-    transition: color 0.3s ease;
-  }
-
-  .availability-square:hover .sq-hint {
-    color: rgba(232, 238, 245, 0.78);
-  }
-
- .availability-square.is-pilot .sq-index { color: var(--spark); }
-
-  .available-cta {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 0 auto 1rem;
-    max-width: 900px;
-  }
-
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--fg);
-    background: transparent;
-    border: 1px solid rgba(79, 195, 247, 0.35);
-    padding: 0.85rem 1.4rem;
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    transition:
-      color 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.4s ease;
-  }
-
-  .cta-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-        rgba(79, 195, 247, 0.22) 0%,
-        rgba(79, 195, 247, 0.12) 60%,
-        rgba(79, 195, 247, 0.06) 100%);
-    transform: translateX(-101%);
-    transition: transform 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
-    z-index: -1;
-  }
-
-  .cta-btn:hover {
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow:
-      0 0 25px rgba(79, 195, 247, 0.18),
-      inset 0 0 18px rgba(79, 195, 247, 0.08);
-  }
-
-  .cta-btn:hover::before {
-    transform: translateX(0);
-  }
-
-  .cta-btn:focus-visible {
-    outline: 1px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .cta-arrow {
-    color: var(--accent);
-    transition: transform 0.3s ease;
-  }
-
-  .cta-btn:hover .cta-arrow {
-    transform: translateX(3px);
-  }
-
-  .cta-btn-pilot {
-    border-color: rgba(79, 195, 247, 0.55);
-  }
-
-  .cta-star {
-    color: var(--accent);
-    font-size: 0.85em;
-    margin-left: 1px;
-    vertical-align: super;
-    line-height: 0;
-  }
-
-  .available-fineprint {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.05em;
-    line-height: 1.6;
-    color: rgba(232, 238, 245, 0.42);
-    max-width: 560px;
-    margin: 0 auto 1rem;
-    text-align: center;
-  }
-
-  .fineprint-star {
-    color: var(--accent);
-    margin-right: 0.15em;
-  }
-
-  .available-meta {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    color: rgba(232, 238, 245, 0.32);
-    text-align: center;
-    margin: 0;
-  }
-
-  /* ─── RESUME ─── */
-  .resume-section {
-    text-align: center;
-    padding: 3rem 0 4rem;
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 2.7s;
-  }
-
-  .resume-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.6em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 1.5rem;
-  }
-
-  .resume-anchor {
-    position: relative;
-    display: inline-block;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    color: var(--dim);
-    text-decoration: none;
-    padding: 0.9rem 1.75rem;
-    border: 1px solid rgba(79, 195, 247, 0.25);
-    background: transparent;
-    overflow: hidden;
-    isolation: isolate;
-    transition:
-      color 0.5s ease,
-      border-color 0.5s ease,
-      box-shadow 0.6s ease;
-  }
-
-  .resume-anchor::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-        rgba(79, 195, 247, 0.28) 0%,
-        rgba(79, 195, 247, 0.18) 60%,
-        rgba(79, 195, 247, 0.10) 100%);
-    transform: translateX(-101%);
-    transition: transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
-    z-index: -1;
-  }
-
-  .resume-anchor:hover {
-    color: var(--fg);
-    border-color: var(--accent);
-    box-shadow:
-      0 0 30px rgba(79, 195, 247, 0.22),
-      inset 0 0 24px rgba(79, 195, 247, 0.10);
-  }
-
-  .resume-anchor:hover::before {
-    transform: translateX(0);
-  }
-
-  /* ─── CONTACT ─── */
-  .contact {
-    text-align: center;
-    padding: 4rem 0 4rem;
-    border-top: 1px solid rgba(79, 195, 247, 0.12);
-    opacity: 0;
-    animation: fadeUp 2s ease forwards 3s;
-  }
-
-  .contact-label {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.6em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    margin-bottom: 1.75rem;
-  }
-
-  .contact-line {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    margin: 0.5rem 0;
-  }
-
-  .contact-line a {
-    color: rgba(232, 238, 245, 0.75);
-    text-decoration: none;
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  .contact-line a:hover {
-    color: var(--accent);
-    text-shadow: 0 0 20px var(--accent-soft);
-  }
-
-  footer {
-    text-align: center;
-    padding: 3rem 0 4rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--dimmer);
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-  }
-
-  footer a {
-    color: var(--dimmer);
-    text-decoration: none;
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-  }
-
-  footer a:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .ghost {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    opacity: 0;
-    animation: ghostFade 5s ease forwards 5s;
-  }
-
-  .ghost pre {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6rem;
-    line-height: 2;
-    color: var(--ghost);
-    letter-spacing: 0.08em;
-    text-align: left;
-    white-space: pre;
-    user-select: none;
-    filter: blur(0.4px);
-  }
-
-  @keyframes ghostFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .tell {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.3em;
-    color: rgba(90, 107, 125, 0.4);
-    text-transform: uppercase;
-    user-select: text;
-    z-index: 10;
-    transition: color 0.6s ease;
-    cursor: default;
-  }
-
-  .tell:hover {
-    color: rgba(79, 195, 247, 0.7);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ─── LABEL & CONTEXT HOVER ─── */
-  .tldr-label,
-  .bio-label,
-  .section-label,
-  .cv-label,
-  .resume-label,
-  .available-label,
-  .available-sub-label,
-  .contact-label,
-  .method-label,
-  .work-label,
-  .subsection-label,
-  .portrait-role,
-  .portrait-location {
-    transition: color 0.4s ease, text-shadow 0.4s ease;
-    cursor: default;
-  }
-
-  .tldr-label:hover,
-  .bio-label:hover,
-  .section-label:hover,
-  .cv-label:hover,
-  .resume-label:hover,
-  .available-label:hover,
-  .available-sub-label:hover,
-  .contact-label:hover,
-  .method-label:hover,
-  .work-label:hover,
-  .subsection-label:hover,
-  .portrait-role:hover,
-  .portrait-location:hover {
-    color: var(--accent);
-    text-shadow: 0 0 15px var(--accent-soft);
-  }
-
-  .portrait-location .availability:hover {
-    color: var(--fg);
-    text-shadow: 0 0 15px var(--accent-soft);
-  }
-
-  @media (max-width: 640px) {
-    main { padding: 0 1.25rem; }
-    .portrait-frame { width: 130px; height: 130px; }
-    .opening-quote-text { font-size: 1.2rem; }
-    .tldr { padding: 0.5rem 0 2.5rem; }
-    .tldr-p { padding-left: 1rem; }
-    .anchor-nav { gap: 0.3rem 0.9rem; padding: 1rem 0; margin-bottom: 3rem; }
-    .anchor-nav a { font-size: 0.55rem; letter-spacing: 0.22em; }
-    .anchor-nav .divider { display: none; }
-    .method { padding: 2rem 1rem; margin: 4rem 0 2rem; }
-    .method-text { font-size: 1.05rem; }
-    .bio-block { margin-bottom: 2.25rem; }
-    .fields-inline { font-size: 0.68rem; }
-    .available { padding: 2rem 1rem; }
-    .availability-grid { grid-template-columns: 1fr; gap: 10px; }
-    .availability-square { min-height: 0; padding: 18px; gap: 0.6rem; }
-    .available-cta { flex-direction: column; align-items: stretch; }
-    .cta-btn { justify-content: center; }
-    .available-fineprint,
-    .available-meta { font-size: 0.58rem; padding: 0 0.5rem; }
-    .available::after { font-size: 5rem; }
-    .ghost pre { font-size: 0.48rem; }
-    .back { margin-top: 2rem; }
-    .audio-btn { font-size: 0.58rem; padding: 0.65rem 1rem; letter-spacing: 0.28em; }
-    .bio-payoff { padding-left: 1rem; }
-    .cred-list li { padding: 0.75rem 0.75rem; }
-    .subsection-label { margin: 2rem 0 1rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .portrait-frame::before,
-    .audio-wave span,
-    .portrait-location .availability-dot {
-      animation: none;
-    }
-    .resume-anchor::before,
-    .availability-square::before,
-    .cta-btn::before {
-      transition: none;
-    }
-  }
-
-  /* ─── PRINT ─── */
-  @media print {
-    :root {
-      --bg: #ffffff;
-      --fg: #0a0a0a;
-      --dim: #555555;
-      --dimmer: #888888;
-      --accent: #0a6ea3;
-      --accent-soft: rgba(10, 110, 163, 0.06);
-      --line: rgba(10, 110, 163, 0.15);
-      --available: #0a6ea3;
-      --spark: #a16207;
-    }
-
-    html, body {
-      background: #fff;
-      color: #0a0a0a;
-    }
-
-    .grid, .scanner, .ghost, .tell, .back, .anchor-nav,
-    .portrait-frame::before, .audio-btn, .audio-wave,
-    .available::after, .resume-anchor::before,
-    .availability-square::before, .cta-btn::before {
-      display: none !important;
-    }
-
-    * {
-      opacity: 1 !important;
-      animation: none !important;
-      transform: none !important;
-      transition: none !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-    }
-
-    main { max-width: 100%; padding: 0; margin: 0; }
-
-    .portrait-frame { border-color: #ccc; background: #f5f5f5; }
-
-    .opening-quote, .method, .available { border-color: #ccc; }
-
-    .tldr-p { border-left: 2px solid #0a6ea3; }
-
-    .cred-list li, .contact { border-color: #ddd; }
-
-    .availability-square {
-      border: 1px solid #ccc !important;
-      background: #f9f9f9 !important;
-      color: #0a0a0a !important;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .availability-square strong { color: #0a0a0a !important; }
-
-    .sq-hint { color: #333 !important; }
-    .sq-index { color: #0a6ea3 !important; opacity: 1 !important; }
-    .sq-badge { color: #0a6ea3 !important; border-color: #0a6ea3 !important; background: transparent !important; }
-    .sq-arrow { display: none !important; }
-
-    .cta-btn {
-      color: #0a6ea3 !important;
-      border-color: #0a6ea3 !important;
-      background: transparent !important;
-    }
-
-    .available-fineprint { color: #555 !important; }
-    .available-meta { color: #888 !important; }
-
-    .bio-payoff { border-left: 2px solid #0a6ea3; }
-
-    .motto-word { color: #0a0a0a !important; }
-    .motto-dot { color: #0a6ea3 !important; }
-
-    a { color: #0a6ea3 !important; border-bottom-color: #0a6ea3 !important; }
-
-    a[href^="mailto:"]::after {
-      content: " (" attr(href) ")";
-      font-size: 0.85em;
-      color: #555;
-    }
-
-    a[href^="tel:"]::after {
-      content: " (" attr(href) ")";
-      font-size: 0.85em;
-      color: #555;
-    }
-
-    a[href^="/"]::after,
-    a[href^="#"]::after,
-    a[href^="http"]::after {
-      content: " (humanstorm.io" attr(href) ")";
-      font-size: 0.85em;
-      color: #555;
-    }
-
-    @page {
-      size: letter;
-      margin: 0.75in;
-    }
-
-    .bio-block, .cred-list li, section, .available, .tldr {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    h1, h2, h3 {
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-  }
-</style>
-</head>
-
-<body>
-
-  <div class="grid"></div>
-  <div class="scanner"></div>
-
-  <div class="ghost" aria-hidden="true">
-    <pre>
-&gt; HUMAN_STORM :: FOUNDER
-
-&gt; CHANGE. FREEDOM. OPERATE. RETURN.
-&gt; WHEN A PROBLEM CAN'T BE SOLVED IN ITS CURRENT FORM,
-&gt; CHANGE THE REPRESENTATION. FIND A NEW SHAPE WHERE
-&gt; THE SOLUTION BECOMES VISIBLE. OPERATE THERE.
-&gt; THEN RETURN — WITH THE ANSWER.
-
-&gt; EMMANUEL CEPHAS, JR.
-&gt; BALTIMORE, MARYLAND, USA. US CITIZEN.
-&gt; AVAILABLE FOR WORK.
-
-&gt; 15+ YEARS. NASA GODDARD. SSA. T. ROWE PRICE. UNDER ARMOUR.
-&gt; PUBLISHED — PHYSICAL REVIEW E.
-&gt; JOHN MATHER NOBEL SCHOLAR.
-&gt; UNDERGRADUATE RESEARCH UNDER DR. SYLVESTER JAMES GATES, JR.
-&gt; INVITED TO THE WHITE HOUSE — CHAMPIONS OF CHANGE.
-
-&gt; contact: emmanuel.cephas@humanstorm.io
-&gt; — for those who compute, not click —
-</pre>
-  </div>
-
-  <main>
-
-    <a class="back" href="/">← Human Storm</a>
-
-    <!-- ─── PORTRAIT HEADER ─── -->
-    <div class="portrait-header">
-      <div class="portrait-frame">
-        <!-- Replace placeholder with:
-           <img src="/founder.jpg" alt="Emmanuel Cephas, Jr.">  -->
-        <div class="portrait-placeholder">photo pending</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Founder — Emmanuel Cephas, Jr. · Human Storm</title>
+    <meta
+      name="description"
+      content="Emmanuel Cephas, Jr. Founder of Human Storm LLC. Systems architecture, NASA COOP continuity engineering, and cryptographic protocol design for environments that cannot afford to fail."
+    />
+    <meta property="og:title" content="Founder — Emmanuel Cephas, Jr. · Human Storm" />
+    <meta
+      property="og:description"
+      content="Systems architecture, NASA Goddard COOP Chief Systems Engineer (2018–2025), Physical Review E author, and founder of Human Storm LLC."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #05070a;
+        --surface: #0b1017;
+        --surface-raised: #101721;
+        --ink-primary: #eef3f8;
+        --ink-body: #d9e2ec;
+        --ink-secondary: #b7c4d3;
+        --ink-muted: #7c8da1;
+        --accent: #4fc3f7;
+        --accent-hover: #7dd5fa;
+        --yellow-glow: #fde047;
+        --yellow-shadow: rgba(253, 224, 71, 0.55);
+        --available: #4ade80;
+        --border: rgba(255, 255, 255, 0.12);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+        --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--ink-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+        letter-spacing: 0.008em;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        text-wrap: balance;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 1px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      section[id],
+      div[id] {
+        scroll-margin-top: 5.5rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ─── ANIMATING HORIZONTAL SCANNER BAR ─── */
+      .scanner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.9), transparent);
+        opacity: 0.4;
+        animation: scan 12s linear infinite;
+        pointer-events: none;
+        z-index: 30;
+        mix-blend-mode: screen;
+      }
+
+      @keyframes scan {
+        0% {
+          transform: translateY(-10px);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.4;
+        }
+        85% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+      }
+
+      /* ─── LAYOUT CONTAINER ─── */
+      .container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+
+      /* ─── TOP BAR (3-ZONE CONTRACT) ─── */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--border);
+        background: rgba(5, 7, 10, 0.9);
+        backdrop-filter: blur(10px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 0.875rem;
+        padding-bottom: 0.875rem;
+      }
+
+      .brand-btn {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+      }
+
+      .brand-btn:hover {
+        color: var(--accent);
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .desktop-nav button {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+      }
+
+      .desktop-nav button:hover {
+        color: var(--accent);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .btn-header-cta {
+        border: 1px solid rgba(79, 195, 247, 0.5);
+        background: rgba(79, 195, 247, 0.1);
+        padding: 0.5rem 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .btn-header-cta:hover {
+        border-color: var(--accent);
+        background: rgba(79, 195, 247, 0.2);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: var(--ink-secondary);
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-menu-btn:hover {
+        border-color: rgba(79, 195, 247, 0.5);
+        color: #fff;
+      }
+
+      .mobile-drawer {
+        border-top: 1px solid var(--border);
+        background: #080c12;
+        padding: 1rem 1.25rem;
+      }
+
+      .mobile-drawer-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 0 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-primary);
+        text-align: left;
+      }
+
+      .mobile-drawer-link:hover {
+        color: var(--accent);
+      }
+
+      .mobile-drawer-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 0.5rem;
+        padding: 0 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--accent);
+        text-align: left;
+      }
+
+      @media (min-width: 768px) {
+        .desktop-nav {
+          display: flex;
+        }
+        .mobile-menu-btn,
+        .mobile-drawer {
+          display: none !important;
+        }
+      }
+
+      /* ─── SHARED TYPOGRAPHY & BUTTONS ─── */
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow-muted {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .eyebrow-yellow {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--yellow-glow);
+      }
+
+      .section-title {
+        margin-top: 0.5rem;
+        font-size: clamp(1.5rem, 2.8vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        padding: 0.75rem 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--bg);
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: var(--surface);
+        padding: 0.75rem 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-primary);
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .inline-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-color: rgba(79, 195, 247, 0.4);
+        text-underline-offset: 4px;
+        transition: color 0.2s ease;
+      }
+
+      .inline-link:hover {
+        color: #fff;
+      }
+
+      /* ─── MAIN SECTIONS ─── */
+      .main-content {
+        padding-top: 2rem;
+        padding-bottom: 5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .main-content {
+          padding-top: 3.5rem;
+        }
+      }
+
+      .context-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .context-switch {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        transition: color 0.2s ease;
+      }
+
+      .context-switch:hover {
+        color: var(--accent);
+      }
+
+      .context-meta {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+      }
+
+      .section-band {
+        border-bottom: 1px solid var(--border);
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .section-band {
+          padding-top: 4rem;
+          padding-bottom: 4rem;
+        }
+      }
+
+      /* ─── 1. HERO SPLIT ─── */
+      .hero-grid {
+        display: grid;
+        gap: 2.5rem;
+        align-items: start;
+        padding-bottom: 3.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr 270px;
+          gap: 3.5rem;
+          padding-bottom: 4rem;
+        }
+      }
+
+      .hero-text {
+        order: 2;
+      }
+
+      .hero-media {
+        order: 1;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-text {
+          order: 1;
+        }
+        .hero-media {
+          order: 2;
+        }
+      }
+
+      .hero-intro {
+        text-align: center;
+      }
+
+      .hero-role {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        font-family: var(--font-mono);
+        letter-spacing: 0.02em;
+      }
+
+      .hero-role-primary {
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--accent);
+      }
+
+      .hero-role-sub {
+        font-size: 0.8125rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+      }
+
+      .hero-anchor {
+        margin: 1.35rem auto 0;
+        max-width: 38rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+        font-weight: 400;
+        line-height: 1.5;
+        color: #fff;
+      }
+
+      .hero-name {
+        margin-top: 0.75rem;
+        font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #fff;
+      }
+
+      .hero-meta {
+        margin-top: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        color: var(--ink-secondary);
+      }
+
+      .hero-meta .avail-link {
+        color: var(--accent);
+        border-bottom: 1px solid rgba(79, 195, 247, 0.35);
+        padding-bottom: 1px;
+        transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
+      }
+
+      .hero-meta .avail-link:hover {
+        color: #ffffff;
+        border-bottom-color: #ffffff;
+        text-shadow: 0 0 14px rgba(79, 195, 247, 0.35);
+      }
+
+      .hero-meta .sep {
+        display: none;
+        margin: 0 0.5rem;
+        color: var(--ink-muted);
+      }
+
+      @media (min-width: 640px) {
+        .hero-meta {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0;
+        }
+        .hero-meta .sep {
+          display: inline;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-intro {
+          text-align: left;
+        }
+        .hero-role {
+          align-items: flex-start;
+        }
+        .hero-meta {
+          justify-content: flex-start;
+        }
+        .hero-anchor {
+          margin-left: 0;
+          margin-right: 0;
+        }
+      }
+
+      .tldr-box {
+        margin-top: 2rem;
+        max-width: 42rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .tldr-p {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--ink-body);
+        padding-left: 1.25rem;
+        border-left: 2px solid rgba(79, 195, 247, 0.3);
+      }
+
+      @media (min-width: 640px) {
+        .tldr-p {
+          font-size: 1.0625rem;
+        }
+      }
+
+      .tldr-p strong {
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .hero-cta-row {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .portrait-box {
+        position: relative;
+        width: 176px;
+        height: 176px;
+        margin: 0 auto;
+        border: 1px solid rgba(79, 195, 247, 0.3);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      @media (min-width: 640px) {
+        .portrait-box {
+          width: 208px;
+          height: 208px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .portrait-box {
+          width: 256px;
+          height: 256px;
+          margin: 0;
+        }
+      }
+
+      .portrait-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+
+      .portrait-fallback {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .portrait-fallback svg {
+        width: 112px;
+        height: 112px;
+        color: rgba(79, 195, 247, 0.45);
+      }
+
+      @media (min-width: 640px) {
+        .portrait-fallback svg {
+          width: 128px;
+          height: 128px;
+        }
+      }
+
+      .portrait-initials {
+        position: absolute;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: #fff;
+      }
+
+      .portrait-caption {
+        margin-top: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      /* ─── 2. TRACK RECORD ─── */
+      .section-header-split {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      @media (min-width: 1024px) {
+        .section-header-split {
+          flex-direction: row;
+          align-items: flex-end;
+        }
+      }
+
+      .capabilities-line {
+        max-width: 38rem;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.7;
+        color: var(--ink-secondary);
+      }
+
+      .capabilities-line .sep {
+        margin: 0 0.5rem;
+        color: var(--ink-muted);
+      }
+
+      .two-col-lists {
+        margin-top: 2.5rem;
+        display: grid;
+        gap: 3rem;
+      }
+
+      @media (min-width: 1024px) {
+        .two-col-lists {
+          grid-template-columns: 1fr 1fr;
+          gap: 3.5rem;
+        }
+      }
+
+      .list-heading {
+        margin-bottom: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .record-list {
+        list-style: none;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .record-list li {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.375rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .record-list li:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 640px) {
+        .record-list li {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 1rem;
+        }
+      }
+
+      .record-main {
+        font-size: 0.96875rem;
+        line-height: 1.65;
+        color: var(--ink-body);
+      }
+
+      .record-main strong {
+        font-weight: 500;
+        color: #fff;
+      }
+
+      .record-sub {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .record-date {
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+      }
+
+      .record-date-muted {
+        color: var(--ink-muted);
+      }
+
+      /* ─── 3. AVAILABLE FOR (ORIGINAL ANIMATED LEFT BORDER + BRIGHT GLOW) ─── */
+      .available-section {
+        position: relative;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+        padding: 2.5rem 1.25rem;
+        border: 1px solid rgba(79, 195, 247, 0.22);
+        background: linear-gradient(135deg, rgba(79, 195, 247, 0.045), transparent 60%);
+      }
+
+      @media (min-width: 640px) {
+        .available-section {
+          padding: 3rem 2rem;
+        }
+      }
+
+      .section-beam {
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        width: 60px;
+        height: 1px;
+        transform: translateX(-50%);
+        background: var(--accent);
+        box-shadow: 0 0 14px rgba(79, 195, 247, 0.6);
+        pointer-events: none;
+      }
+
+      .track-group {
+        margin-top: 2.5rem;
+      }
+
+      .track-group-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (min-width: 768px) {
+        .track-group-header {
+          flex-direction: row;
+          align-items: flex-end;
+        }
+      }
+
+      .track-group-title {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .track-group-title.is-pilot {
+        color: var(--yellow-glow);
+      }
+
+      .track-group-note {
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .track-group-urgent {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+      }
+
+      .advisory-grid-5 {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .advisory-grid-5 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .advisory-grid-5 > :last-child {
+          grid-column: span 2;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .advisory-grid-5 {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .advisory-grid-5 > :nth-child(1),
+        .advisory-grid-5 > :nth-child(2),
+        .advisory-grid-5 > :nth-child(3) {
+          grid-column: span 2;
+        }
+        .advisory-grid-5 > :nth-child(4),
+        .advisory-grid-5 > :nth-child(5) {
+          grid-column: span 3;
+        }
+      }
+
+      .pilots-grid-2 {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .pilots-grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .available-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 185px;
+        border: 1px solid #333;
+        background: #000;
+        padding: 1.25rem;
+        text-align: left;
+        overflow: hidden;
+        isolation: isolate;
+        transition:
+          border-color 0.25s ease,
+          transform 0.25s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .available-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--accent);
+        box-shadow: 0 0 14px rgba(79, 195, 247, 0.85);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .available-card:hover,
+      .available-card:focus-visible {
+        border-color: rgba(79, 195, 247, 0.65);
+        transform: translateY(-2px);
+        box-shadow:
+          0 8px 28px rgba(79, 195, 247, 0.16),
+          0 0 22px rgba(79, 195, 247, 0.12);
+      }
+
+      .available-card:hover::before,
+      .available-card:focus-visible::before {
+        transform: scaleY(1);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+      }
+
+      .card-index {
+        color: var(--accent);
+        opacity: 0.78;
+        transition: opacity 0.3s ease;
+      }
+
+      .available-card:hover .card-index {
+        opacity: 1;
+      }
+
+      .card-index.is-pilot {
+        color: var(--yellow-glow);
+      }
+
+      .card-arrow {
+        color: var(--ink-muted);
+        opacity: 0.55;
+        transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+      }
+
+      .available-card:hover .card-arrow {
+        opacity: 1;
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+
+      .card-title {
+        margin-top: 0.75rem;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #fff;
+      }
+
+      .card-summary {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+        transition: color 0.3s ease;
+      }
+
+      .available-card:hover .card-summary {
+        color: var(--ink-primary);
+      }
+
+      .cta-sweep {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: transparent;
+        border: 1px solid rgba(79, 195, 247, 0.45);
+        color: var(--ink-primary);
+        transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+      }
+
+      .cta-sweep::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(79, 195, 247, 0.24) 0%,
+          rgba(79, 195, 247, 0.14) 60%,
+          rgba(79, 195, 247, 0.06) 100%
+        );
+        transform: translateX(-101%);
+        transition: transform 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+        z-index: -1;
+      }
+
+      .cta-sweep:hover {
+        color: #fff;
+        border-color: var(--accent);
+        box-shadow:
+          0 0 25px rgba(79, 195, 247, 0.2),
+          inset 0 0 18px rgba(79, 195, 247, 0.09);
+      }
+
+      .cta-sweep:hover::before {
+        transform: translateX(0);
+      }
+
+      .field-proof-bar {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+        border: 1px solid rgba(253, 224, 71, 0.28);
+        border-left: 2px solid var(--yellow-glow);
+        background: #000000;
+        padding: 1.25rem 1.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .field-proof-bar {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .available-footer-bar {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .available-footer-bar {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .cta-pair {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .cta-pair {
+          flex-direction: row;
+          width: auto;
+        }
+      }
+
+      /* ─── 4. MOTTO & METHOD (YELLOW GLOW + MOBILE STACK) ─── */
+      .motto-wrap {
+        max-width: 56rem;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .motto-grid {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .motto-grid {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 0.75rem;
+        }
+      }
+
+      .motto-tile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #000000;
+        padding: 0.75rem 1rem;
+        text-align: left;
+        color: var(--ink-primary);
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.35s ease,
+          color 0.3s ease;
+      }
+
+      @media (min-width: 640px) {
+        .motto-tile {
+          flex-direction: column;
+          justify-content: center;
+          text-align: center;
+        }
+      }
+
+      .motto-idx {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        color: var(--ink-muted);
+      }
+
+      .motto-word {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(238, 243, 248, 0.62);
+        transition: color 0.3s ease, text-shadow 0.35s ease;
+      }
+
+      @media (min-width: 640px) {
+        .motto-word {
+          margin-top: 0.25rem;
+        }
+      }
+
+      .motto-tile:hover,
+      .motto-tile.is-active {
+        border-color: rgba(79, 195, 247, 0.45);
+        background-color: #000000;
+        box-shadow: 0 0 22px rgba(253, 224, 71, 0.12);
+      }
+
+      .motto-tile:hover .motto-word,
+      .motto-tile.is-active .motto-word {
+        color: var(--yellow-glow);
+        text-shadow:
+          0 0 20px rgba(253, 224, 71, 0.65),
+          0 0 40px rgba(253, 224, 71, 0.25);
+      }
+
+      .motto-meaning {
+        margin-top: 1rem;
+        min-height: 1.5rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .motto-meaning-word {
+        font-family: var(--font-mono);
+        color: var(--yellow-glow);
+        text-shadow: 0 0 12px rgba(253, 224, 71, 0.4);
+      }
+
+      .method-card {
+        max-width: 48rem;
+        margin: 3rem auto 0;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1.75rem;
+        text-align: center;
+      }
+
+      @media (min-width: 640px) {
+        .method-card {
+          padding: 2.5rem;
+        }
+      }
+
+      .quote-text {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 1.875rem);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        color: #fff;
+      }
+
+      .quote-attrib {
+        margin-top: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .method-divider {
+        margin: 1.75rem 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .method-statement {
+        margin-top: 1rem;
+        font-size: clamp(1.0625rem, 2vw, 1.25rem);
+        line-height: 1.75;
+        color: var(--ink-primary);
+      }
+
+      .method-statement strong {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .audio-controls {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .voice-scope-wrap {
+        margin-top: 1.15rem;
+        width: 100%;
+        max-width: 24rem;
+        height: 58px;
+        border: 1px solid rgba(79, 195, 247, 0.28);
+        background: #000000;
+        padding: 0.25rem 0.5rem;
+        box-shadow:
+          0 0 20px rgba(79, 195, 247, 0.08),
+          inset 0 0 18px rgba(79, 195, 247, 0.06);
+      }
+
+      .voice-scope-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .audio-status {
+        margin-top: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+      }
+
+      /* ─── 5. ORIGIN, TRAJECTORY & CURRENT SYSTEMS ─── */
+      .origin-grid {
+        margin-top: 2.5rem;
+        display: grid;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .origin-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 3rem;
+        }
+      }
+
+      .origin-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .origin-col h3 {
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .origin-col p {
+        font-size: 0.96875rem;
+        line-height: 1.8;
+        color: var(--ink-body);
+      }
+
+      .origin-col strong {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .origin-callout {
+        margin: 0.25rem 0;
+        padding-left: 1.25rem;
+        border-left: 2px solid var(--accent);
+        color: #fff !important;
+      }
+
+      /* ─── 6. CONTACT & RÉSUMÉ ─── */
+      .contact-section {
+        padding-top: 3.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-section {
+          padding-top: 4rem;
+        }
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .contact-card {
+        border: 1px solid rgba(79, 195, 247, 0.25);
+        background: var(--surface);
+        padding: 1.5rem;
+      }
+
+      .resume-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .contact-card,
+        .resume-card {
+          padding: 2rem;
+        }
+      }
+
+      .channel-rows {
+        margin-top: 1.75rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .channel-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .channel-value {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--ink-primary);
+      }
+
+      .channel-btns {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 38px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 0.375rem 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .btn-mini:hover {
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .security-note {
+        margin-top: 1rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        padding: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+      }
+
+      /* ─── COMPANY OVERVIEW VIEW ─── */
+      .company-hero {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 3.5rem;
+      }
+
+      .company-headline {
+        margin-top: 1rem;
+        max-width: 56rem;
+        font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #fff;
+      }
+
+      .company-lead {
+        margin-top: 1.5rem;
+        max-width: 42rem;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        color: var(--ink-secondary);
+      }
+
+      .proof-strip {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .proof-strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .proof-stat {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #fff;
+      }
+
+      .proof-label {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .handoff-box {
+        margin-top: 3.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5rem;
+        border: 1px solid rgba(79, 195, 247, 0.25);
+        background: var(--surface);
+        padding: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .handoff-box {
+          flex-direction: row;
+          align-items: center;
+          padding: 2.5rem;
+        }
+      }
+
+      /* ─── FOOTER ─── */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .footer-links button {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        transition: color 0.2s ease;
+      }
+
+      .footer-links button:hover {
+        color: var(--accent);
+      }
+
+      /* ─── MODALS ─── */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(4px);
+        padding: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .modal-backdrop {
+          padding: 1.5rem;
+        }
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 44rem;
+        max-height: 92vh;
+        overflow-y: auto;
+        border: 1px solid rgba(79, 195, 247, 0.3);
+        background: var(--surface);
+        padding: 1.25rem;
+        color: var(--ink-primary);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      .modal-panel.is-wide {
+        max-width: 48rem;
+      }
+
+      @media (min-width: 640px) {
+        .modal-panel {
+          padding: 2rem;
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--ink-secondary);
+      }
+
+      .modal-close:hover {
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .form-stack {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .form-row-2 {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .form-row-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+      }
+
+      .field-input {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: var(--bg);
+        padding: 0.75rem 0.875rem;
+        font-size: 0.875rem;
+        color: #fff;
+      }
+
+      .field-input:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .nda-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        padding: 0.875rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .nda-label input {
+        margin-top: 0.2rem;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+      }
+
+      .form-error {
+        border: 1px solid rgba(244, 63, 94, 0.45);
+        background: rgba(244, 63, 94, 0.1);
+        padding: 0.65rem 0.875rem;
+        font-size: 0.875rem;
+        color: #fecdd3;
+      }
+
+      .packet-box {
+        margin-top: 1.25rem;
+        max-height: 14rem;
+        overflow: auto;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        padding: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        white-space: pre-wrap;
+      }
+
+      .packet-actions {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .packet-actions {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .modal-panel.is-demo {
+        max-width: 28rem;
+      }
+
+      .demo-video-wrap {
+        margin-top: 1.25rem;
+        border: 1px solid rgba(79, 195, 247, 0.28);
+        background: #000000;
+        padding: 0.5rem;
+      }
+
+      .demo-video {
+        display: block;
+        width: 100%;
+        max-height: 62vh;
+        aspect-ratio: 9 / 16;
+        object-fit: contain;
+        background: #000000;
+        margin: 0 auto;
+      }
+
+      .demo-fallback {
+        padding: 2rem 1.25rem;
+        text-align: center;
+        border: 1px dashed rgba(79, 195, 247, 0.3);
+        background: #05070a;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .scanner {
+          display: none;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        html,
+        body {
+          background: #fff !important;
+          color: #0a0a0a !important;
+        }
+        .site-header,
+        .scanner,
+        .no-print {
+          display: none !important;
+        }
+        * {
+          box-shadow: none !important;
+          text-shadow: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Animating Horizontal Scanner Bar -->
+    <div class="scanner" aria-hidden="true"></div>
+
+    <!-- Top Navigation (3-Zone Contract) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" id="brand-switch-btn" class="brand-btn" title="Switch between Founder and Company views">
+          Human Storm
+        </button>
+
+        <nav class="desktop-nav" aria-label="Primary sections">
+          <button type="button" data-nav="origin">Origin</button>
+          <button type="button" data-nav="work">Work</button>
+          <button type="button" data-nav="available">Available</button>
+          <button type="button" data-nav="method">Method</button>
+          <button type="button" data-nav="contact">Contact</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="header-brief-btn" class="btn-header-cta">Bring a Problem</button>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
-      <h1 class="portrait-name">Emmanuel Cephas, Jr.</h1>
-      <div class="portrait-role">Founder &amp; Principal Engineer</div>
-      <div class="portrait-location">
-        <span>Baltimore, Maryland, USA</span>
-        <span class="sep">·</span>
-        <span>US Citizen</span>
-        <span class="sep">·</span>
-        <a href="#available" class="availability">
-          <span class="availability-dot"></span>
-          <span>Available for work</span>
-        </a>
+
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <button type="button" class="mobile-drawer-link" data-nav="origin">
+          <span>Origin</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="work">
+          <span>Work</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="available">
+          <span>Available</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="method">
+          <span>Method</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="contact">
+          <span>Contact</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" id="mobile-switch-view-btn" class="mobile-drawer-switch">
+          <span>View Human Storm Company Page</span><span aria-hidden="true">→</span>
+        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- ─── TLDR ─── -->
-    <div class="tldr">
-      <div class="tldr-label">TLDR</div>
-      <p class="tldr-p">
-        As a teenager, with <strong>no training</strong>, I built a <strong>covert communication protocol</strong> using
-        a <strong>porch light</strong> and my family's shared <strong>phone</strong> — just to talk to someone I cared about.
-      </p>
-      <p class="tldr-p">
-        Now: <strong>15+ years of engineering</strong> across <strong>NASA Goddard</strong>, the <strong>Social Security
-          Administration</strong>, <strong>T. Rowe Price</strong>, and <strong>Under Armour</strong>. Founder of
-        <strong>Human Storm LLC</strong>. Open to new work. <a class="tldr-link" href="#resume">Résumé →</a>
-      </p>
-    </div>
-
-    <!-- ─── ANCHOR NAV ─── -->
-    <nav class="anchor-nav" aria-label="Sections">
-      <a href="#motto">Motto</a>
-      <span class="divider">·</span>
-      <a href="#method">Method</a>
-      <span class="divider">·</span>
-      <a href="#work">Work</a>
-      <span class="divider">·</span>
-      <a href="#available">Available</a>
-      <span class="divider">·</span>
-      <a href="#resume">Résumé</a>
-      <span class="divider">·</span>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <!-- ─── MOTTO ─── -->
-    <div class="motto" id="motto">
-      <div class="motto-line">
-        <span class="motto-word">Change</span>
-        <span class="motto-dot">·</span>
-        <span class="motto-word">Freedom</span>
-        <span class="motto-dot">·</span>
-        <span class="motto-word">Operate</span>
-        <span class="motto-dot">·</span>
-        <span class="motto-word">Return</span>
-        <span class="motto-dot">·</span>
-        <span class="motto-word">Emerge</span>
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 1: FOUNDER DOSSIER                                            -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <main id="founder-view" class="container main-content">
+      <div class="context-bar">
+        <button type="button" id="to-company-btn" class="context-switch">
+          ← Human Storm Company Overview
+        </button>
+        <span class="context-meta">Founder Dossier · Maryland MBE #24-491</span>
       </div>
-    </div>
 
-    <!-- ─── OPENING QUOTE ─── -->
-    <div class="opening-quote">
-      <div class="opening-quote-text">
-        <span class="q-mark">“</span>I created my own code to follow.<span class="q-mark">”</span>
-      </div>
-      <div class="opening-quote-attrib">E.C.</div>
-    </div>
+      <!-- 1. PORTRAIT + HERO + TLDR -->
+      <section class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-intro">
+            <div class="hero-role">
+              <p class="hero-role-primary">High-Stakes Crisis Architect &amp; Principal Fixer</p>
+              <p class="hero-role-sub">Founder · Human Storm LLC</p>
+            </div>
+            <h1 class="hero-name">Emmanuel Cephas, Jr.</h1>
 
-    <!-- ─── ABOUT ─── -->
-    <div class="bio">
+            <p class="hero-meta">
+              <span>Baltimore, Maryland, USA</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>US Citizen</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <a href="#available" class="avail-link">Open for work &amp; pilots</a>
+            </p>
 
-      <div class="bio-block">
-        <div class="bio-label">Origin</div>
+            <p class="hero-anchor">
+              I work across boundaries—physics to cybersecurity—solving problems where single-discipline teams stall.
+            </p>
+          </div>
 
-        <p class="bio-p">
-          He came of age in <strong>Baltimore</strong> in a household that <strong>could not hold</strong>.
+          <div class="tldr-box">
+            <p class="eyebrow-muted">TLDR</p>
+            <p class="tldr-p">
+              As a teenager, with <strong>no training</strong>, I built a
+              <strong>covert communication protocol</strong> using a <strong>porch light</strong> and my family's shared
+              <strong>phone</strong> — just to speak with someone I cared about.
+            </p>
+            <p class="tldr-p">
+              Emancipated in court at <strong>17</strong>. Conducting
+              <strong>quantum computing research at NASA Goddard</strong> at <strong>18</strong>.
+              <strong>Physical Review E</strong> author, <strong>John Mather Nobel Scholar</strong>, and
+              <strong>White House Champions of Change</strong> honoree.
+            </p>
+            <p class="tldr-p">
+              <strong>15+ years</strong> across <strong>NASA Goddard</strong> (COOP Chief Systems Engineer),
+              <strong>SSA</strong>, <strong>T. Rowe Price</strong>, and <strong>Under Armour</strong>. Today I run
+              <strong>Human Storm LLC</strong> (MD MBE #24-491) as a one-person R&amp;D lab — from cryptographic
+              protocols to <strong>ARO24 (patent pending)</strong>, a portable power-outage monitor live in West Africa
+              and tracked from the USA.
+            </p>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" id="hero-brief-btn" class="btn-primary">
+              <span>Bring Me the Problem</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="hero-resume-btn" class="btn-secondary">
+              <span>Executive Résumé</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="portrait-box">
+            <!-- Place founder.png in repo root (or public/ if using Vite) to show your photo; falls back cleanly to EC monogram -->
+            <img id="founder-photo" src="./founder.png" alt="Emmanuel Cephas, Jr." referrerpolicy="no-referrer" />
+            <div id="portrait-fallback" class="portrait-fallback hidden">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="1"></circle>
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="52"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="0.75"
+                  stroke-dasharray="4 6"
+                ></circle>
+                <line x1="80" y1="6" x2="80" y2="24" stroke="currentColor" stroke-width="1"></line>
+                <line x1="80" y1="136" x2="80" y2="154" stroke="currentColor" stroke-width="1"></line>
+                <line x1="6" y1="80" x2="24" y2="80" stroke="currentColor" stroke-width="1"></line>
+                <line x1="136" y1="80" x2="154" y2="80" stroke="currentColor" stroke-width="1"></line>
+              </svg>
+              <span class="portrait-initials">EC</span>
+              <span class="portrait-caption">Principal Architect</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HIGH-STAKES ENGAGEMENTS & CREDENTIALS -->
+      <section id="work" class="section-band">
+        <div class="section-header-split">
+          <div>
+            <p class="eyebrow">Verified Track Record</p>
+            <h2 class="section-title">High-Stakes Engagements &amp; Credentials</h2>
+          </div>
+
+          <p class="capabilities-line">
+            <span>Systems Architecture</span><span class="sep" aria-hidden="true">·</span>
+            <span>Continuity of Operations Planning (COOP)</span><span class="sep" aria-hidden="true">·</span>
+            <span>Cryptographic Protocol Design</span><span class="sep" aria-hidden="true">·</span>
+            <span>Reliability Engineering</span><span class="sep" aria-hidden="true">·</span>
+            <span>Distributed Monitoring</span><span class="sep" aria-hidden="true">·</span>
+            <span>Test Automation &amp; SDET</span><span class="sep" aria-hidden="true">·</span>
+            <span>Software Engineering</span>
+          </p>
+        </div>
+
+        <div class="two-col-lists">
+          <div>
+            <h3 class="list-heading">Experience</h3>
+            <ul class="record-list">
+              <li>
+                <div class="record-main">
+                  <strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity of Operations
+                  Planning (COOP)
+                </div>
+                <span class="record-date tabular-nums">2018–2025</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>Human Storm LLC</strong> — Founder &amp; Principal Engineer · 15+ years across systems &amp;
+                  software architecture
+                </div>
+                <span class="record-date tabular-nums">Active</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>Social Security Administration</strong> — Test Automation Lead, HACPS
+                </div>
+                <span class="record-date tabular-nums">2018–2020</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>T. Rowe Price</strong> — Senior Software Development Engineer in Test
+                </div>
+                <span class="record-date tabular-nums">2017–2018</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>Under Armour</strong> — Automated Testing &amp; REST API Development
+                </div>
+                <span class="record-date tabular-nums">2014–2015</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>University of Maryland</strong> — Undergraduate Research — Supersymmetry &amp; M-theory under
+                  Dr. Sylvester James Gates, Jr.
+                </div>
+                <span class="record-date tabular-nums">2003</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>NASA Goddard Space Flight Center</strong> — Quantum Computing Research
+                </div>
+                <span class="record-date tabular-nums">Age 18</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="list-heading">Education, Publications &amp; Honors</h3>
+            <ul class="record-list">
+              <li>
+                <div class="record-main">
+                  <strong>Published — Physical Review E 83:061303</strong>
+                  <p class="record-sub">
+                    Co-authored peer-reviewed research applying network theory to experimental physics.
+                    <a
+                      href="https://arxiv.org/abs/1102.0324"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      arXiv:1102.0324 ↗
+                    </a>
+                  </p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">June 2011</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>John Mather Nobel Scholar Award</strong>
+                  <p class="record-sub">
+                    Awarded directly by Nobel Laureate Dr. John C. Mather (NASA Goddard).
+                    <a
+                      href="https://spacegrant.org/programs/john-mather/john-mather-2010/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      Scholar profile ↗
+                    </a>
+                  </p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2010</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>White House Champions of Change Invitee</strong>
+                  <p class="record-sub">
+                    Recognized for my invention, Miyagi, a gesture-based mathematics education platform.
+                    <a
+                      href="https://bmecommunity.wordpress.com/2013/08/14/bme-winner-receives-an-invitation-to-the-white-house/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      White House citation ↗
+                    </a>
+                  </p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2013</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>Certified Minority Business Enterprise (MBE)</strong>
+                  <p class="record-sub">
+                    State of Maryland Certification #24-491 — federal, state, and prime subcontract eligible.
+                  </p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">Active</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>B.S. Physics</strong>
+                  <p class="record-sub">University of Maryland, College Park</p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2007</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>B.S. Computer Science, Cum Laude</strong>
+                  <p class="record-sub">Frostburg State University</p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2007</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>Sprint MVP Award — T. Rowe Price</strong>
+                  <p class="record-sub">Self Serve Digital Journey engineering recognition.</p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2017</span>
+              </li>
+              <li>
+                <div class="record-main">
+                  <strong>National Black Engineer of the Year Award</strong>
+                  <p class="record-sub">Student Leadership honor.</p>
+                </div>
+                <span class="record-date record-date-muted tabular-nums">2004</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. AVAILABLE FOR (4-COLUMN DESKTOP GRID + CYAN GLOW) -->
+      <section id="available" class="section-band available-section">
+        <div class="section-beam" aria-hidden="true"></div>
+
+        <div class="section-header-split">
+          <div>
+            <p class="eyebrow">Available For</p>
+            <h2 class="section-title">Selective Engagements &amp; Live Pilots</h2>
+          </div>
+          <p class="eyebrow-muted">Selective engagements · Pilots available · Q1 2027 onward</p>
+        </div>
+
+        <div class="track-group">
+          <div class="track-group-header">
+            <div>
+              <p class="track-group-title">01 — Crisis &amp; Advisory Engagements</p>
+              <p class="track-group-note">
+                Active fires, continuity architecture, and critical systems — direct intake or emergency call.
+              </p>
+            </div>
+            <p class="track-group-urgent">
+              Active crisis? <a href="tel:+14437684642" class="inline-link tabular-nums">+1 (443) 768-4642</a>
+            </p>
+          </div>
+
+          <div class="advisory-grid-5">
+            <button type="button" class="available-card" data-brief="system-autopsy">
+              <div>
+                <div class="card-top">
+                  <span class="card-index">01 · Engagement</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">High-Stakes Architecture &amp; System Autopsies</h3>
+              </div>
+              <p class="card-summary">
+                Reverse-engineer what broke, why it failed under real conditions, and what to replace.
+              </p>
+            </button>
+
+            <button type="button" class="available-card" data-brief="coop">
+              <div>
+                <div class="card-top">
+                  <span class="card-index">02 · Engagement</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">Continuity of Operations Planning (COOP)</h3>
+              </div>
+              <p class="card-summary">
+                Operational continuity architecture for missions and infrastructure that cannot go dark.
+              </p>
+            </button>
+
+            <button type="button" class="available-card" data-brief="protocol-design">
+              <div>
+                <div class="card-top">
+                  <span class="card-index">03 · Engagement</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">Complex Protocol &amp; Cryptographic Design</h3>
+              </div>
+              <p class="card-summary">
+                Wire formats, hardware/software attestation, and threat models built from first principles.
+              </p>
+            </button>
+
+            <button type="button" class="available-card" data-brief="emergency-intervention">
+              <div>
+                <div class="card-top">
+                  <span class="card-index">04 · Engagement</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">Emergency Technical Intervention</h3>
+              </div>
+              <p class="card-summary">
+                Fractional principal engineer for active incidents, stalled migrations, and quiet fires.
+              </p>
+            </button>
+
+            <button type="button" class="available-card" data-brief="rapid-prototype">
+              <div>
+                <div class="card-top">
+                  <span class="card-index">05 · Engagement</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">Rapid Prototype &amp; Framework Development</h3>
+              </div>
+              <p class="card-summary">
+                I help prove your concept, or build a solution that your team can take over.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <div class="track-group">
+          <div class="track-group-header">
+            <div>
+              <p class="track-group-title is-pilot">02 — Deployable Hardware &amp; Protocol Pilots</p>
+              <p class="track-group-note">
+                Field-tested R&amp;D systems ready for scoped enterprise or infrastructure evaluation.
+              </p>
+            </div>
+            <p class="eyebrow-muted">Paid pilots · Scoped per deployment</p>
+          </div>
+
+          <div class="field-proof-bar">
+            <div style="max-width: 44rem;">
+              <p class="eyebrow-yellow">Pilot 01 · ARO24 · Adaptive Reliability Oracle · Patent Pending</p>
+              <p style="margin-top: 0.35rem; font-size: 1rem; font-weight: 500; color: #ffffff;">
+                Plug-in power monitor. Zero blind spots. Live in West Africa, tracked in real time from the US.
+              </p>
+              <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
+                Works anywhere with a standard outlet — Earth or Space. The second power drops or returns, you get an
+                instant SMS. No need to wait in the dark. You also get a live map update — locked down with hardware
+                security signing.
+              </p>
+            </div>
+
+            <div class="cta-pair" style="flex-shrink: 0;">
+              <button type="button" class="btn-secondary cta-sweep" data-demo-open>
+                <span>Watch Bench Demo</span>
+                <span aria-hidden="true">▶</span>
+              </button>
+              <button type="button" class="btn-primary" data-brief="aro24">
+                <span>Request Pilot</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pilots-grid-2">
+            <button type="button" class="available-card" data-brief="cdp">
+              <div>
+                <div class="card-top">
+                  <span class="card-index is-pilot">Pilot 02</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">CDP · Controlled Disclosure Protocol</h3>
+              </div>
+              <p class="card-summary">
+                Cryptographic selective-reveal protocol engineered for regulated, audit-bound, or adversarial disclosure
+                contexts.
+              </p>
+            </button>
+
+            <button type="button" class="available-card" data-brief="rap-battle">
+              <div>
+                <div class="card-top">
+                  <span class="card-index is-pilot">Pilot 03</span>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title">RAP BATTLE Protocol</h3>
+              </div>
+              <p class="card-summary">
+                Recognizable Agency Protocol + Biophysical Attestation Temporal Tremor Local Evaluation — device-level
+                entropy to separate human agency from automated bots.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <div class="available-footer-bar">
+          <div>
+            <p style="font-size: 0.9375rem; font-weight: 500; color: #fff;">
+              Every serious inquiry receives a direct response within 72 hours.
+            </p>
+            <p class="eyebrow-muted" style="margin-top: 0.25rem; text-transform: none; letter-spacing: 0.03em;">
+              Paid pilots. Scoped per engagement.
+            </p>
+          </div>
+
+          <div class="cta-pair">
+            <button type="button" class="btn-secondary cta-sweep" data-brief="system-autopsy">
+              <span>Bring me the problem</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn-secondary cta-sweep" style="border-color: rgba(79, 195, 247, 0.7);" data-brief="aro24">
+              <span>Start a pilot conversation</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. OPERATING MOTTO & METHOD -->
+      <section id="method" class="section-band">
+        <div class="motto-wrap">
+          <p class="eyebrow">Operating Motto</p>
+
+          <div class="motto-grid" id="motto-grid">
+            <button type="button" class="motto-tile is-active" data-motto-idx="0">
+              <span class="motto-idx">01</span>
+              <span class="motto-word">Change</span>
+            </button>
+            <button type="button" class="motto-tile" data-motto-idx="1">
+              <span class="motto-idx">02</span>
+              <span class="motto-word">Freedom</span>
+            </button>
+            <button type="button" class="motto-tile" data-motto-idx="2">
+              <span class="motto-idx">03</span>
+              <span class="motto-word">Operate</span>
+            </button>
+            <button type="button" class="motto-tile" data-motto-idx="3">
+              <span class="motto-idx">04</span>
+              <span class="motto-word">Return</span>
+            </button>
+            <button type="button" class="motto-tile" data-motto-idx="4">
+              <span class="motto-idx">05</span>
+              <span class="motto-word">Emerge</span>
+            </button>
+          </div>
+
+          <p class="motto-meaning" id="motto-meaning">
+            <span class="motto-meaning-word">Change:</span> Reframe the problem outside the representation where it
+            appears unsolvable.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <p class="quote-text">“I created my own code to follow.”</p>
+          <p class="quote-attrib">E.C.</p>
+
+          <div class="method-divider"></div>
+
+          <p class="eyebrow-muted">Method</p>
+          <p class="method-statement">
+            “When a problem can't be solved in its current form, <strong>CHANGE</strong> the representation. Find
+            <strong>FREEDOM</strong> in the new shape where the solution becomes visible. <strong>OPERATE</strong>
+            there. Then <strong>RETURN</strong> — with the answer.”
+          </p>
+
+          <div class="audio-controls">
+            <audio id="mantra-audio" preload="none" src="./mantra.mp3"></audio>
+            <button type="button" id="audio-toggle-btn" class="btn-secondary cta-sweep">
+              <span id="audio-btn-icon" aria-hidden="true">▶</span>
+              <span id="audio-btn-label">Hear me say it</span>
+            </button>
+            <div id="voice-scope-wrap" class="voice-scope-wrap hidden" aria-hidden="true">
+              <canvas id="voice-scope" class="voice-scope-canvas"></canvas>
+            </div>
+            <p id="audio-status" class="audio-status hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ORIGIN, TRAJECTORY & WHAT I BUILD NOW -->
+      <section id="origin" class="section-band">
+        <p class="eyebrow">Background &amp; Architecture</p>
+        <h2 class="section-title">Origin, Trajectory &amp; Current Systems</h2>
+
+        <div class="origin-grid">
+          <article class="origin-col">
+            <h3>01. Origin</h3>
+            <p>
+              I came of age in <strong>Baltimore</strong> in a household that <strong>could not hold</strong>.
+            </p>
+            <p class="origin-callout">
+              At seventeen, I defended myself in court and <strong>won freedom</strong> for myself and my siblings from
+              an extremely unsafe home.
+            </p>
+            <p>
+              The lesson was absolute: when the environment is hostile and the <strong>rules are broken</strong>, I do
+              not wait for permission. I <strong>reverse-engineer the constraints</strong> and build a new way out.
+            </p>
+          </article>
+
+          <article class="origin-col">
+            <h3>02. Trajectory</h3>
+            <p>
+              At <strong>eighteen</strong>—one year after winning emancipation—I was conducting
+              <strong>quantum computing research</strong> at <strong>NASA Goddard Space Flight Center</strong>.
+            </p>
+            <p>
+              That same <strong>first-principles drive</strong> carried me into <strong>theoretical physics</strong> —
+              studying <strong>Supersymmetry</strong> and <strong>M-theory</strong> under
+              <a
+                href="https://spp.umd.edu/our-community/faculty-staff/sylvester-james-gates-jr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-link"
+              >
+                Dr. Sylvester James Gates, Jr.
+              </a>
+            </p>
+            <p>
+              I earned a
+              <a
+                href="https://spacegrant.org/programs/john-mather/john-mather-2010/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-link"
+              >
+                John Mather Nobel Scholars Award
+              </a>
+              directly from Nobel Laureate
+              <a
+                href="https://science.gsfc.nasa.gov/sci/bio/john.c.mather"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-link"
+              >
+                Dr. John C. Mather
+              </a>
+              , and co-authored peer-reviewed research in
+              <a
+                href="https://arxiv.org/abs/1102.0324"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-link"
+              >
+                Physical Review E
+              </a>
+              applying network theory to experimental physics.
+            </p>
+          </article>
+
+          <article class="origin-col">
+            <h3>03. The R&amp;D Lab &amp; Stack</h3>
+            <p>
+              I run <strong>Human Storm LLC</strong> as a one-person R&amp;D lab across cryptography, physical
+              infrastructure, and control theory.
+            </p>
+            <p>
+              Over the past year, I architected a <strong>10+ protocol stack</strong> — from proprietary inference and
+              hardware attestation to <strong>ARO24 (patent pending)</strong>, engineered to act only when real-world
+              signals stabilize.
+            </p>
+            <p style="color: var(--ink-secondary);">
+              Some are fielded. Some are pilot-ready under NDA. The core engines stay in the vault.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. SECURE CONTACT & RÉSUMÉ -->
+      <section id="contact" class="contact-section">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="eyebrow">Direct Reachability</p>
+            <h2 class="section-title" style="font-size: 1.5rem;">Initiate a Brief</h2>
+            <p style="margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-secondary);">
+              Use the structured brief below so your inquiry never gets lost to a broken desktop mail client — or copy
+              my direct address for your preferred secure channel.
+            </p>
+
+            <div class="hero-cta-row" style="margin-top: 1.5rem;">
+              <button type="button" id="contact-brief-btn" class="btn-primary">
+                <span>Open Problem Brief</span>
+              </button>
+              <button type="button" id="nda-toggle-btn" class="btn-secondary">
+                <span>NDA &amp; Security Workflow</span>
+              </button>
+            </div>
+
+            <div id="security-note" class="security-note hidden">
+              Share only high-level problem framing in an initial brief. If your architecture involves regulated,
+              defense, or pre-patent material, select <strong style="color: #fff;">Require mutual NDA</strong> in the
+              brief form—I execute mutual confidentiality prior to technical deep dives or out-of-band key exchange.
+            </div>
+
+            <div class="channel-rows">
+              <div class="channel-row">
+                <span class="channel-value">emmanuel.cephas@humanstorm.io</span>
+                <div class="channel-btns">
+                  <button type="button" class="btn-mini" id="copy-email-btn">Copy</button>
+                  <a href="mailto:emmanuel.cephas@humanstorm.io" class="btn-mini">Mail App</a>
+                </div>
+              </div>
+              <div class="channel-row">
+                <span class="channel-value tabular-nums">+1 (443) 768-4642</span>
+                <div class="channel-btns">
+                  <button type="button" class="btn-mini" id="copy-phone-btn">Copy</button>
+                  <a href="tel:+14437684642" class="btn-mini">Call</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="resume-card">
+            <div>
+              <p class="eyebrow-muted">Executive Curriculum Vitae</p>
+              <h2 class="section-title" style="font-size: 1.5rem;">Full Résumé &amp; Procurement Dossier</h2>
+              <p style="margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-secondary);">
+                Includes 15+ years across NASA Goddard (COOP Chief Systems Engineer), Social Security Administration, T.
+                Rowe Price, and Under Armour, plus Maryland MBE certification details (#24-491).
+              </p>
+            </div>
+
+            <div class="hero-cta-row" style="margin-top: 2rem;">
+              <a
+                href="./Emmanuel_Cephas_Jr_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Emmanuel_Cephas_Jr_Resume.pdf"
+                class="btn-primary"
+              >
+                <span>Download Formal PDF</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button type="button" class="btn-secondary" data-brief="executive-inquiry">
+                <span>Request Tailored Version →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 2: HUMAN STORM COMPANY OVERVIEW                               -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <main id="company-view" class="container main-content hidden">
+      <section class="company-hero">
+        <p class="eyebrow">Human Storm LLC · Baltimore, Maryland · Maryland MBE #24-491</p>
+        <h1 class="company-headline">Systems engineered for environments that cannot afford to fail.</h1>
+        <p class="company-lead">
+          Independent systems architecture, Continuity of Operations Planning (COOP), and cryptographic protocol
+          engineering—led by former NASA Goddard COOP Chief Systems Engineer Emmanuel Cephas, Jr.
         </p>
 
-        <p class="bio-p">
-          As a teenager, with no tools and no training, he engineered a <strong>covert communication protocol</strong>
-          using a porch light and a shared phone line — just to speak with someone he cared about without anyone in the
-          house knowing.
-        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary" data-brief="system-autopsy">
+            <span>Bring a Problem</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" id="company-to-founder-btn" class="btn-secondary">
+            <span>Meet the Founder</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
 
-        <p class="bio-p bio-payoff">
-          At seventeen, he defended himself in court and <strong>won freedom</strong> for himself and his siblings from
-          an extremely unsafe home.
-        </p>
+        <div class="proof-strip">
+          <div>
+            <p class="proof-stat tabular-nums">2018–2025</p>
+            <p class="proof-label">NASA Goddard COOP Chief Systems Engineer</p>
+          </div>
+          <div>
+            <p class="proof-stat tabular-nums">15+ Years</p>
+            <p class="proof-label">Federal, FinTech &amp; Critical Architecture</p>
+          </div>
+          <div>
+            <p class="proof-stat">Phys. Rev. E</p>
+            <p class="proof-label">Peer-reviewed network theory publication</p>
+          </div>
+          <div>
+            <p class="proof-stat">MD MBE #24-491</p>
+            <p class="proof-label">US Citizen · Prime &amp; Direct Eligible</p>
+          </div>
+        </div>
+      </section>
 
-        <p class="bio-p">
-          The lesson was absolute: when the environment is hostile and the <strong>rules are broken</strong>, do not
-          wait for permission. You <strong>reverse-engineer the constraints</strong> and build a new way out.
-        </p>
+      <section class="section-band">
+        <div class="section-header-split">
+          <div>
+            <p class="eyebrow-yellow">Deployable Specifications &amp; Hardware</p>
+            <h2 class="section-title">Active Pilot Programs</h2>
+          </div>
+          <p style="max-width: 26rem; font-size: 0.875rem; color: var(--ink-muted);">
+            Pilot fees apply. Scope, hardware deployment, and attestation requirements are set per engagement.
+          </p>
+        </div>
+
+        <div class="field-proof-bar">
+          <div style="max-width: 44rem;">
+            <p class="eyebrow-yellow">Pilot 01 · ARO24 · Adaptive Reliability Oracle · Patent Pending</p>
+            <p style="margin-top: 0.35rem; font-size: 1rem; font-weight: 500; color: #ffffff;">
+              Plug-in power monitor. Zero blind spots. Live in West Africa, tracked in real time from the US.
+            </p>
+            <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
+              Works anywhere with a standard outlet — Earth or Space. The second power drops or returns, you get an
+              instant SMS. No need to wait in the dark. You also get a live map update — locked down with hardware
+              security signing.
+            </p>
+          </div>
+
+          <div class="cta-pair" style="flex-shrink: 0;">
+            <button type="button" class="btn-secondary cta-sweep" data-demo-open>
+              <span>Watch Bench Demo</span>
+              <span aria-hidden="true">▶</span>
+            </button>
+            <button type="button" class="btn-primary" data-brief="aro24">
+              <span>Request Pilot</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pilots-grid-2">
+          <button type="button" class="available-card" data-brief="cdp">
+            <div>
+              <div class="card-top">
+                <span class="card-index is-pilot">Pilot 02</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">CDP · Controlled Disclosure Protocol</h3>
+              <p class="card-summary">
+                Cryptographic selective-reveal protocol engineered for regulated, audit-bound, or adversarial
+                disclosure contexts.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+              Request pilot brief →
+            </span>
+          </button>
+
+          <button type="button" class="available-card" data-brief="rap-battle">
+            <div>
+              <div class="card-top">
+                <span class="card-index is-pilot">Pilot 03</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">RAP BATTLE Protocol</h3>
+              <p class="card-summary">
+                Recognizable Agency Protocol + Biophysical Attestation Temporal Tremor Local Evaluation — device-level
+                entropy to separate human agency from automated bots.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+              Request pilot brief →
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <p class="eyebrow">Principal Practice</p>
+        <h2 class="section-title">Advisory &amp; High-Stakes Engagements</h2>
+
+        <div class="advisory-grid-5">
+          <button type="button" class="available-card" data-brief="system-autopsy">
+            <div>
+              <div class="card-top">
+                <span class="card-index">01</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">High-Stakes Architecture &amp; System Autopsies</h3>
+              <p class="card-summary">
+                Reverse-engineer what broke, why it failed under real conditions, and what to replace.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">
+              Open structured brief →
+            </span>
+          </button>
+
+          <button type="button" class="available-card" data-brief="coop">
+            <div>
+              <div class="card-top">
+                <span class="card-index">02</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">Continuity of Operations Planning (COOP)</h3>
+              <p class="card-summary">
+                Operational continuity architecture for missions and infrastructure that cannot go dark.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">
+              Open structured brief →
+            </span>
+          </button>
+
+          <button type="button" class="available-card" data-brief="protocol-design">
+            <div>
+              <div class="card-top">
+                <span class="card-index">03</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">Complex Protocol &amp; Cryptographic Design</h3>
+              <p class="card-summary">
+                Wire formats, hardware/software attestation, and threat models built from first principles.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">
+              Open structured brief →
+            </span>
+          </button>
+
+          <button type="button" class="available-card" data-brief="emergency-intervention">
+            <div>
+              <div class="card-top">
+                <span class="card-index">04</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">Emergency Technical Intervention</h3>
+              <p class="card-summary">
+                Fractional principal engineer for active incidents, stalled migrations, and quiet fires.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">
+              Open structured brief →
+            </span>
+          </button>
+
+          <button type="button" class="available-card" data-brief="rapid-prototype">
+            <div>
+              <div class="card-top">
+                <span class="card-index">05</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">Rapid Prototype &amp; Framework Development</h3>
+              <p class="card-summary">
+                Prove a high-risk technical concept quickly or deliver a hardened foundation your internal team can own.
+              </p>
+            </div>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">
+              Open structured brief →
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <div class="handoff-box">
+        <div style="max-width: 42rem;">
+          <p class="eyebrow">Principal Verification</p>
+          <h2 class="section-title" style="font-size: 1.5rem;">Who is behind Human Storm?</h2>
+          <p style="margin-top: 0.5rem; font-size: 1rem; line-height: 1.7; color: var(--ink-secondary);">
+            From reverse-engineering a covert porch-light protocol at sixteen, winning emancipation in court at
+            seventeen, and researching quantum computing at NASA Goddard at eighteen—to Supersymmetry research and seven
+            years leading Continuity of Operations at NASA Goddard.
+          </p>
+        </div>
+        <button type="button" id="handoff-founder-btn" class="btn-secondary" style="border-color: var(--accent);">
+          <span>Read the Founder Dossier</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </div>
+    </main>
 
-      <div class="bio-block">
-        <div class="bio-label">Trajectory</div>
-
-        <p class="bio-p">
-          That same <strong>first-principles drive</strong> carried him into <strong>theoretical
-            physics</strong>—studying <strong>Supersymmetry</strong> &amp; <strong>M-theory</strong> under <a
-            class="bio-link" href="https://spp.umd.edu/our-community/faculty-staff/sylvester-james-gates-jr"
-            target="_blank" rel="noopener noreferrer">Dr. Sylvester James Gates, Jr.</a>,
-          earning a <a class="bio-link" href="https://spacegrant.org/programs/john-mather/john-mather-2010/"
-            target="_blank" rel="noopener noreferrer">John Mather Nobel Scholars Award</a> directly from <strong><a href="https://science.gsfc.nasa.gov/sci/bio/john.c.mather" target="_blank" rel="noopener noreferrer">Nobel Prize winner Dr. John Mather</a></strong>,
-          and co-authoring a peer-reviewed research publication in <a class="bio-link"
-            href="https://arxiv.org/abs/1102.0324" target="_blank" rel="noopener noreferrer">Physical Review
-              E</a>, on <strong>applying Network theory to experimental physics.</strong>
-        </p>
+    <!-- ─── FOOTER ─── -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Human Storm LLC · Baltimore, Maryland, USA · Maryland MBE #24-491 · 2026</span>
+        <div class="footer-links">
+          <button type="button" id="footer-company-btn">Company Overview</button>
+          <button type="button" id="footer-founder-btn">Founder Dossier</button>
+        </div>
       </div>
-
-      <div class="bio-block">
-        <div class="bio-label">What he builds now</div>
-
-        <p class="bio-p">
-          Founder of <strong>Human Storm LLC</strong>. His work sits at the intersection of cryptography, physical
-          infrastructure, and control theory.
-        </p>
-
-        <p class="bio-p">
-          He builds systems that <strong>sense their own state</strong>, use environmental <strong>noise as leverage</strong>, and <strong>act
-            only when the signal has stabilized</strong>. Engineered explicitly for infrastructure that cannot afford to
-          fail when the surrounding world breaks down.
-        </p>
-
-        <p class="bio-p">
-          Some are deployed. Some are specifications. Some are in the vault.
-        </p>
-      </div>
-
-    </div>
-
-    <!-- ─── METHOD ─── -->
-    <div class="method" id="method">
-      <div class="method-label">Method</div>
-      <div class="method-text">
-        <span class="em">"When a problem can't be solved in its current form, <strong>CHANGE</strong> the
-          representation. Find <strong>FREEDOM</strong> in the new
-          shape where the solution becomes visible. <strong>OPERATE</strong> there. Then <strong>RETURN</strong> — with
-          the answer."</span>
-      </div>
-
-      <button class="audio-btn" id="audioBtn" aria-label="Play mantra in Emmanuel's voice">
-        <span class="audio-icon"></span>
-        <span class="audio-label" id="audioLabel">hear this in my voice</span>
-      </button>
-
-      <div class="audio-wave" id="audioWave" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
-
-      <!-- Replace src with your recording:
-         /mantra.mp3 (or .wav, .m4a)  -->
-      <audio id="mantraAudio" preload="metadata" src="/mantra.mp3"></audio>
-    </div>
-
-    <!-- ─── WORK ─── -->
-    <section class="work-section" id="work">
-      <div class="work-label">High-Stakes Engagements</div>
-
-      <div class="fields-inline">
-        <a href="/capabilities#areas">Systems Architecture</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Software Engineering</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Reliability Engineering</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Cryptographic Protocol Design</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Test Automation &amp; SDET</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Software Development Engineer in Test (SDET)</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Distributed Monitoring</a>
-        <span class="dot">·</span>
-        <a href="/capabilities#areas">Continuity of Operations Planning</a>
-      </div>
-
-      <div class="subsection-label">Experience</div>
-      <ul class="cred-list">
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>15+ years</strong> in software engineering and systems architecture</span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity
-            of Operations Planning (COOP) <span class="dim">· 2018–2025</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Social Security Administration</strong> — Test Automation Lead, HACPS <span
-              class="dim">· 2018–2020</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>T. Rowe Price</strong> — Senior Software Development Engineer in Test <span
-              class="dim">· 2017–2018</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Under Armour</strong> — Automated testing and REST API development <span
-              class="dim">· 2014–2015</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Undergraduate Research</strong> — Supersymmetry & M-theory under Dr.
-            Sylvester James Gates, Jr. <span class="dim">· 2003</span></span>
-        </li>
-      </ul>
-
-      <div class="subsection-label">Credentials</div>
-      <ul class="cred-list">
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>B.S. Physics</strong> — University of Maryland, College Park <span
-              class="dim">· 2007</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>B.S. Computer Science, Cum Laude</strong> — Frostburg State University <span
-              class="dim">· 2007</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Published</strong> — <em>Physical Review E</em> 83:061303 <span class="dim">·
-              June 2011</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><a class="bio-link"
-              href="https://bmecommunity.wordpress.com/2013/08/14/bme-winner-receives-an-invitation-to-the-white-house/"
-              target="_blank" rel="noopener noreferrer">Invited to the White House</a> — <em>Champions of Change</em>
-            event — for my invention, <strong>Miyagi</strong>, a gesture-based math education platform. <span class="dim">·
-              2013</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Sprint MVP Award</strong> — T. Rowe Price, Self Serve Digital Journey <span
-              class="dim">· 2017</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>John Mather Nobel Scholar Award</strong> <span class="dim">·
-              2010</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>National Black Engineer of the Year Award for Student Leadership</strong>
-            <span class="dim">· 2004</span></span>
-        </li>
-        <li>
-          <span class="cred-mark">—</span>
-          <span class="cred-text"><strong>Certified Minority Business Enterprise</strong> — State of Maryland #24-491
-            <span class="dim">· active</span></span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ─── AVAILABLE FOR (GRID) ─── -->
-<div class="available" id="available">
-  <div class="available-inner">
-    <div class="available-label">Available for</div>
-    <p class="available-sub"><span class="available-sub-label">Selective engagements</span> · <span class="available-sub-label">Pilots available</span> · <span class="available-sub-label">Q1 2027 onward</span></p>
-
-    <div class="availability-grid">
-
-      <!-- ── Engagements ── -->
-      <a class="availability-square"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=System%20autopsy%20inquiry">
-        <span class="sq-top">
-          <span class="sq-index">01</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>High-Stakes Architecture &amp; System Autopsies</strong>
-        <span class="sq-hint">Reverse-engineer what broke, why, and what to replace.</span>
-      </a>
-
-      <a class="availability-square"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=COOP%20%2F%20reliability%20inquiry">
-        <span class="sq-top">
-          <span class="sq-index">02</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>Continuity Of Operations Planning (COOP)</strong>
-        <span class="sq-hint">Continuity planning for systems that cannot go dark.</span>
-      </a>
-
-      <a class="availability-square"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Protocol%20%2F%20cryptographic%20design%20inquiry">
-        <span class="sq-top">
-          <span class="sq-index">03</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>Complex Protocol &amp; Cryptographic Design</strong>
-        <span class="sq-hint">Wire formats, attestation, threat models from first principles.</span>
-      </a>
-
-      <a class="availability-square"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Emergency%20technical%20intervention">
-        <span class="sq-top">
-          <span class="sq-index">04</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>Emergency Technical Intervention</strong>
-        <span class="sq-hint">Fractional principal for incidents, migrations, and quiet fires.</span>
-      </a>
-
-      <!-- ── Pilots ── -->
-      <a class="availability-square is-pilot"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20ARO24">
-        <span class="sq-top">
-          <span class="sq-index">05</span>
-          <span class="sq-badge">PILOT</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>ARO24 · Adaptive Reliability Oracle</strong>
-        <span class="sq-hint"><strong>Zero-Infrastructure</strong> portable power monitor. Realtime. ON/OFF notifications. Live web page viewer. <strong>Hardware-signed records</strong>. Works <strong>anywhere</strong> a standard AC power plug fits.</span>
-      </a>
-
-      <a class="availability-square is-pilot"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20CDP">
-        <span class="sq-top">
-          <span class="sq-index">06</span>
-          <span class="sq-badge">PILOT</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>CDP · Controlled Disclosure Protocol</strong>
-        <span class="sq-hint">Cryptographic, selective-reveal, protocol for regulated or adversarial disclosure contexts.</span>
-      </a>
-
-      <a class="availability-square is-pilot"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20RAP%20BATTLE">
-        <span class="sq-top">
-          <span class="sq-index">07</span>
-          <span class="sq-badge">PILOT</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>RAP BATTLE Protocol</strong>
-        <span class="sq-hint">To Detect Bots :: Recognizable Agency Protocol + Biophysical Attestation Temporal Tremor Local Evaluation protocol :: device-level entropy.</span>
-      </a>
-
-      <a class="availability-square"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20inquiry%20%E2%80%94%20RAP%20BATTLE">
-        <span class="sq-top">
-          <span class="sq-index">08</span>
-          <span class="sq-arrow" aria-hidden="true">↗</span>
-        </span>
-        <strong>Rapid Prototype/Framework Development</strong>
-        <span class="sq-hint">I help prove your concept, or build a solution that your team can take over.</span>
-      </a>
-    </div>
-
-    <!-- ── CTAs ── -->
-    <div class="available-cta">
-      <a class="cta-btn"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Problem%20brief">
-        Bring me the problem
-        <span class="cta-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="cta-btn cta-btn-pilot"
-         href="mailto:emmanuel.cephas@humanstorm.io?subject=Pilot%20conversation">
-        Start a pilot conversation<sup class="cta-star">*</sup>
-        <span class="cta-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <p class="available-fineprint">
-      <span class="fineprint-star">*</span> A pilot fee applies. Scope and pricing are set per engagement.
-    </p>
-
-    <p class="available-meta">— every serious inquiry gets a reply within 72h</p>
-
-  </div>
-</div>
-
-    <!-- ─── RESUME ─── -->
-    <div class="resume-section" id="resume">
-      <div class="resume-label">Full CV available on request</div>
-      <a class="resume-anchor" href="/resume.pdf">Download full résumé →</a>
-    </div>
-
-    <!-- ─── CONTACT ─── -->
-    <section class="contact" id="contact">
-      <div class="contact-label">Contact</div>
-      <div class="contact-line">
-        <a href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a>
-      </div>
-      <div class="contact-line">
-        <a href="tel:+14437684642">+1.443.768.4642</a>
-      </div>
-    </section>
-
-    <footer>
-      <a href="/">Human Storm LLC · 2026</a>
     </footer>
 
-  </main>
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL: STRUCTURED PROBLEM BRIEF                                    -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="brief-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <p id="brief-eyebrow" class="eyebrow">Direct Intake · Human Storm LLC</p>
+            <h2 id="brief-title" class="section-title" style="font-size: 1.5rem;">Structured Problem Brief</h2>
+          </div>
+          <button type="button" id="brief-close-btn" class="modal-close" aria-label="Close problem brief">✕</button>
+        </div>
 
-  <div class="tell" title="read the source.">humanstorm.io // founder v3.3</div>
+        <form id="brief-form" class="form-stack">
+          <div>
+            <label for="brief-scope" class="field-label">Engagement or Pilot Track</label>
+            <select id="brief-scope" class="field-input">
+              <option value="system-autopsy">01. High-Stakes Architecture &amp; System Autopsies (Engagement)</option>
+              <option value="coop">02. Continuity of Operations Planning (COOP) (Engagement)</option>
+              <option value="protocol-design">03. Complex Protocol &amp; Cryptographic Design (Engagement)</option>
+              <option value="emergency-intervention">04. Emergency Technical Intervention (Engagement)</option>
+              <option value="rapid-prototype">05. Rapid Prototype &amp; Framework Development (Engagement)</option>
+              <option value="aro24">Pilot 01. ARO24 · Adaptive Reliability Oracle</option>
+              <option value="cdp">Pilot 02. CDP · Controlled Disclosure Protocol</option>
+              <option value="rap-battle">Pilot 03. RAP BATTLE Protocol</option>
+              <option value="executive-inquiry">Tailored Résumé / MBE Subcontracting Inquiry</option>
+            </select>
+            <p id="pilot-fee-note" class="hidden" style="margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--yellow-glow);">
+              Pilot track selected — scope, hardware/protocol access, and pilot fee are defined per deployment.
+            </p>
+          </div>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('audioBtn');
-      const label = document.getElementById('audioLabel');
-      const wave = document.getElementById('audioWave');
-      const audio = document.getElementById('mantraAudio');
+          <div class="form-row-2">
+            <div>
+              <label for="brief-name" class="field-label">Your Name *</label>
+              <input id="brief-name" type="text" required class="field-input" placeholder="Jordan Vance" />
+            </div>
+            <div>
+              <label for="brief-org" class="field-label">Organization / Agency</label>
+              <input id="brief-org" type="text" class="field-input" placeholder="Optional" />
+            </div>
+          </div>
 
-      let isPlaying = false;
+          <div class="form-row-2">
+            <div>
+              <label for="brief-email" class="field-label">Reply Email *</label>
+              <input id="brief-email" type="email" required class="field-input" placeholder="name@organization.com" />
+            </div>
+            <div>
+              <label for="brief-phone" class="field-label">Phone / Signal (Optional)</label>
+              <input id="brief-phone" type="text" class="field-input" placeholder="+1 ..." />
+            </div>
+          </div>
 
-      btn.addEventListener('click', function () {
-        if (isPlaying) {
-          audio.pause();
-          audio.currentTime = 0;
-          setStopped();
-        } else {
-          const playPromise = audio.play();
-          if (playPromise !== undefined) {
-            playPromise.then(() => setPlaying()).catch(() => setStopped());
-          }
-        }
-      });
+          <div>
+            <label id="brief-summary-label" for="brief-summary" class="field-label">
+              Describe the failing system, architecture constraints, or recent incident: *
+            </label>
+            <textarea
+              id="brief-summary"
+              rows="4"
+              required
+              class="field-input"
+              placeholder="Keep high-level here if proprietary; mark NDA below if you want mutual protections before sharing architecture specifics."
+            ></textarea>
+          </div>
 
-      audio.addEventListener('ended', setStopped);
-      audio.addEventListener('error', setStopped);
+          <label class="nda-label">
+            <input id="brief-nda" type="checkbox" />
+            <span>
+              <strong style="color: #fff; font-weight: 500;">Require mutual NDA before deep-dive specs.</strong> Check
+              this if your disclosure involves regulated, classified-adjacent, or pre-patent architecture.
+            </span>
+          </label>
 
-      function setPlaying() {
-        isPlaying = true;
-        btn.classList.add('playing');
-        label.textContent = 'playing...';
-        wave.classList.add('visible');
-      }
+          <p id="brief-error" class="form-error hidden"></p>
 
-      function setStopped() {
-        isPlaying = false;
-        btn.classList.remove('playing');
-        label.textContent = 'hear this in my voice';
-        wave.classList.remove('visible');
-      }
-    })();
-  </script>
+          <div class="channel-row" style="padding-top: 1rem; border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--ink-muted);">Direct to Emmanuel Cephas, Jr. · 72h SLA</span>
+            <div class="channel-btns">
+              <button type="button" id="modal-copy-email-btn" class="btn-mini">Copy Email</button>
+              <button type="submit" id="brief-submit-btn" class="btn-primary">Prepare Brief Packet →</button>
+            </div>
+          </div>
+        </form>
 
-</body>
+        <div id="brief-receipt" class="hidden" style="margin-top: 1.5rem;">
+          <div style="border: 1px solid rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.08); padding: 1rem;">
+            <p id="receipt-ref" class="eyebrow" style="color: var(--available);">Brief Packet Ready</p>
+            <p style="margin-top: 0.35rem; font-size: 0.875rem; color: var(--ink-primary);">
+              Your structured brief has been formatted and saved locally. Copy, download, or send it directly below.
+            </p>
+          </div>
+
+          <pre id="receipt-packet" class="packet-box"></pre>
+
+          <div class="packet-actions">
+            <button type="button" id="copy-packet-btn" class="btn-secondary" style="border-color: var(--accent);">
+              Copy Brief Packet
+            </button>
+            <button type="button" id="download-packet-btn" class="btn-secondary">Download .txt</button>
+            <a id="mailto-packet-link" href="mailto:emmanuel.cephas@humanstorm.io" class="btn-secondary">
+              Open Mail App
+            </a>
+          </div>
+
+          <div class="channel-row" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--ink-muted);">
+              Direct address: <strong style="color: #fff;">emmanuel.cephas@humanstorm.io</strong>
+            </span>
+            <button type="button" id="edit-brief-btn" class="inline-link" style="font-family: var(--font-mono); font-size: 0.75rem;">
+              Edit Brief
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL: PRINTABLE EXECUTIVE RÉSUMÉ                                  -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="resume-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resume-title">
+      <div class="modal-panel is-wide">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Executive Curriculum Vitae</p>
+            <h2 id="resume-title" class="section-title" style="font-size: 1.5rem;">Emmanuel Cephas, Jr.</h2>
+            <p style="margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary);">
+              Baltimore, Maryland, USA · US Citizen · Maryland MBE #24-491
+            </p>
+          </div>
+          <button type="button" id="resume-close-btn" class="modal-close" aria-label="Close résumé sheet">✕</button>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <h3 class="list-heading">Experience Summary (15+ Years)</h3>
+          <ul class="record-list">
+            <li>
+              <div class="record-main">
+                <strong>NASA Goddard Space Flight Center</strong> — Chief Systems Engineer, Continuity of Operations
+                Planning (COOP)
+              </div>
+              <span class="record-date tabular-nums">2018–2025</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>Human Storm LLC</strong> — Founder &amp; Principal Engineer
+              </div>
+              <span class="record-date tabular-nums">Active</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>Social Security Administration</strong> — Test Automation Lead, HACPS
+              </div>
+              <span class="record-date tabular-nums">2018–2020</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>T. Rowe Price</strong> — Senior Software Development Engineer in Test
+              </div>
+              <span class="record-date tabular-nums">2017–2018</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>Under Armour</strong> — Automated Testing &amp; REST API Development
+              </div>
+              <span class="record-date tabular-nums">2014–2015</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>University of Maryland</strong> — Undergraduate Research under Dr. Sylvester James Gates, Jr.
+              </div>
+              <span class="record-date tabular-nums">2003</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>NASA Goddard Space Flight Center</strong> — Quantum Computing Research
+              </div>
+              <span class="record-date tabular-nums">Age 18</span>
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.75rem;">
+          <h3 class="list-heading">Education, Publications &amp; Honors</h3>
+          <ul class="record-list">
+            <li>
+              <div class="record-main">
+                <strong>Published — Physical Review E 83:061303</strong> — Network theory applied to experimental
+                physics
+              </div>
+              <span class="record-date record-date-muted tabular-nums">June 2011</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>John Mather Nobel Scholar Award</strong> — Awarded by Nobel Laureate Dr. John C. Mather
+              </div>
+              <span class="record-date record-date-muted tabular-nums">2010</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>White House Champions of Change Invitee</strong> — Gesture-based math platform, Miyagi
+              </div>
+              <span class="record-date record-date-muted tabular-nums">2013</span>
+            </li>
+            <li>
+              <div class="record-main">
+                <strong>B.S. Physics</strong> — University of Maryland, College Park · <strong>B.S. CS, Cum Laude</strong> — Frostburg State University
+              </div>
+              <span class="record-date record-date-muted tabular-nums">2007</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="channel-row" style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+          <button
+            type="button"
+            id="request-cv-btn"
+            class="inline-link"
+            style="font-family: var(--font-mono); font-size: 0.75rem;"
+          >
+            Request Tailored Version →
+          </button>
+          <div class="channel-btns">
+            <button type="button" id="print-resume-btn" class="btn-secondary">Print Summary</button>
+            <a
+              href="./Emmanuel_Cephas_Jr_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Emmanuel_Cephas_Jr_Resume.pdf"
+              class="btn-primary"
+            >
+              Download Formal PDF ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL: SELF-HOSTED ARO24 BENCH DEMO                                -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="demo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div class="modal-panel is-demo">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow-yellow">ARO24 · Patent Pending</p>
+            <h2 id="demo-title" class="section-title" style="font-size: 1.35rem;">Live Power-Toggle Bench Demo</h2>
+          </div>
+          <button type="button" id="demo-close-btn" class="modal-close" aria-label="Close bench demo">✕</button>
+        </div>
+
+        <p style="margin-top: 1rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
+          Live power-strip OFF/ON cycle showing instant outage detection and real-time map status updates in seconds.
+        </p>
+
+        <div class="demo-video-wrap">
+          <video id="demo-video" class="demo-video" controls playsinline preload="metadata" src="./aro24-demo.mp4"></video>
+          <div id="demo-fallback" class="demo-fallback hidden">
+            <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase;">
+              Self-hosted file pending (aro24-demo.mp4)
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-secondary);">
+              Place <code style="color: #fff;">aro24-demo.mp4</code> in the site root to play directly without external embeds,
+              or view the original clip below.
+            </p>
+            <a
+              href="https://youtube.com/shorts/aJGMAU7mDpY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+              style="margin-top: 1rem;"
+            >
+              <span>Watch Clip on YouTube ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="channel-row" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+          <a
+            href="https://youtube.com/shorts/aJGMAU7mDpY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link"
+            style="font-family: var(--font-mono); font-size: 0.75rem;"
+          >
+            Original clip ↗
+          </a>
+          <button type="button" id="demo-request-pilot-btn" class="btn-primary">
+            <span>Request ARO24 Pilot →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
 </html>
