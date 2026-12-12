@@ -1410,6 +1410,7 @@
         font-family: var(--font-mono);
         font-size: 0.875rem;
         color: var(--ink-primary);
+        user-select: text;
       }
 
       .channel-btns {
@@ -1434,6 +1435,12 @@
       .btn-mini:hover {
         border-color: var(--accent);
         color: #fff;
+      }
+
+      .btn-mini.is-copied,
+      .btn-secondary.is-copied {
+        border-color: var(--available) !important;
+        color: var(--available) !important;
       }
 
       .security-note {
@@ -1848,7 +1855,7 @@
         <button type="button" id="to-company-btn" class="context-switch">
           ← Human Storm Company Overview
         </button>
-        <span class="context-meta">Founder Dossier · Maryland MBE #24-491</span>
+        <span class="context-meta">Founder Dossier</span>
       </div>
 
       <!-- 1. PORTRAIT + HERO + TLDR -->
@@ -1890,7 +1897,7 @@
             <p class="tldr-p">
               <strong>15+ years</strong> across <strong>NASA Goddard</strong> (COOP Chief Systems Engineer),
               <strong>SSA</strong>, <strong>T. Rowe Price</strong>, and <strong>Under Armour</strong>. Today I run
-              <strong>Human Storm LLC</strong> (MD MBE #24-491) as a one-person R&amp;D lab — from cryptographic
+              <strong>Human Storm LLC</strong> as a one-person R&amp;D lab — from cryptographic
               protocols to <strong>ARO24 (patent pending)</strong>, a portable power-outage monitor live in West Africa
               and tracked from the USA.
             </p>
@@ -2485,7 +2492,7 @@
               <h2 class="section-title" style="font-size: 1.5rem;">Full Résumé &amp; Procurement Dossier</h2>
               <p style="margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-secondary);">
                 Includes 15+ years across NASA Goddard (COOP Chief Systems Engineer), Social Security Administration, T.
-                Rowe Price, and Under Armour, plus Maryland MBE certification details (#24-491).
+                Rowe Price, and Under Armour.
               </p>
             </div>
 
@@ -2514,7 +2521,7 @@
     <!-- ══════════════════════════════════════════════════════════════════ -->
     <main id="company-view" class="container main-content hidden">
       <section class="company-hero">
-        <p class="eyebrow">Human Storm LLC · Baltimore, Maryland · Maryland MBE #24-491</p>
+        <p class="eyebrow">Human Storm LLC · Baltimore, Maryland</p>
         <h1 class="company-headline">Systems engineered for environments that cannot afford to fail.</h1>
         <p class="company-lead">
           Independent systems architecture, Continuity of Operations Planning (COOP), and cryptographic protocol
@@ -2546,8 +2553,8 @@
             <p class="proof-label">Peer-reviewed network theory publication</p>
           </div>
           <div>
-            <p class="proof-stat">MD MBE #24-491</p>
-            <p class="proof-label">US Citizen · Prime &amp; Direct Eligible</p>
+            <p class="proof-stat">US Citizen</p>
+            <p class="proof-label">Prime &amp; Direct Contracting Eligible</p>
           </div>
         </div>
       </section>
@@ -2732,7 +2739,7 @@
     <!-- ─── FOOTER ─── -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Human Storm LLC · Baltimore, Maryland, USA · Maryland MBE #24-491 · 2026</span>
+        <span>Human Storm LLC · Baltimore, Maryland, USA · 2026</span>
         <div class="footer-links">
           <button type="button" id="footer-company-btn">Company Overview</button>
           <button type="button" id="footer-founder-btn">Founder Dossier</button>
@@ -2765,7 +2772,7 @@
               <option value="aro24">Pilot 01. ARO24 · Adaptive Reliability Oracle</option>
               <option value="cdp">Pilot 02. CDP · Controlled Disclosure Protocol</option>
               <option value="rap-battle">Pilot 03. RAP BATTLE Protocol</option>
-              <option value="executive-inquiry">Tailored Résumé / MBE Subcontracting Inquiry</option>
+              <option value="executive-inquiry">Tailored Résumé / Subcontracting Inquiry</option>
             </select>
             <p id="pilot-fee-note" class="hidden" style="margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--yellow-glow);">
               Pilot track selected — scope, hardware/protocol access, and pilot fee are defined per deployment.
@@ -2868,7 +2875,7 @@
             <p class="eyebrow">Executive Curriculum Vitae</p>
             <h2 id="resume-title" class="section-title" style="font-size: 1.5rem;">Emmanuel Cephas, Jr.</h2>
             <p style="margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary);">
-              Baltimore, Maryland, USA · US Citizen · Maryland MBE #24-491
+              Baltimore, Maryland, USA · US Citizen
             </p>
           </div>
           <button type="button" id="resume-close-btn" class="modal-close" aria-label="Close résumé sheet">✕</button>

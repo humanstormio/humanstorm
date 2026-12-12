@@ -11,11 +11,11 @@ const MOTTO_MEANINGS = [
   },
   {
     word: 'Freedom',
-    meaning: 'Establish room to maneuver by identifying the constraints that are real vs. assumed.',
+    meaning: 'Establish room to maneuver unclouded by the old constraints.',
   },
   {
     word: 'Operate',
-    meaning: 'Execute inside the transformed coordinate system with deterministic rigor.',
+    meaning: 'Execute inside the new form — with ambition.',
   },
   {
     word: 'Return',
@@ -69,7 +69,7 @@ const ENGAGEMENT_PROMPTS = {
     prompt: 'Describe the concept to prove, target stack, and handoff timeline for your team:',
   },
   'executive-inquiry': {
-    title: 'Tailored Résumé / MBE Subcontracting Inquiry',
+    title: 'Tailored Résumé / Subcontracting Inquiry',
     isPilot: false,
     prompt: 'Describe the role, subcontracting vehicle, or requested CV details:',
     modalEyebrow: 'Procurement & Executive CV · Human Storm LLC',
@@ -417,16 +417,74 @@ if (audioToggleBtn) {
 }
 
 // ─── CLIPBOARD HELPERS ───
-async function copyWithFeedback(text, btn, defaultLabel, successLabel) {
+function fallbackCopyText(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '0';
+  textarea.style.left = '0';
+  textarea.style.width = '1px';
+  textarea.style.height = '1px';
+  textarea.style.opacity = '0';
+  textarea.style.fontSize = '12pt';
+  document.body.appendChild(textarea);
+
+  const selection = document.getSelection();
+  const previousRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+
+  textarea.focus({ preventScroll: true });
+  textarea.select();
+  textarea.setSelectionRange(0, text.length);
+
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(text);
-    btn.textContent = successLabel;
-    setTimeout(() => {
-      btn.textContent = defaultLabel;
-    }, 2400);
+    copied = document.execCommand('copy');
   } catch {
-    // Ignore clipboard rejection in restricted contexts
+    copied = false;
   }
+
+  document.body.removeChild(textarea);
+  if (previousRange && selection) {
+    selection.removeAllRanges();
+    selection.addRange(previousRange);
+  }
+  return copied;
+}
+
+async function copyWithFeedback(text, btn, defaultLabel, successLabel) {
+  if (!btn || !text) return;
+
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    copied = fallbackCopyText(text);
+  }
+
+  if (btn._copyTimer) {
+    clearTimeout(btn._copyTimer);
+  }
+
+  if (copied) {
+    btn.textContent = successLabel;
+    btn.classList.add('is-copied');
+  } else {
+    btn.textContent = 'Copy blocked';
+    btn.classList.remove('is-copied');
+  }
+
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = defaultLabel;
+    btn.classList.remove('is-copied');
+  }, 2400);
 }
 
 if (copyEmailBtn) {
