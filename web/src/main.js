@@ -4,6 +4,15 @@
 const CONTACT_EMAIL = 'emmanuel.cephas@humanstorm.io';
 const CONTACT_PHONE = '+1 (443) 768-4642';
 
+// Direct 1-click email delivery for static hosting (GitHub Pages):
+// Uses FormSubmit out of the box (no account or secret API key required; first live submission sends
+// one activation link to my humanstorm.io email. You can also swap to Formspree or Web3Forms.
+const BRIEF_DELIVERY = {
+  // note: 87a6d9fbcaa41062de929c9ecdd42237 is a FormSubmit string associated with email I am sending to.
+  endpoint: 'https://formsubmit.co/ajax/87a6d9fbcaa41062de929c9ecdd42237',
+  web3formsKey: '',
+};
+
 const MOTTO_MEANINGS = [
   {
     word: 'Change',
@@ -15,7 +24,7 @@ const MOTTO_MEANINGS = [
   },
   {
     word: 'Operate',
-    meaning: 'Execute inside the new form — with ambition.',
+    meaning: 'Execute inside the new form with ambition.',
   },
   {
     word: 'Return',
@@ -28,25 +37,25 @@ const MOTTO_MEANINGS = [
 ];
 
 const ENGAGEMENT_PROMPTS = {
-  'system-autopsy': {
-    title: 'High-Stakes Architecture & System Autopsies',
-    isPilot: false,
-    prompt: 'Describe the failing system, architecture constraints, or recent incident:',
-  },
-  coop: {
-    title: 'Continuity of Operations Planning (COOP)',
-    isPilot: false,
-    prompt: 'Describe your continuity scope, regulatory tier, or recovery-time requirements:',
-  },
-  'protocol-design': {
-    title: 'Complex Protocol & Cryptographic Design',
-    isPilot: false,
-    prompt: 'Outline the trust boundary, adversarial threat model, or protocol goal:',
-  },
   'emergency-intervention': {
     title: 'Emergency Technical Intervention',
     isPilot: false,
     prompt: 'Share the immediate operational fire, timeline, and current engineering blockers:',
+  },
+  'protocol-design': {
+    title: 'Cybersecurity, Threat Modeling & Protocol Architecture',
+    isPilot: false,
+    prompt: 'Outline the security boundary, breach risk, or protocol architecture goal:',
+  },
+  coop: {
+    title: 'Continuity of Operations Planning (COOP) & Cyber-Resilience',
+    isPilot: false,
+    prompt: 'Describe your continuity scope, regulatory tier, or recovery-time requirements:',
+  },
+  'system-autopsy': {
+    title: 'High-Stakes Architecture & System Autopsies',
+    isPilot: false,
+    prompt: 'Describe the failing system, architecture constraints, or recent incident:',
   },
   aro24: {
     title: 'ARO24 · Adaptive Reliability Oracle',
@@ -68,6 +77,14 @@ const ENGAGEMENT_PROMPTS = {
     isPilot: false,
     prompt: 'Describe the concept to prove, target stack, and handoff timeline for your team:',
   },
+  other: {
+    title: 'General Inquiry / Custom Scope',
+    isPilot: false,
+    prompt: "Describe the problem, opportunity, or what you'd like to discuss:",
+    modalEyebrow: 'Direct Intake · Human Storm LLC',
+    modalTitle: 'Start a Conversation',
+    placeholder: 'Share the high-level goal, system context, or question. Mark NDA below if sensitive.',
+  },
   'executive-inquiry': {
     title: 'Tailored Résumé / Subcontracting Inquiry',
     isPilot: false,
@@ -75,7 +92,6 @@ const ENGAGEMENT_PROMPTS = {
     modalEyebrow: 'Procurement & Executive CV · Human Storm LLC',
     modalTitle: 'Request Tailored Résumé / CV',
     placeholder: 'Specify the target role, federal/prime vehicle, or formatting requirements needed for this tailored CV.',
-    submitLabel: 'Prepare CV Request →',
   },
 };
 
@@ -97,7 +113,7 @@ const founderPhoto = document.getElementById('founder-photo');
 const portraitFallback = document.getElementById('portrait-fallback');
 
 const mottoTiles = document.querySelectorAll('.motto-tile');
-const mottoMeaningEl = document.getElementById('motto-meaning');
+const mottoMeaningEls = document.querySelectorAll('.motto-meaning');
 
 const audioToggleBtn = document.getElementById('audio-toggle-btn');
 const audioBtnIcon = document.getElementById('audio-btn-icon');
@@ -120,14 +136,17 @@ const briefScope = document.getElementById('brief-scope');
 const pilotFeeNote = document.getElementById('pilot-fee-note');
 const briefSummaryLabel = document.getElementById('brief-summary-label');
 const briefSummaryInput = document.getElementById('brief-summary');
+const briefHoneypot = document.getElementById('brief-hp');
 const briefSubmitBtn = document.getElementById('brief-submit-btn');
 const briefError = document.getElementById('brief-error');
 const briefReceipt = document.getElementById('brief-receipt');
+const receiptBanner = document.getElementById('receipt-banner');
 const receiptRef = document.getElementById('receipt-ref');
+const receiptStatusText = document.getElementById('receipt-status-text');
 const receiptPacket = document.getElementById('receipt-packet');
 const copyPacketBtn = document.getElementById('copy-packet-btn');
 const downloadPacketBtn = document.getElementById('download-packet-btn');
-const mailtoPacketLink = document.getElementById('mailto-packet-link');
+const receiptDoneBtn = document.getElementById('receipt-done-btn');
 const modalCopyEmailBtn = document.getElementById('modal-copy-email-btn');
 const editBriefBtn = document.getElementById('edit-brief-btn');
 const briefCloseBtn = document.getElementById('brief-close-btn');
@@ -241,8 +260,10 @@ function selectMotto(index) {
   });
 
   const item = MOTTO_MEANINGS[index];
-  if (item && mottoMeaningEl) {
-    mottoMeaningEl.innerHTML = `<span class="motto-meaning-word">${item.word}:</span> ${item.meaning}`;
+  if (item) {
+    mottoMeaningEls.forEach((el) => {
+      el.innerHTML = `<span class="motto-meaning-word">${item.word}:</span> ${item.meaning}`;
+    });
   }
 }
 
@@ -517,12 +538,12 @@ const DEFAULT_BRIEF_PLACEHOLDER =
 
 function updateScopeUI() {
   if (!briefScope) return;
-  const spec = ENGAGEMENT_PROMPTS[briefScope.value] || ENGAGEMENT_PROMPTS['system-autopsy'];
+  const spec = ENGAGEMENT_PROMPTS[briefScope.value] || ENGAGEMENT_PROMPTS['emergency-intervention'];
   if (briefEyebrow) briefEyebrow.textContent = spec.modalEyebrow || 'Direct Intake · Human Storm LLC';
   if (briefTitle) briefTitle.textContent = spec.modalTitle || 'Structured Problem Brief';
   if (briefSummaryLabel) briefSummaryLabel.textContent = `${spec.prompt} *`;
   if (briefSummaryInput) briefSummaryInput.placeholder = spec.placeholder || DEFAULT_BRIEF_PLACEHOLDER;
-  if (briefSubmitBtn) briefSubmitBtn.textContent = spec.submitLabel || 'Prepare Brief Packet →';
+  if (briefSubmitBtn) briefSubmitBtn.textContent = 'Send →';
   if (pilotFeeNote) pilotFeeNote.classList.toggle('hidden', !spec.isPilot);
 }
 
@@ -531,7 +552,7 @@ function openBriefModal(engagementId) {
   if (briefScope && engagementId && ENGAGEMENT_PROMPTS[engagementId]) {
     briefScope.value = engagementId;
   } else if (briefScope) {
-    briefScope.value = 'system-autopsy';
+    briefScope.value = 'emergency-intervention';
   }
   updateScopeUI();
   if (briefError) briefError.classList.add('hidden');
@@ -552,7 +573,7 @@ document.querySelectorAll('[data-brief]').forEach((trigger) => {
 
 ['header-brief-btn', 'hero-brief-btn', 'contact-brief-btn'].forEach((id) => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('click', () => openBriefModal('system-autopsy'));
+  if (el) el.addEventListener('click', () => openBriefModal('emergency-intervention'));
 });
 
 if (briefScope) briefScope.addEventListener('change', updateScopeUI);
@@ -565,7 +586,7 @@ if (briefModal) {
 }
 
 if (briefForm) {
-  briefForm.addEventListener('submit', (e) => {
+  briefForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const senderName = document.getElementById('brief-name').value.trim();
     const org = document.getElementById('brief-org').value.trim();
@@ -587,7 +608,7 @@ if (briefForm) {
     }
 
     briefError.classList.add('hidden');
-    const spec = ENGAGEMENT_PROMPTS[briefScope.value] || ENGAGEMENT_PROMPTS['system-autopsy'];
+    const spec = ENGAGEMENT_PROMPTS[briefScope.value] || ENGAGEMENT_PROMPTS['emergency-intervention'];
     activeReferenceId = `HS-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
     activePacketText = [
@@ -616,12 +637,97 @@ if (briefForm) {
       // Ignore storage errors
     }
 
-    if (receiptRef) receiptRef.textContent = `Brief Packet Ready · Ref ${activeReferenceId}`;
+    let delivered = false;
+    let relayFailed = false;
+    const endpoint = BRIEF_DELIVERY.endpoint ? BRIEF_DELIVERY.endpoint.trim() : '';
+
+    if (briefHoneypot && briefHoneypot.value.trim()) {
+      // Silent drop for automated honeypot fills
+      delivered = true;
+    } else if (endpoint) {
+      if (briefSubmitBtn) {
+        briefSubmitBtn.disabled = true;
+        briefSubmitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const isWeb3Forms = Boolean(BRIEF_DELIVERY.web3formsKey && BRIEF_DELIVERY.web3formsKey.trim());
+        const payload = isWeb3Forms
+          ? {
+              access_key: BRIEF_DELIVERY.web3formsKey.trim(),
+              subject: `[${activeReferenceId}] ${spec.title}`,
+              from_name: senderName,
+              email: replyEmail,
+              organization: org || 'N/A',
+              phone_or_signal: phoneOrSignal || 'N/A',
+              nda_required: ndaRequired ? 'Yes' : 'No',
+              message: activePacketText,
+            }
+          : {
+              _subject: `[${activeReferenceId}] ${spec.title}`,
+              _replyto: replyEmail,
+              _honey: '',
+              _template: 'table',
+              reference_id: activeReferenceId,
+              scope: spec.title,
+              name: senderName,
+              organization: org || 'N/A',
+              email: replyEmail,
+              phone_or_signal: phoneOrSignal || 'N/A',
+              nda_requested: ndaRequired ? 'Yes' : 'No',
+              message: activePacketText,
+            };
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        const explicitFalse = result && (result.success === false || result.success === 'false');
+        delivered = response.ok && !explicitFalse;
+        if (!delivered) relayFailed = true;
+      } catch {
+        relayFailed = true;
+      } finally {
+        if (briefSubmitBtn) {
+          briefSubmitBtn.disabled = false;
+          briefSubmitBtn.textContent = 'Send →';
+        }
+      }
+    }
+
+    if (receiptBanner) {
+      receiptBanner.classList.toggle('is-sent', delivered);
+    }
+    if (receiptRef) {
+      receiptRef.textContent = delivered
+        ? `Sent · Ref ${activeReferenceId}`
+        : `Direct Send Unavailable · Ref ${activeReferenceId}`;
+    }
+    if (receiptStatusText) {
+      receiptStatusText.innerHTML = delivered
+        ? `Delivered directly to <strong>${CONTACT_EMAIL}</strong>. Emmanuel reviews every brief within 72 hours.`
+        : `Automatic email delivery could not complete on this network. Click <strong>Copy Brief</strong> below and email it directly to <strong>${CONTACT_EMAIL}</strong>.`;
+    }
+    if (copyPacketBtn && receiptDoneBtn) {
+      copyPacketBtn.className = delivered ? 'btn-secondary' : 'btn-primary';
+      copyPacketBtn.style.borderColor = delivered ? 'var(--accent)' : '';
+      receiptDoneBtn.className = delivered ? 'btn-primary' : 'btn-secondary';
+    }
     if (receiptPacket) receiptPacket.textContent = activePacketText;
-    if (mailtoPacketLink) {
-      mailtoPacketLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `[${activeReferenceId}] ${spec.title}`
-      )}&body=${encodeURIComponent(activePacketText)}`;
+    if (delivered) {
+      briefForm.reset();
     }
 
     briefForm.classList.add('hidden');
@@ -631,7 +737,7 @@ if (briefForm) {
 
 if (copyPacketBtn) {
   copyPacketBtn.addEventListener('click', () =>
-    copyWithFeedback(activePacketText, copyPacketBtn, 'Copy Brief Packet', 'Packet Copied')
+    copyWithFeedback(activePacketText, copyPacketBtn, 'Copy Brief', 'Copied')
   );
 }
 
@@ -647,6 +753,10 @@ if (downloadPacketBtn) {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
+}
+
+if (receiptDoneBtn) {
+  receiptDoneBtn.addEventListener('click', closeBriefModal);
 }
 
 if (editBriefBtn) {
