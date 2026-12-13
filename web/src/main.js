@@ -1,7 +1,7 @@
 // Raw Vanilla JavaScript for Emmanuel Cephas, Jr. · Human Storm LLC
 // Zero TypeScript, zero framework dependencies.
 
-const CONTACT_EMAIL = 'emmanuel.cephas@humanstorm.io';
+const CONTACT_EMAIL = 'contact@humanstorm.io';
 const CONTACT_PHONE = '+1 (443) 768-4642';
 
 // Direct 1-click email delivery for static hosting (GitHub Pages):

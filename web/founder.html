@@ -415,13 +415,23 @@
 
       .context-bar {
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
+        justify-content: center;
+        gap: 0.6rem;
         margin-bottom: 2rem;
         padding-bottom: 1rem;
         border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+
+      @media (min-width: 640px) {
+        .context-bar {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          text-align: left;
+        }
       }
 
       .context-switch {
@@ -1532,29 +1542,66 @@
         margin-top: 1.75rem;
         border: 1px solid var(--border);
         background: var(--surface);
-        padding: 0.9rem 1.25rem;
+        padding: 0.25rem 1.15rem;
         display: flex;
         flex-direction: column;
-        gap: 0.55rem;
         font-family: var(--font-mono);
         font-size: 0.75rem;
-        line-height: 1.6;
+        line-height: 1.55;
         color: var(--ink-secondary);
+      }
+
+      .procurement-pair {
+        display: grid;
+        grid-template-columns: 3.4rem 1fr;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .procurement-pair:last-child {
+        border-bottom: none;
+      }
+
+      .procurement-label {
+        color: var(--accent);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+
+      .procurement-value {
+        color: var(--ink-secondary);
+        word-break: normal;
+      }
+
+      .naics-primary {
+        color: #ffffff;
+        font-weight: 700;
       }
 
       @media (min-width: 768px) {
         .procurement-strip {
+          padding: 0.9rem 1.25rem;
           flex-direction: row;
           flex-wrap: wrap;
           align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
+          gap: 1rem 1.75rem;
         }
-      }
-
-      .procurement-item strong {
-        color: var(--accent);
-        font-weight: 500;
+        .procurement-pair {
+          display: flex;
+          align-items: baseline;
+          gap: 0.45rem;
+          padding: 0;
+          border-bottom: none;
+        }
+        .procurement-pair.is-naics {
+          margin-left: auto;
+        }
+        .procurement-label::after {
+          content: ":";
+        }
       }
 
       .handoff-box {
@@ -2310,7 +2357,8 @@
                 Plug-in power monitor — still reports when building power and local Wi-Fi die. Live in West Africa, tracked in real time from the US.
               </p>
               <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
-                Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when power drops or returns.  Telemetry cryptographically signed in hardware.
+                Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when
+                power drops or returns. Telemetry cryptographically signed in hardware.
               </p>
             </div>
 
@@ -2653,14 +2701,22 @@
           </div>
         </div>
 
-        <div class="procurement-strip">
-          <span class="procurement-item">
-            <strong>UEI:</strong> UJLUM6F23W61 <span style="margin: 0 0.5rem; color: var(--ink-muted);">·</span>
-            <strong>CAGE:</strong> 85YH8
-          </span>
-          <span class="procurement-item tabular-nums">
-            <strong>NAICS:</strong> 541512 (Primary) · 541511 · 541330 · 541690 · 541715
-          </span>
+        <div class="procurement-strip tabular-nums">
+          <div class="procurement-pair">
+            <span class="procurement-label">UEI</span>
+            <span class="procurement-value">UJLUM6F23W61</span>
+          </div>
+          <div class="procurement-pair">
+            <span class="procurement-label">CAGE</span>
+            <span class="procurement-value">85YH8</span>
+          </div>
+          <div class="procurement-pair is-naics">
+            <span class="procurement-label">NAICS</span>
+            <span class="procurement-value">
+              <strong class="naics-primary" title="Primary NAICS: 541512">541512</strong> · 541511 · 541330 · 541690 ·
+              541715
+            </span>
+          </div>
         </div>
       </section>
 
@@ -2684,7 +2740,8 @@
               Plug-in power monitor — still reports when building power and local Wi-Fi die. Live in West Africa, tracked in real time from the US.
             </p>
             <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
-              Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when power drops or returns.  Telemetry cryptographically signed in hardware.
+              Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when power
+              drops or returns. Telemetry cryptographically signed in hardware.
             </p>
           </div>
 
@@ -3207,7 +3264,6 @@
         </div>
       </div>
     </div>
-
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
