@@ -27,7 +27,6 @@
   button:active { transform:translateY(1px); }
   .foot { margin-top:26px; font-size:12px; color:var(--mut); line-height:1.5; }
   .foot a { color:var(--mut); }
-  .hidden { display:none; }
   @media (prefers-color-scheme:dark){
     body{background:#0d0d0d;color:#f2f2f2}
     .brand,.sub,label,.foot{color:#9a9a9a}
@@ -58,9 +57,11 @@
     <!-- FormSubmit config -->
     <input type="hidden" name="_subject" value="CES 2026 lead — ARO24">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" value="https://humanstorm.io/ces/thanks">
     <input type="hidden" name="source" value="CES2026">
+
+    <!-- Auto-reply to the person who submits. Replace the value with your real text. -->
+    <input type="hidden" name="_autoresponse" value="DUMMY AUTORESPONSE — replace this. Hi, thanks for stopping by at CES. ARO24 is a patent-pending portable grid-edge sensor: plugs into any standard AC outlet, sends instant SMS outage alerts, and hardware-signs every AC transition. Demo: [LINK]. If a pilot conversation makes sense, reply here. — Emmanuel, Human Storm LLC">
 
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="name" required>
