@@ -300,18 +300,6 @@ if (mobileSwitchViewBtn) {
   });
 }
 
-// // Always route section clicks (Origin, Work, Available, Method, Contact) through
-// // switchView—even when already on the Founder view—so the URL hash updates as
-// // the user navigates between sections.
-// document.querySelectorAll('[data-nav]').forEach((btn) => {
-//   btn.addEventListener('click', () => {
-//     const sectionId = btn.getAttribute('data-nav');
-//     closeMobileMenu();
-//     switchView('founder', sectionId);
-//   });
-// });
-
-
 // ─── OPERATING MOTTO INTERACTION ───
 function selectMotto(index) {
   mottoTiles.forEach((tile) => {
