@@ -1,6 +1,26 @@
 // Raw Vanilla JavaScript for Emmanuel Cephas, Jr. · Human Storm LLC
 // Zero TypeScript, zero framework dependencies.
 
+/* ============================================================================
+ * DEFAULT VIEW & INITIALIZATION GUIDE
+ * ----------------------------------------------------------------------------
+ * How default view selection works:
+ *   1. HTML visibility: Set `hidden` on `<main id="founder-view">` and remove
+ *      `hidden` from `<main id="company-view">` (or vice versa) so the
+ *      intended view is visible immediately on first paint.
+ *   2. JS initial state: Keep `currentView` initialized to match the default
+ *      HTML view ('company' or 'founder') so toggle state starts in sync.
+ *   3. Startup sync: Apply initial view state / labels on `DOMContentLoaded`
+ *      at the bottom of this file rather than scattering startup calls mid-file.
+ *
+ * What to edit vs. leave alone later:
+ *   - EDIT to change the default landing view: HTML `hidden` classes on the
+ *     `<main>` elements, `currentView`, and the startup sync at the bottom.
+ *   - LEAVE ALONE unless changing navigation behavior: `switchView(...)`
+ *     handles interactive view switching, menu/drawer sync, and target
+ *     scrolling—keep navigation side effects separated from initial load.
+ * ============================================================================ */
+
 const CONTACT_EMAIL = 'contact@humanstorm.io';
 const CONTACT_PHONE = '+1 (443) 768-4642';
 
@@ -162,7 +182,7 @@ const demoFallback = document.getElementById('demo-fallback');
 const demoCloseBtn = document.getElementById('demo-close-btn');
 const demoRequestPilotBtn = document.getElementById('demo-request-pilot-btn');
 
-let currentView = 'founder';
+let currentView = 'company';
 let activePacketText = '';
 let activeReferenceId = '';
 let isAudioPlaying = false;
@@ -847,3 +867,8 @@ window.addEventListener('keydown', (e) => {
     closeMobileMenu();
   }
 });
+
+// ─── INITIALIZATION ───
+// Apply the initial view state using the existing switchView handler once all
+// state, DOM references, functions, and event listeners are in place.
+switchView(currentView);
