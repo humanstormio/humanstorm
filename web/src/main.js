@@ -32,7 +32,7 @@ const MOTTO_MEANINGS = [
   },
   {
     word: 'Emerge',
-    meaning: 'Sometimes something else emerges from the process. Be ready to hold it.',
+    meaning: 'A second shape outside the plan — named when real, silent when nothing came.',
   },
 ];
 
