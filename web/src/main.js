@@ -5,7 +5,7 @@
  * DEFAULT VIEW & INITIALIZATION GUIDE
  * ----------------------------------------------------------------------------
  * How default view selection works:
- *   1. HTML visibility: Set `hidden` on `<main id="founder-view">` and remove
+ *   1. HTML visibility: Set `hidden` on `<main id="founder">` and remove
  *      `hidden` from `<main id="company-view">` (or vice versa) so the
  *      intended view is visible immediately on first paint.
  *   2. JS initial state: Keep `currentView` initialized to match the default
@@ -116,7 +116,7 @@ const ENGAGEMENT_PROMPTS = {
 };
 
 // ─── DOM ELEMENTS ───
-const founderView = document.getElementById('founder-view');
+const founderView = document.getElementById('founder');
 const companyView = document.getElementById('company-view');
 const brandSwitchBtn = document.getElementById('brand-switch-btn');
 const toCompanyBtn = document.getElementById('to-company-btn');
@@ -903,12 +903,12 @@ function handleHashRoute() {
   const hash = window.location.hash.replace('#', '').toLowerCase();
 
   // Direct link to Founder Dossier
-  if (hash === 'founder' || hash === 'founder-view') {
+  if (hash === 'founder' || hash === 'founder') {
     switchView('founder', null, false);
     return;
   }
 
-  // Sections inside <main id="founder-view">
+  // Sections inside <main id="founder">
   const founderSections = ['origin', 'work', 'available', 'method', 'contact'];
   if (founderSections.includes(hash)) {
     switchView('founder', hash, false);
