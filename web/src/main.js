@@ -118,7 +118,7 @@ const ENGAGEMENT_PROMPTS = {
 // ─── DOM ELEMENTS ───
 const founderView = document.getElementById('founder');
 const companyView = document.getElementById('company-view');
-const brandSwitchBtn = document.getElementById('brand-switch-btn');
+const homeButton = document.getElementById('brand-switch-btn');
 const toCompanyBtn = document.getElementById('to-company-btn');
 const companyToFounderBtn = document.getElementById('company-to-founder-btn');
 const handoffFounderBtn = document.getElementById('handoff-founder-btn');
@@ -270,10 +270,10 @@ function closeMobileMenu() {
   }
 }
 
-if (brandSwitchBtn) {
-  brandSwitchBtn.addEventListener('click', () => {
+if (homeButton) {
+  homeButton.addEventListener('click', () => {
     closeMobileMenu();
-    switchView(currentView === 'founder' ? 'company' : 'founder');
+    switchView('company');
   });
 }
 
