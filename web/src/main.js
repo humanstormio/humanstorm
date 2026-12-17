@@ -129,6 +129,13 @@ const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileDrawer = document.getElementById('mobile-drawer');
 const mobileSwitchViewBtn = document.getElementById('mobile-switch-view-btn');
 
+const companyNav = document.getElementById('company-nav');
+const founderNav = document.getElementById('founder-nav');
+const mobileCompanyLinks = document.getElementById('mobile-company-links');
+const mobileFounderLinks = document.getElementById('mobile-founder-links');
+const navToFounderBtn = document.getElementById('nav-to-founder-btn');
+
+
 const founderPhoto = document.getElementById('founder-photo');
 const portraitFallback = document.getElementById('portrait-fallback');
 
@@ -196,19 +203,35 @@ if (founderPhoto && portraitFallback) {
 }
 
 // ─── VIEW SWITCHING & NAVIGATION ───
-function switchView(viewName, scrollTargetId) {
+// `updateHash` defaults to true for user clicks and is set to false on initial load
+// or browser Back/Forward events so we don't overwrite browser history.
+function switchView(viewName, scrollTargetId, updateHash = true) {
   currentView = viewName;
-  if (viewName === 'company') {
-    founderView.classList.add('hidden');
-    companyView.classList.remove('hidden');
-    if (mobileSwitchViewBtn) {
-      mobileSwitchViewBtn.querySelector('span').textContent = 'View Founder Dossier';
-    }
-  } else {
-    companyView.classList.add('hidden');
-    founderView.classList.remove('hidden');
-    if (mobileSwitchViewBtn) {
-      mobileSwitchViewBtn.querySelector('span').textContent = 'View Human Storm Company Page';
+  const isCompany = viewName === 'company';
+
+  // Toggle main views
+  founderView.classList.toggle('hidden', isCompany);
+  companyView.classList.toggle('hidden', !isCompany);
+
+  // Swap desktop & mobile nav links so the header always matches the active view
+  if (companyNav) companyNav.classList.toggle('hidden', !isCompany);
+  if (founderNav) founderNav.classList.toggle('hidden', isCompany);
+  if (mobileCompanyLinks) mobileCompanyLinks.classList.toggle('hidden', !isCompany);
+  if (mobileFounderLinks) mobileFounderLinks.classList.toggle('hidden', isCompany);
+
+  if (mobileSwitchViewBtn) {
+    mobileSwitchViewBtn.querySelector('span').textContent = isCompany
+      ? 'View Founder Dossier'
+      : 'View Human Storm Company Page';
+  }
+
+  // Sync the URL hash without causing an abrupt browser jump
+  if (updateHash) {
+    const newHash = scrollTargetId ? `#${scrollTargetId}` : viewName === 'founder' ? '#founder' : '';
+    if (newHash) {
+      history.replaceState(null, '', newHash);
+    } else {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }
 
@@ -221,6 +244,24 @@ function switchView(viewName, scrollTargetId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
+
+// Include the new top-bar "Founder" button alongside existing Founder switchers
+[companyToFounderBtn, handoffFounderBtn, footerFounderBtn, navToFounderBtn].forEach((btn) => {
+  if (btn) btn.addEventListener('click', () => switchView('founder'));
+});
+
+// Route each section button to the view specified in `data-view` (or currentView)
+// and update the URL hash so section links are always shareable.
+document.querySelectorAll('[data-nav]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const sectionId = btn.getAttribute('data-nav');
+    const targetView = btn.getAttribute('data-view') || currentView;
+    closeMobileMenu();
+    switchView(targetView, sectionId);
+  });
+});
+
+
 
 function closeMobileMenu() {
   if (mobileDrawer && mobileMenuBtn) {
@@ -259,18 +300,17 @@ if (mobileSwitchViewBtn) {
   });
 }
 
-document.querySelectorAll('[data-nav]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const sectionId = btn.getAttribute('data-nav');
-    closeMobileMenu();
-    if (currentView !== 'founder') {
-      switchView('founder', sectionId);
-    } else if (sectionId) {
-      const target = document.getElementById(sectionId);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
+// // Always route section clicks (Origin, Work, Available, Method, Contact) through
+// // switchView—even when already on the Founder view—so the URL hash updates as
+// // the user navigates between sections.
+// document.querySelectorAll('[data-nav]').forEach((btn) => {
+//   btn.addEventListener('click', () => {
+//     const sectionId = btn.getAttribute('data-nav');
+//     closeMobileMenu();
+//     switchView('founder', sectionId);
+//   });
+// });
+
 
 // ─── OPERATING MOTTO INTERACTION ───
 function selectMotto(index) {
@@ -674,29 +714,29 @@ if (briefForm) {
         const isWeb3Forms = Boolean(BRIEF_DELIVERY.web3formsKey && BRIEF_DELIVERY.web3formsKey.trim());
         const payload = isWeb3Forms
           ? {
-              access_key: BRIEF_DELIVERY.web3formsKey.trim(),
-              subject: `[${activeReferenceId}] ${spec.title}`,
-              from_name: senderName,
-              email: replyEmail,
-              organization: org || 'N/A',
-              phone_or_signal: phoneOrSignal || 'N/A',
-              nda_required: ndaRequired ? 'Yes' : 'No',
-              message: activePacketText,
-            }
+            access_key: BRIEF_DELIVERY.web3formsKey.trim(),
+            subject: `[${activeReferenceId}] ${spec.title}`,
+            from_name: senderName,
+            email: replyEmail,
+            organization: org || 'N/A',
+            phone_or_signal: phoneOrSignal || 'N/A',
+            nda_required: ndaRequired ? 'Yes' : 'No',
+            message: activePacketText,
+          }
           : {
-              _subject: `[${activeReferenceId}] ${spec.title}`,
-              _replyto: replyEmail,
-              _honey: '',
-              _template: 'table',
-              reference_id: activeReferenceId,
-              scope: spec.title,
-              name: senderName,
-              organization: org || 'N/A',
-              email: replyEmail,
-              phone_or_signal: phoneOrSignal || 'N/A',
-              nda_requested: ndaRequired ? 'Yes' : 'No',
-              message: activePacketText,
-            };
+            _subject: `[${activeReferenceId}] ${spec.title}`,
+            _replyto: replyEmail,
+            _honey: '',
+            _template: 'table',
+            reference_id: activeReferenceId,
+            scope: spec.title,
+            name: senderName,
+            organization: org || 'N/A',
+            email: replyEmail,
+            phone_or_signal: phoneOrSignal || 'N/A',
+            nda_requested: ndaRequired ? 'Yes' : 'No',
+            message: activePacketText,
+          };
 
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -868,7 +908,38 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// ─── INITIALIZATION ───
-// Apply the initial view state using the existing switchView handler once all
-// state, DOM references, functions, and event listeners are in place.
-switchView(currentView);
+// ─── INITIALIZATION & HASH ROUTING ───
+// Handles direct deep links (e.g., #founder, #available, #company-pilots) on initial
+// page load and whenever the user navigates with browser Back/Forward buttons.
+function handleHashRoute() {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+
+  // Direct link to Founder Dossier
+  if (hash === 'founder' || hash === 'founder-view') {
+    switchView('founder', null, false);
+    return;
+  }
+
+  // Sections inside <main id="founder-view">
+  const founderSections = ['origin', 'work', 'available', 'method', 'contact'];
+  if (founderSections.includes(hash)) {
+    switchView('founder', hash, false);
+    return;
+  }
+
+  // Sections inside <main id="company-view">
+  const companySections = ['company-pilots', 'company-advisory', 'company-method'];
+  if (companySections.includes(hash)) {
+    switchView('company', hash, false);
+    return;
+  }
+
+  // Default to Company Overview when no hash is present
+  switchView(currentView, null, false);
+}
+
+window.addEventListener('hashchange', handleHashRoute);
+handleHashRoute();
+
+
+
