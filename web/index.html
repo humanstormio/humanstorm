@@ -478,12 +478,15 @@
     }
 
     .inline-link {
+      display: inline;
+      text-align: left;
       color: var(--accent);
       text-decoration: underline;
       text-decoration-color: rgba(79, 195, 247, 0.4);
       text-underline-offset: 4px;
       transition: color 0.2s ease;
     }
+
 
     .inline-link:hover {
       color: #fff;
@@ -501,50 +504,19 @@
       }
     }
 
-    .context-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .context-bar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        text-align: left;
-      }
-    }
-
-    .context-switch {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      transition: color 0.2s ease;
-    }
-
-    .context-switch:hover {
-      color: var(--accent);
-    }
-
-    .context-meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-secondary);
-    }
-
     .section-band {
       border-bottom: 1px solid var(--border);
       padding-top: 3.5rem;
       padding-bottom: 3.5rem;
+    }
+
+    @media (max-width: 400px) {
+
+      .brand-btn,
+      .brand-sep,
+      .brand-sub-btn {
+        font-size: 0.9375rem;
+      }
     }
 
     @media (min-width: 1024px) {
@@ -2015,6 +1987,65 @@
         text-shadow: none !important;
       }
     }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-crumb-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-sep {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .brand-sub-btn {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--accent);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .brand-sub-btn:hover {
+      color: #ffffff;
+    }
+
+    .resume-actions {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 540px) {
+      .resume-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .resume-actions .btn-primary,
+    .resume-actions .btn-secondary {
+      width: 100%;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      white-space: nowrap;
+    }
   </style>
 </head>
 
@@ -2025,16 +2056,25 @@
   <!-- Top Navigation (3-Zone Contract · Context-Aware) -->
   <header class="site-header">
     <div class="container header-inner">
-      <button type="button" id="brand-switch-btn" class="brand-btn" title="Switch between Founder and Company views">
-        Human Storm
-      </button>
+      <div class="brand-lockup">
+        <button type="button" id="brand-switch-btn" class="brand-btn" title="Human Storm Home">
+          Human Storm
+        </button>
+        <span id="brand-crumb-wrap" class="brand-crumb-wrap hidden">
+          <span class="brand-sep" aria-hidden="true">»</span>
+          <button type="button" id="brand-sub-btn" class="brand-sub-btn" title="Scroll to top of Founder Dossier">
+            Founder
+          </button>
+        </span>
+      </div>
+
 
       <!-- Nav shown when viewing Company Overview -->
       <nav id="company-nav" class="desktop-nav" aria-label="Company sections">
         <button type="button" data-nav="company-pilots" data-view="company">Pilots</button>
         <button type="button" data-nav="company-advisory" data-view="company">Advisory</button>
         <button type="button" data-nav="company-method" data-view="company">Method</button>
-        <button type="button" id="nav-to-founder-btn">Founder</button>
+        <button type="button" id="nav-to-founder-btn" style="color: var(--accent);">Founder →</button>
       </nav>
 
       <!-- Nav shown when viewing Founder Dossier -->
@@ -2045,6 +2085,7 @@
         <button type="button" data-nav="method" data-view="founder">Method</button>
         <button type="button" data-nav="contact" data-view="founder">Contact</button>
       </nav>
+
 
       <div class="header-actions">
         <button type="button" id="header-brief-btn" class="btn-header-cta">Bring a Problem</button>
@@ -2103,12 +2144,6 @@
   <!-- VIEW 1: FOUNDER DOSSIER                                            -->
   <!-- ══════════════════════════════════════════════════════════════════ -->
   <main id="founder" class="container main-content hidden">
-    <div class="context-bar">
-      <button type="button" id="to-company-btn" class="context-switch">
-        ← Human Storm Company Overview
-      </button>
-      <span class="context-meta">Founder Dossier</span>
-    </div>
 
     <!-- 1. PORTRAIT + HERO + TLDR -->
     <section class="hero-grid">
@@ -2155,9 +2190,11 @@
           </p>
           <p class="tldr-p">
             Today I run <strong>Human Storm LLC</strong> as a founder-led R&amp;D lab — from cybersecurity and
-            protocol architecture to <strong>ARO24 (patent pending)</strong>, a plug-in power monitor live in West
-            Africa and tracked from the USA.
+            protocol architecture to <strong>ARO24 (patent pending)</strong>, a
+            <a href="#aro24-pilot" class="inline-link">blackout-survivable plug-in power monitor live in West Africa and
+              tracked from the USA</a>.
           </p>
+
         </div>
 
         <div class="hero-cta-row">
@@ -2448,13 +2485,13 @@
           <div>
             <p class="track-group-title is-pilot">02 — Pilot Programs &amp; Emerging Systems</p>
             <p class="track-group-note">
-              Live hardware and active R&amp;D architectures open for paid pilots.
+              Live hardware + active R&amp;D architectures open for paid pilots.
             </p>
           </div>
           <p class="eyebrow-muted">Paid pilots · Scoped per deployment</p>
         </div>
 
-        <div class="field-proof-bar">
+        <div id="aro24-pilot" class="field-proof-bar">
           <div style="max-width: 44rem;">
             <p class="eyebrow-yellow is-titlecase">
               Pilot 01 · ARO24 · Patent Pending · Live · Seeking Paid Pilots
@@ -2713,23 +2750,24 @@
           <div>
             <p class="eyebrow-muted">Executive Curriculum Vitae</p>
             <h2 class="section-title" style="font-size: 1.5rem;">Full Résumé &amp; Procurement Dossier</h2>
-            <p style="margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-secondary);">
-              Includes 15+ years across NASA Goddard (COOP Chief Systems Engineer), Social Security Administration, T.
-              Rowe Price, and Under Armour.
+            <p style="margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.65; color: var(--ink-secondary);">
+              Covers 15+ years across NASA Goddard (COOP Chief Systems Engineer), Social Security Administration, T.
+              Rowe Price, and Under Armour — or request a version tailored to an executive role or prime/federal RFP.
             </p>
           </div>
 
-          <div class="hero-cta-row" style="margin-top: 2rem;">
+          <div class="resume-actions">
             <a href="./Emmanuel_Cephas_Jr_Resume.pdf" target="_blank" rel="noopener noreferrer"
               download="Emmanuel_Cephas_Jr_Resume.pdf" class="btn-primary">
-              <span>Download Formal PDF</span>
+              <span>Download PDF</span>
               <span aria-hidden="true">↓</span>
             </a>
             <button type="button" class="btn-secondary" data-brief="executive-inquiry">
-              <span>Request Tailored Version →</span>
+              <span>Request Tailored CV</span>
             </button>
           </div>
         </div>
+
       </div>
     </section>
   </main>
@@ -2808,7 +2846,7 @@
           <h2 class="section-title">Pilot Programs &amp; R&amp;D Partnerships</h2>
         </div>
         <p style="max-width: 26rem; font-size: 0.875rem; color: var(--ink-muted);">
-          Live hardware and active R&amp;D architectures open for paid pilots.
+          Live hardware + active R&amp;D architectures open for paid pilots.
         </p>
       </div>
 

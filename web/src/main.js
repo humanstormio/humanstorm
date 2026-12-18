@@ -119,7 +119,6 @@ const ENGAGEMENT_PROMPTS = {
 const founderView = document.getElementById('founder');
 const companyView = document.getElementById('company-view');
 const homeButton = document.getElementById('brand-switch-btn');
-const toCompanyBtn = document.getElementById('to-company-btn');
 const companyToFounderBtn = document.getElementById('company-to-founder-btn');
 const handoffFounderBtn = document.getElementById('handoff-founder-btn');
 const footerCompanyBtn = document.getElementById('footer-company-btn');
@@ -134,6 +133,9 @@ const founderNav = document.getElementById('founder-nav');
 const mobileCompanyLinks = document.getElementById('mobile-company-links');
 const mobileFounderLinks = document.getElementById('mobile-founder-links');
 const navToFounderBtn = document.getElementById('nav-to-founder-btn');
+
+const brandCrumbWrap = document.getElementById('brand-crumb-wrap');
+const brandSubBtn = document.getElementById('brand-sub-btn');
 
 
 const founderPhoto = document.getElementById('founder-photo');
@@ -218,6 +220,7 @@ function switchView(viewName, scrollTargetId, updateHash = true) {
   if (founderNav) founderNav.classList.toggle('hidden', isCompany);
   if (mobileCompanyLinks) mobileCompanyLinks.classList.toggle('hidden', !isCompany);
   if (mobileFounderLinks) mobileFounderLinks.classList.toggle('hidden', isCompany);
+  if (brandCrumbWrap) brandCrumbWrap.classList.toggle('hidden', isCompany);
 
   if (mobileSwitchViewBtn) {
     mobileSwitchViewBtn.querySelector('span').textContent = isCompany
@@ -250,6 +253,11 @@ function switchView(viewName, scrollTargetId, updateHash = true) {
   if (btn) btn.addEventListener('click', () => switchView('founder'));
 });
 
+if (footerCompanyBtn) {
+  footerCompanyBtn.addEventListener('click', () => switchView('company'));
+}
+
+
 // Route each section button to the view specified in `data-view` (or currentView)
 // and update the URL hash so section links are always shareable.
 document.querySelectorAll('[data-nav]').forEach((btn) => {
@@ -277,7 +285,16 @@ if (homeButton) {
   });
 }
 
-[toCompanyBtn, footerCompanyBtn].forEach((btn) => {
+if (brandSubBtn) {
+  brandSubBtn.addEventListener('click', () => {
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+
+
+[ footerCompanyBtn].forEach((btn) => {
   if (btn) btn.addEventListener('click', () => switchView('company'));
 });
 
@@ -900,31 +917,54 @@ window.addEventListener('keydown', (e) => {
 // Handles direct deep links (e.g., #founder, #available, #company-pilots) on initial
 // page load and whenever the user navigates with browser Back/Forward buttons.
 function handleHashRoute() {
-  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) {
+    switchView(currentView, null, false);
+    return;
+  }
 
-  // Direct link to Founder Dossier
-  if (hash === 'founder' || hash === 'founder') {
+  if (hash === 'founder') {
     switchView('founder', null, false);
     return;
   }
 
-  // Sections inside <main id="founder">
-  const founderSections = ['origin', 'work', 'available', 'method', 'contact'];
-  if (founderSections.includes(hash)) {
+  const target = document.getElementById(hash);
+  if (!target) return;
+
+  const inFounder = founderView.contains(target);
+  if (inFounder && currentView !== 'founder') {
     switchView('founder', hash, false);
-    return;
-  }
-
-  // Sections inside <main id="company-view">
-  const companySections = ['company-pilots', 'company-advisory', 'company-method'];
-  if (companySections.includes(hash)) {
+  } else if (!inFounder && currentView !== 'company') {
     switchView('company', hash, false);
-    return;
   }
-
-  // Default to Company Overview when no hash is present
-  switchView(currentView, null, false);
 }
+
+window.addEventListener('hashchange', handleHashRoute);
+handleHashRoute();
+
+
+document.querySelectorAll('.nav-top-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const backToTopBtn = document.getElementById('back-to-top-btn');
+
+if (backToTopBtn) {
+  window.addEventListener('scroll', () => {
+    backToTopBtn.classList.toggle('hidden', window.scrollY < 500);
+  }, { passive: true });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+[footerCompanyBtn, navToCompanyBtn].forEach((btn) => {
+  if (btn) btn.addEventListener('click', () => switchView('company'));
+});
 
 window.addEventListener('hashchange', handleHashRoute);
 handleHashRoute();
