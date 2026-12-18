@@ -592,9 +592,10 @@ if (copyPhoneBtn) {
 
 if (modalCopyEmailBtn) {
   modalCopyEmailBtn.addEventListener('click', () =>
-    copyWithFeedback(CONTACT_EMAIL, modalCopyEmailBtn, 'Copy Email', 'Email Copied')
+    copyWithFeedback(CONTACT_EMAIL, modalCopyEmailBtn, 'Copy Email Address', 'Address Copied')
   );
 }
+
 
 if (ndaToggleBtn && securityNote) {
   ndaToggleBtn.addEventListener('click', () => {
