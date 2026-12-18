@@ -21,7 +21,7 @@
  *     scrolling—keep navigation side effects separated from initial load.
  * ============================================================================ */
 
-const CONTACT_EMAIL = 'contact@humanstorm.io';
+const CONTACT_EMAIL = 'emmanuel.cephas@humanstorm.io';
 const CONTACT_PHONE = '+1 (443) 768-4642';
 
 // Direct 1-click email delivery for static hosting (GitHub Pages):
@@ -195,6 +195,11 @@ let currentView = 'company';
 let activePacketText = '';
 let activeReferenceId = '';
 let isAudioPlaying = false;
+
+document.querySelectorAll('[data-contact-email]').forEach((el) => {
+  el.textContent = CONTACT_EMAIL;
+  if (el.tagName === 'A') el.href = `mailto:${CONTACT_EMAIL}`;
+});
 
 // ─── PORTRAIT FALLBACK ───
 if (founderPhoto && portraitFallback) {
@@ -962,7 +967,7 @@ if (backToTopBtn) {
   });
 }
 
-[footerCompanyBtn, navToCompanyBtn].forEach((btn) => {
+[footerCompanyBtn].forEach((btn) => {
   if (btn) btn.addEventListener('click', () => switchView('company'));
 });
 

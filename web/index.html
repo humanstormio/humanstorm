@@ -31,7 +31,7 @@
   <meta name="description"
     content="Human Storm LLC (Baltimore, MD, USA) — Senior software engineering, reliability & systems architecture, Software Developer Engineer in Test (SDET) Architect / Test automation Architect, edge telemetry (ARO24), Controlled Disclosure Protocol (CDP selective data reveal), and bot attestation (RAP BATTLE). 15+ years across NASA Goddard (COOP Chief Systems Engineer), SSA, T. Rowe Price, and Under Armour; led by Emmanuel Cephas, Jr." />
 
-   <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -2020,13 +2020,13 @@
       font-size: 1.125rem;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: var(--accent);
+      color: var(--ink-primary);
       white-space: nowrap;
       transition: color 0.2s ease;
     }
 
     .brand-sub-btn:hover {
-      color: #ffffff;
+      color: var(--accent);
     }
 
     .resume-actions {
@@ -2075,12 +2075,15 @@
 
 
       <!-- Nav shown when viewing Company Overview -->
+      <!-- Inside #company-nav -->
       <nav id="company-nav" class="desktop-nav" aria-label="Company sections">
         <button type="button" data-nav="company-pilots" data-view="company">Pilots</button>
         <button type="button" data-nav="company-advisory" data-view="company">Advisory</button>
         <button type="button" data-nav="company-method" data-view="company">Method</button>
-        <button type="button" id="nav-to-founder-btn" style="color: var(--accent);">Founder →</button>
+        <button type="button" data-brief="other">Contact</button>
+        <button type="button" id="nav-to-founder-btn">Founder →</button>
       </nav>
+
 
       <!-- Nav shown when viewing Founder Dossier -->
       <nav id="founder-nav" class="desktop-nav hidden" aria-label="Founder sections">
@@ -2116,6 +2119,9 @@
         </button>
         <button type="button" class="mobile-drawer-link" data-nav="company-method" data-view="company">
           <span>Method</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-brief="other">
+          <span>Contact</span><span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -3186,7 +3192,7 @@
         <div id="receipt-banner" class="receipt-banner is-sent">
           <p id="receipt-ref" class="eyebrow receipt-ref-title">Sent</p>
           <p id="receipt-status-text" style="margin-top: 0.35rem; font-size: 0.875rem; color: var(--ink-primary);">
-            Your brief has been sent directly to <strong>emmanuel.cephas@humanstorm.io</strong>.
+            Your brief has been sent directly to <strong data-contact-email></strong>.
           </p>
         </div>
 
@@ -3201,8 +3207,8 @@
         </div>
 
         <div class="channel-row" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-          <span style="font-size: 0.75rem; color: var(--ink-muted);">
-            Direct address: <strong style="color: #fff;">emmanuel.cephas@humanstorm.io</strong>
+          <span style="font-size: 0.75rem; color: var(--ink-muted);" data-contact-email>
+            Direct address: <strong style="color: #fff;"></strong>
           </span>
           <button type="button" id="edit-brief-btn" class="inline-link"
             style="font-family: var(--font-mono); font-size: 0.75rem;">
