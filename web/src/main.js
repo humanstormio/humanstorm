@@ -57,12 +57,14 @@ function applyView(view) {
 }
 applyView(currentView);
 
-function goFounder() { if (isFounderPage) { applyView('founder'); window.scrollTo({ top: 0, behavior: 'smooth' }); } else location.href = './founder/'; }
-function goCompany() { if (isFounderPage) location.href = '../'; else { applyView('company'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+function clearHash(){ history.replaceState(null,'',location.pathname); }
+function scrollTopClear(){ clearHash(); window.scrollTo({top:0,behavior:'smooth'}); }
+function goFounder(){ if(isFounderPage){applyView('founder');scrollTopClear();} else location.href='./founder/'; }
+function goCompany(){ if(isFounderPage) location.href='../'; else {applyView('company');scrollTopClear();} }
 
-['company-to-founder-btn', 'handoff-founder-btn', 'footer-founder-btn', 'nav-to-founder-btn'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', goFounder); });
-['footer-company-btn', 'brand-switch-btn'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', goCompany); });
-const brandSub = $('brand-sub-btn'); if (brandSub) brandSub.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+['company-to-founder-btn','handoff-founder-btn','footer-founder-btn','nav-to-founder-btn'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',goFounder);});
+['footer-company-btn','brand-switch-btn'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',goCompany);});
+const brandSub=$('brand-sub-btn'); if(brandSub) brandSub.addEventListener('click',scrollTopClear);
 
 const mobileMenuBtn = $('mobile-menu-btn'), mobileDrawer = $('mobile-drawer');
 function closeMobileMenu() { if (mobileDrawer && mobileMenuBtn) { mobileDrawer.classList.add('hidden'); mobileMenuBtn.setAttribute('aria-expanded', 'false'); } }
