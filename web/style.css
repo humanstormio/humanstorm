@@ -2053,3 +2053,17 @@ html, body { overflow-x: clip; }
     justify-content: center;
   }
 }
+/* Breadcrumb equal size: brand and sub must match exactly */
+.brand-btn,
+.brand-sep,
+.brand-sub-btn {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+@media (max-width: 400px) {
+  .brand-btn,
+  .brand-sep,
+  .brand-sub-btn {
+    font-size: 0.9375rem;
+  }
+}
