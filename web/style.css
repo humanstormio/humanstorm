@@ -2002,3 +2002,35 @@ div[id] {
     flex-wrap: wrap;
   }
 }
+
+/* Mobile drawer overlays content instead of pushing it.
+   In-flow drawer changed sticky header height on open/close,
+   shifting entire page on mobile. Absolute positioning
+   keeps header height constant. */
+.site-header {
+  position: sticky; /* already sticky, anchors drawer below */
+}
+.mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* Footer contact: plain copyable text, deliberately not links.
+   No mailto (opens unconfigured mail clients), no underline. */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--ink-secondary);
+  user-select: text;
+  -webkit-user-select: text;
+}
+@media (max-width: 640px) {
+  .footer-contact { flex-direction: column; align-items: center; gap: 0.25rem; }
+  .footer-contact [aria-hidden] { display: none; }
+}

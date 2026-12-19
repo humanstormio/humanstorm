@@ -110,6 +110,23 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <!-- Critical paint guard: founder page is one level down (/founder/),
+       so ../style.css arrives after first paint on mobile navigation.
+       Without this, browser paints white/default background, then dark
+       CSS lands and page visibly jumps/flickers. Inline background
+       matches --bg in style.css (#05070a) so first paint is already
+       correct color. Keep value in sync if --bg changes. -->
+  <style>
+    html {
+      background: #05070a;
+      color-scheme: dark
+    }
+
+    body {
+      margin: 0;
+      background: #05070a
+    }
+  </style>
   <link rel="stylesheet" href="../style.css" />
 </head>
 
@@ -131,17 +148,6 @@
           </button>
         </span>
       </div>
-
-
-      <!-- Nav shown when viewing Company Overview -->
-      <!-- Inside #company-nav -->
-      <nav id="company-nav" class="desktop-nav hidden" aria-label="Company sections">
-        <button type="button" data-nav="company-pilots" data-view="company">Pilots</button>
-        <button type="button" data-nav="company-advisory" data-view="company">Advisory</button>
-        <button type="button" data-nav="company-method" data-view="company">Method</button>
-        <button type="button" data-brief="other">Contact</button>
-        <button type="button" id="nav-to-founder-btn">Founder →</button>
-      </nav>
 
 
       <!-- Nav shown when viewing Founder Dossier -->
@@ -168,22 +174,6 @@
     </div>
 
     <div id="mobile-drawer" class="mobile-drawer hidden">
-      <!-- Mobile links for Company Overview -->
-      <div id="mobile-company-links" class="hidden">
-        <button type="button" class="mobile-drawer-link" data-nav="company-pilots" data-view="company">
-          <span>Pilots</span><span aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="mobile-drawer-link" data-nav="company-advisory" data-view="company">
-          <span>Advisory</span><span aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="mobile-drawer-link" data-nav="company-method" data-view="company">
-          <span>Method</span><span aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="mobile-drawer-link" data-brief="other">
-          <span>Contact</span><span aria-hidden="true">→</span>
-        </button>
-      </div>
-
       <!-- Mobile links for Founder Dossier -->
       <div id="mobile-founder-links">
         <button type="button" class="mobile-drawer-link" data-nav="origin" data-view="founder">
@@ -562,34 +552,35 @@
         </div>
 
         <div id="aro24-pilot" class="field-proof-bar is-live-pilot">
-        <div style="max-width: 44rem;">
-          <p style="margin-bottom: 0.5rem;">
-            <span class="live-badge"><span class="live-dot"></span>Seeking Paid Pilots</span>
-          </p>
-          <p class="eyebrow-yellow is-titlecase">
-            Pilot 01 · ARO24 · Patent Pending
-          </p>
-          <p style="margin-top: 0.35rem; font-size: 1rem; font-weight: 500; color: #ffffff;">
-            Plug-in power monitor — still reports when building power and local Wi-Fi die. Live in West Africa, tracked
-            in real time from the US.
-          </p>
-          <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
-            Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when power
-            drops or returns. Telemetry cryptographically signed in hardware.
-          </p>
-        </div>
+          <div style="max-width: 44rem;">
+            <p style="margin-bottom: 0.5rem;">
+              <span class="live-badge"><span class="live-dot"></span>Seeking Paid Pilots</span>
+            </p>
+            <p class="eyebrow-yellow is-titlecase">
+              Pilot 01 · ARO24 · Patent Pending
+            </p>
+            <p style="margin-top: 0.35rem; font-size: 1rem; font-weight: 500; color: #ffffff;">
+              Plug-in power monitor — still reports when building power and local Wi-Fi die. Live in West Africa,
+              tracked
+              in real time from the US.
+            </p>
+            <p style="margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary);">
+              Plug in anywhere — Earth or Space — with zero IT integration. Instant SMS and live-map alerts when power
+              drops or returns. Telemetry cryptographically signed in hardware.
+            </p>
+          </div>
 
-        <div class="cta-pair" style="flex-shrink: 0;">
-          <button type="button" class="btn-secondary cta-sweep" data-demo-open>
-            <span>Watch Bench Demo</span>
-            <span aria-hidden="true">▶</span>
-          </button>
-          <button type="button" class="btn-primary" data-brief="aro24">
-            <span>Request Pilot</span>
-            <span aria-hidden="true">→</span>
-          </button>
+          <div class="cta-pair" style="flex-shrink: 0;">
+            <button type="button" class="btn-secondary cta-sweep" data-demo-open>
+              <span>Watch Bench Demo</span>
+              <span aria-hidden="true">▶</span>
+            </button>
+            <button type="button" class="btn-primary" data-brief="aro24">
+              <span>Request Pilot</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
-      </div>
 
         <div class="pilots-grid-2">
           <button type="button" class="available-card" data-brief="cdp">
@@ -850,20 +841,19 @@
     </section>
   </main>
 
-  <!-- ══════════════════════════════════════════════════════════════════ -->
-  <!-- VIEW 2: HUMAN STORM COMPANY OVERVIEW                               -->
-  <!-- ══════════════════════════════════════════════════════════════════ -->
-
   <!-- ─── FOOTER ─── -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Human Storm LLC · Baltimore, Maryland, USA · 2026</span>
-      <div class="footer-links">
-        <button type="button" id="footer-company-btn">Company Overview</button>
-        <button type="button" id="footer-founder-btn">Founder Dossier</button>
-      </div>
+  <div class="container footer-inner">
+    <span>Human Storm LLC · Baltimore, Maryland, USA · 2026</span>
+    <span class="footer-contact">
+      <span>emmanuel.cephas@humanstorm.io</span>
+      <span aria-hidden="true">·</span>
+      <span class="tabular-nums">+1 (443) 768-4642</span>
+    </span>
+    <div class="footer-links">
+      <button type="button" id="footer-company-btn">Company Overview</button>
+      <button type="button" id="footer-founder-btn">Founder Dossier</button>
     </div>
-  </footer>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: STRUCTURED PROBLEM BRIEF                                    -->

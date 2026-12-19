@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Storm LLC — Systems That Cannot Afford to Fail</title>
-  <meta property="og:title" content="Founder — Emmanuel Cephas, Jr. · Human Storm" />
+  <meta property="og:title" content="Human Storm LLC — Systems That Cannot Afford to Fail" />
   <meta property="og:description"
     content="Systems architecture, NASA Goddard COOP Chief Systems Engineer (2018–2025), Physical Review E author, and founder of Human Storm LLC." />
   <meta property="og:type" content="website" />
@@ -110,6 +110,23 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <!-- Critical paint guard: founder page is one level down (/founder/),
+       so ../style.css arrives after first paint on mobile navigation.
+       Without this, browser paints white/default background, then dark
+       CSS lands and page visibly jumps/flickers. Inline background
+       matches --bg in style.css (#05070a) so first paint is already
+       correct color. Keep value in sync if --bg changes. -->
+  <style>
+    html {
+      background: #05070a;
+      color-scheme: dark
+    }
+
+    body {
+      margin: 0;
+      background: #05070a
+    }
+  </style>
   <link rel="stylesheet" href="./style.css" />
 </head>
 
@@ -515,15 +532,18 @@
   </main>
 
   <!-- ─── FOOTER ─── -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Human Storm LLC · Baltimore, Maryland, USA · 2026</span>
-      <div class="footer-links">
-        <button type="button" id="footer-company-btn">Company Overview</button>
-        <button type="button" id="footer-founder-btn">Founder Dossier</button>
-      </div>
+  <div class="container footer-inner">
+    <span>Human Storm LLC · Baltimore, Maryland, USA · 2026</span>
+    <span class="footer-contact">
+      <span>emmanuel.cephas@humanstorm.io</span>
+      <span aria-hidden="true">·</span>
+      <span class="tabular-nums">+1 (443) 768-4642</span>
+    </span>
+    <div class="footer-links">
+      <button type="button" id="footer-company-btn">Company Overview</button>
+      <button type="button" id="footer-founder-btn">Founder Dossier</button>
     </div>
-  </footer>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: STRUCTURED PROBLEM BRIEF                                    -->

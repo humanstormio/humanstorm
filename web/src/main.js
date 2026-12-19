@@ -34,6 +34,9 @@ if (!isFounderPage && location.hash === '#founder') {
   location.replace('./founder/');
 }
 
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+
 const $ = id => document.getElementById(id);
 const founderView = $('founder'), companyView = $('company-view');
 const companyNav = $('company-nav'), founderNav = $('founder-nav');
@@ -71,7 +74,6 @@ function closeMobileMenu() { if (mobileDrawer && mobileMenuBtn) { mobileDrawer.c
 if (mobileMenuBtn && mobileDrawer) mobileMenuBtn.addEventListener('click', () => { const h = mobileDrawer.classList.contains('hidden'); mobileDrawer.classList.toggle('hidden', !h); mobileMenuBtn.setAttribute('aria-expanded', String(h)); });
 const mobileSwitch = $('mobile-switch-view-btn');
 if (mobileSwitch) mobileSwitch.addEventListener('click', () => { closeMobileMenu(); currentView === 'founder' ? goCompany() : goFounder(); });
-
 document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => {
   closeMobileMenu();
   const id = btn.getAttribute('data-nav'), view = btn.getAttribute('data-view');
