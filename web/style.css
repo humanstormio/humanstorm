@@ -2034,3 +2034,22 @@ div[id] {
   .footer-contact { flex-direction: column; align-items: center; gap: 0.25rem; }
   .footer-contact [aria-hidden] { display: none; }
 }
+
+/* Mobile header overflow: brand + CTA + hamburger exceeded
+   viewport width, pushing hamburger offscreen and creating
+   horizontal scroll. Hide header CTA on small screens,
+   hero CTA covers it. */
+@media (max-width: 640px) {
+  .btn-header-cta { display: none; }
+  .header-inner { gap: 0.5rem; }
+  .brand-lockup { min-width: 0; }
+}
+html, body { overflow-x: clip; }
+
+/* Center hero CTAs on mobile to match centered hero intro.
+   Desktop stays left-aligned with text column. */
+@media (max-width: 1023px) {
+  .hero-cta-row {
+    justify-content: center;
+  }
+}
