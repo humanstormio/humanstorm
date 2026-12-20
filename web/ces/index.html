@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARO24 — Human Storm · CES 2026</title>
-<meta name="description" content="ARO24 — patent-pending portable power monitor. Plug it in anywhere, get instant SMS alerts and a live map when power drops.">
+<meta name="description" content="ARO24 — patent-pending portable autonomous power monitor. Plug it in anywhere, get instant SMS alerts and a live map when power goes on or off.">
 <style>
   :root { --ink:#0d0d0d; --mut:#5a5a5a; --line:#d8d8d8; --accent:#0a7d4f; }
   * { box-sizing:border-box; }
@@ -25,6 +25,7 @@
   input:focus { outline:none; border-color:var(--ink); }
   button { width:100%; padding:15px 14px; font-size:16px; font-weight:700; color:#fff; background:var(--ink); border:0; border-radius:8px; cursor:pointer; }
   button:active { transform:translateY(1px); }
+  .demo { display:block; text-align:center; margin:20px 0 0; font-size:15px; font-weight:600; color:var(--accent); text-decoration:none; }
   .foot { margin-top:26px; font-size:12px; color:var(--mut); line-height:1.5; }
   .foot a { color:var(--mut); }
   @media (prefers-color-scheme:dark){
@@ -35,6 +36,7 @@
     input{background:#151515;border-color:#2a2a2a;color:#f2f2f2}
     input:focus{border-color:#f2f2f2}
     button{background:#f2f2f2;color:#0d0d0d}
+    .demo{color:#3fb37f}
     .foot a{color:#9a9a9a}
   }
 </style>
@@ -45,12 +47,12 @@
   <p class="brand"><b>Human Storm</b> · CES 2026</p>
 
   <h1>ARO24</h1>
-  <p class="sub">Patent-pending portable autonomous power monitor. <b>Plug it in anywhere</b> — instant SMS alerts and a live map the moment power drops. Get some.</p>
+  <p class="sub">Patent-pending portable autonomous power monitor. <b>Plug it in anywhere.</b></p>
 
   <ul>
-    <li><span>01</span>Plugs into any standard outlet</li>
-    <li><span>02</span>Get auto text msg alert when power connects/drops.</li>
-    <li><span>03</span>View online global map of power status, at location, & elapsed time.</li>
+    <li><span>01</span>Plugs into any standard outlet.</li>
+    <li><span>02</span>Texts you the moment power goes on or off.</li>
+    <li><span>03</span>The website shows whether power is on or off right now, where the device is, and how long it's been that way.</li>
   </ul>
 
   <form action="https://formsubmit.co/emmanuel.cephas@humanstorm.io" method="POST">
@@ -60,8 +62,8 @@
     <input type="hidden" name="_next" value="https://humanstorm.io/ces/thanks">
     <input type="hidden" name="source" value="CES2026">
 
-    <!-- Auto-reply to the person who submits. Replace the value with your real text. -->
-    <input type="hidden" name="_autoresponse" value="Hi, thanks for stopping by at CES. ARO24 is a patent-pending portable power monitor: plug it into any standard wall outlet and it sends an instant SMS alert plus a live map update the moment power connects or drops. It's running in a commercial shop in West Africa right now, monitored from Baltimore. Demo: humanstorm.io/#aro24-pilot. For pilot conversations, how to buy an ARO24 unit, or inquiries -- reply here. — Emmanuel, Human Storm LLC">
+    <!-- Auto-reply to the person who submits. -->
+    <input type="hidden" name="_autoresponse" value="Hi, thanks for stopping by at CES. ARO24 is a patent-pending portable autonomous power monitor: plug it into any standard wall outlet and it texts you the moment power goes on or off, and the website shows location and power status in real time. Demo: humanstorm.io/#aro24-pilot. For pilot conversations, how to buy ARO24 units, or inquiries -- reply here. — Emmanuel, Human Storm LLC">
 
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="name" required>
@@ -71,6 +73,8 @@
 
     <button type="submit">Send</button>
   </form>
+
+  <a class="demo" href="https://humanstorm.io/#aro24-pilot">See the ARO24 pilot →</a>
 
   <p class="foot">
     Emmanuel Cephas, Jr. — Founder, Human Storm LLC<br>
