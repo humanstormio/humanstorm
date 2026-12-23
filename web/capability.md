@@ -1,7 +1,7 @@
 # HUMAN STORM LLC
 **Air-Gapped Cyber-Physical Telemetry, Hardware Attestation & Mission-Critical Systems Architecture**
 
-* **UEI:** `UJLUM6F23W61` | **CAGE:** `85YH8` | **SAM.gov:** Active
+* **UEI:** `UJLUM6F23W61` | **CAGE:** `85YH8` | **SAM.gov:** Renewal in progress
 * **Certifications:** Maryland Certified Minority Business Enterprise (**MBE #24-491**)
 * **NAICS Codes:** `541512` (Primary) · `541715` · `541511` · `541330` · `541690`
 * **Location:** Baltimore, Maryland, USA | **Web:** https://humanstorm.io
