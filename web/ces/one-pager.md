@@ -1,3 +1,5 @@
+> Power on. Power off. Know instantly. From anywhere.
+
 ARO24
 
 Know what's happening at your location. Wherever you are.
@@ -29,3 +31,5 @@ Key capabilities
 Humanstorm.io | ARO24
 
 Making physical-world events visible, verifiable and actionable.
+
+> The power is in your hands. 
