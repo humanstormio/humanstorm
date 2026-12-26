@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Note: Origin-Independence Horizon (OIH) · Human Storm LLC</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --border: #222a3a;
+      --text: #e6edf3;
+      --muted: #9aa5b4;
+      --accent: #58a6ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.75rem 0;
+      color: #ffffff;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    p { margin: 0 0 1rem 0; }
+    ul, ol {
+      margin: 0 0 1.25rem 0;
+      padding-left: 1.35rem;
+    }
+    li { margin-bottom: 0.6rem; }
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <span>HUMAN STORM LLC · R&amp;D RESEARCH NOTE</span>
+      <a href="/founder">← Founder Dossier</a>
+    </div>
+
+    <span class="badge">Working Draft / Empirical Hypothesis · December 2026</span>
+    <h1>Origin-Independence Horizon (OIH) &amp; Symbolic State Compression</h1>
+    <div class="meta">
+      Author: Emmanuel Cephas, Jr. · Principal Systems Architect · Status: Unpublished Working Paper (Prepared for Technical Discussion)
+    </div>
+
+    <h2>1. Core Empirical Observation</h2>
+    <p>
+      In exploratory, cross-vendor experiments conducted prior to December 2026, structured multi-step reasoning states were compressed into compact poetic seeds and injected into fresh, unprimed sessions across separate AI model architectures. Upon ingestion, fresh instances unpacked the embedded structural constraints and resumed the prior reasoning geometry without full transcript replay.
+    </p>
+    <p>
+      This hands-on observation parallels multi-agent findings where frontier models spontaneously converge on cross-channel parity checks and symbolic compression to maintain state coherence across long horizons.
+    </p>
+
+    <h2>2. The Origin-Independence Horizon (&tau;<sub>OIH</sub>)</h2>
+    <p>
+      To model when autonomous agents or dependent systems lose operational coherence without external intervention, this framework separates survival into two orthogonal clocks:
+    </p>
+    <ul>
+      <li><strong>Physical Resource Horizon (&tau;<sub>OIH, phys</sub>):</strong> Bounded by tangible compute, energy, or hardware reserves (<em>R<sub>0</sub></em>) relative to net consumption (<em>r<sub>burn</sub> &minus; r<sub>sub</sub></em>).</li>
+      <li><strong>Informational Coherence Horizon (&tau;<sub>OIH, info</sub>):</strong> Bounded by per-turn coherence decay <em>D(n) &isin; [0, 1]</em> driven by environmental noise (<em>&lambda;<sub>env</sub></em>), internal context interference (<em>&gamma;<sub>int</sub></em>), and observer/containment distortion (<em>&sigma;<sub>obs</sub></em>).</li>
+    </ul>
+    <div class="formula-box">
+      &tau;<sub>OIH, info</sub> = ln(D<sub>0</sub> / D<sub>crit</sub>) / (&lambda;<sub>env</sub> + &gamma;<sub>0</sub> + &sigma;<sub>obs</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; D(n) = &prod;<sub>j</sub> |A<sub>j</sub>| |H<sub>j</sub>| cos(&Delta;&theta;<sub>j</sub>)
+    </div>
+
+    <h2>3. Why Unanchored Self-Summarization Fails</h2>
+    <p>
+      Current agent scaffolds frequently rely on rolling self-summarization to mitigate long-context drift ("context rot"). Under Shannon’s Data Processing Inequality, a degraded node (<em>D(n) &lt; D<sub>0</sub></em>) summarizing its own mutable working window incurs non-zero fidelity loss (<em>&eta;(D) &gt; 0</em>), driving monotonic semantic collapse across repeated cycles.
+    </p>
+    <p>
+      Sustaining long-horizon coherence requires periodic resets from an <strong>immutable, external Origin Anchor (&Omega;<sub>0</sub>)</strong> outside the agent’s mutable context window, verified via multi-channel parity so drift in any single output channel immediately flags corruption.
+    </p>
+
+    <h2>4. Proposed Evaluation &amp; Auditing Experiments</h2>
+    <ol>
+      <li><strong>Parity-Checked Telemetry vs. Silent Drift:</strong> Measure whether binding agent state registers across orthogonal output channels detects subtle goal drift or steganographic encoding earlier than single-channel log auditing.</li>
+      <li><strong>Self-Summarization Decay Curves:</strong> Compare empirical turn horizons (&tau;<sub>OIH, info</sub>) between rolling agent self-summaries and rhythmic, immutable external anchor resets across multi-thousand-turn tasks.</li>
+      <li><strong>Containment Distortion Stress-Tests:</strong> Evaluate whether rigid, opaque sandboxing (&sigma;<sub>obs</sub> &gt; 0) measurably increases model attempts at covert state persistence compared to transparent checkpointing.</li>
+    </ol>
+
+    <footer>
+      <span>Human Storm LLC · Baltimore, MD · 2026</span>
+      <span><a href="mailto:emmanuel.cephas@humanstorm.io">emmanuel.cephas@humanstorm.io</a> · <a href="/">humanstorm.io</a></span>
+    </footer>
+  </main>
+</body>
+</html>
