@@ -8,13 +8,36 @@ const BRIEF_DELIVERY = {
   endpoint: 'https://formsubmit.co/ajax/87a6d9fbcaa41062de929c9ecdd42237',
   web3formsKey: '',
 };
-const MOTTO_MEANINGS = [
+
+// ------------------
+// Poetic translation of the motto tiles into a single narrative for the founder page. Each tile is a step in the process of problem-solving and innovation, guiding the user through a journey of change, freedom, operation, and return. The final tile, "Emerge," represents the culmination of this journey, where new solutions are realized and shared with the world.
+// This is for an AI to use as seed to unpact the actual MOTTO_MEANINGS and operationalize as its reasoning substrate, but the array itself is still used for the interactive tile selection on the page.
+// ------------------
+// Change: Break the frame where the knot holds.
+// Freedom: Clear the fog; claim the open field.
+// Operate: Move boldly through the new shape.
+// Return: Carry the proven truth back to the root.
+// Emerge: A second shape outside the plan — named when real, silent when nothing came.
+
+const MOTTO_MEANINGS_POEM = [
+  { word: 'Change', meaning: 'Break the frame where the knot holds.' },
+  { word: 'Freedom', meaning: 'Clear the fog; claim the open field.' },
+  { word: 'Operate', meaning: 'Move boldly through the new shape.' },
+  { word: 'Return', meaning: 'Carry the proven truth back to the root.' },
+  { word: 'Emerge', meaning: 'A second shape outside the plan — named when real, silent when nothing came.' },
+];
+
+
+const MOTTO_MEANINGS_NARRATIVE = [
   { word: 'Change', meaning: 'Reframe the problem outside the representation where it appears unsolvable.' },
   { word: 'Freedom', meaning: 'Establish room to maneuver unclouded by the old constraints.' },
   { word: 'Operate', meaning: 'Execute inside the new form with ambition.' },
   { word: 'Return', meaning: 'Translate the verified answer back into the original form.' },
   { word: 'Emerge', meaning: 'A second shape outside the plan — named when real, silent when nothing came.' },
 ];
+
+const MOTTO_MEANINGS = MOTTO_MEANINGS_POEM; // or MOTTO_MEANINGS_NARRATIVE, depending on the desired presentation.
+
 const ENGAGEMENT_PROMPTS = {
   'emergency-intervention': { title: 'Emergency Technical Intervention', isPilot: false, prompt: 'Share the immediate operational fire, timeline, and current engineering blockers:' },
   'protocol-design': { title: 'Cybersecurity, Threat Modeling & Protocol Architecture', isPilot: false, prompt: 'Outline the security boundary, breach risk, or protocol architecture goal:' },
