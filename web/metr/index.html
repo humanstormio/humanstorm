@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emmanuel Cephas, Jr. — METR Executive Brief</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.55in 0.65in;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111111;
+    background: #ffffff;
+    font-size: 10pt;
+    line-height: 1.42;
+    max-width: 7.2in;
+    margin: 0 auto;
+  }
+
+  /* Top Header Bar */
+  .header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .header-left h1 {
+    font-size: 17pt;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  .header-left .subtitle {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #333333;
+    margin-top: 3px;
+  }
+
+  .header-right {
+    text-align: right;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8pt;
+    line-height: 1.35;
+    color: #222222;
+    flex-shrink: 0;
+  }
+
+  /* Recipient & Metadata Block */
+  .meta-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 14px;
+    font-size: 9.3pt;
+  }
+
+  .recipient {
+    line-height: 1.38;
+    max-width: 4.3in;
+  }
+
+  .date-tag {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8.3pt;
+    font-weight: 700;
+    text-align: right;
+    line-height: 1.4;
+    flex-shrink: 0;
+    border-left: 1.5px solid #cccccc;
+    padding-left: 12px;
+  }
+
+  /* Subject Banner */
+  .subject-line {
+    background: #f4f4f4;
+    border-left: 3.5px solid #000000;
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: 9.5pt;
+    margin-bottom: 14px;
+  }
+
+  /* Body Copy */
+  p {
+    margin-bottom: 10px;
+  }
+
+  .pillars {
+    margin: 10px 0 12px 0;
+    list-style: none;
+  }
+
+  .pillars li {
+    margin-bottom: 9px;
+    padding-left: 12px;
+    border-left: 1.5px solid #888888;
+  }
+
+  .pillars li strong {
+    color: #000000;
+  }
+
+  .mono-inline {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8.8pt;
+    font-weight: 700;
+  }
+
+  /* Bottom Split: Wet-Ink Signature (Left) + Strategic QR Module (Right) */
+  .bottom-grid {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .signature-zone {
+    flex: 1;
+  }
+
+  .wet-ink-space {
+    height: 4.4em; /* ~4 empty lines for physical pen signature */
+  }
+
+  .sig-name {
+    font-weight: 800;
+    font-size: 10.5pt;
+    border-top: 1px solid #cccccc;
+    padding-top: 4px;
+    display: inline-block;
+    min-width: 220px;
+  }
+
+  .sig-title {
+    font-size: 8.5pt;
+    color: #333333;
+    margin-top: 2px;
+  }
+
+  /* Tactical QR Verification Card */
+  .qr-card {
+    width: 3.35in;
+    border: 1.5px solid #000000;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .qr-card-header {
+    background: #000000;
+    color: #ffffff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qr-card-body {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .qr-image {
+    width: 0.95in;
+    height: 0.95in;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .qr-meta {
+    font-size: 7.8pt;
+    line-height: 1.32;
+  }
+
+  .qr-meta .qr-title {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-size: 8.2pt;
+    margin-bottom: 3px;
+  }
+
+  .qr-meta .qr-url {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 7pt;
+    font-weight: 700;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Emmanuel Cephas, Jr.</h1>
+      <div class="subtitle">Systems Architect · AI Coherence &amp; Loss-of-Control Resilience</div>
+    </div>
+    <div class="header-right">
+      Baltimore, MD · United States Citizen<br>
+      emmanuel.cephas@humanstorm.io<br>
+      +1.443.768.4642 · <strong>humanstorm.io/founder</strong>
+    </div>
+  </div>
+
+  <div class="meta-block">
+    <div class="recipient">
+      <strong>Model Evaluation and Threat Research (METR)</strong><br>
+      Attn: Jason Kikta (CISO), Rif A. Saurous (CTO), &amp; Recruiting<br>
+      2301 Durant Ave · Berkeley, CA 94704
+    </div>
+    <div class="date-tag">
+      Date: December 28, 2026<br>
+      Ref: Embedded Assessments / GEI
+    </div>
+  </div>
+
+  <div class="subject-line">
+    Subject: Systems Architecture, Embedded Verification &amp; Out-of-Band Loss-of-Control Resilience
+  </div>
+
+  <p>To the METR Technical Leadership and Recruiting Team,</p>
+
+  <p>I am enclosing my curriculum vitae following my recent submissions for <strong>Member of Technical Staff (Embedded Assessments)</strong> and the <strong>General Expression of Interest</strong>. METR’s embedded evaluations—deploying small, high-trust teams inside frontier labs to stress-test unfamiliar codebases, audit monitoring systems, and model loss-of-control risks—mirror both my operational track record and my independent research.</p>
+
+  <ul class="pillars">
+    <li><strong>Loss-of-Control &amp; Risk Modeling (NASA Goddard &amp; SSA):</strong> Over seven years as Continuity of Operations Planning (COOP) Chief Systems Engineer at NASA Goddard (Code 580), I authored the Software Engineering Division's Devolution Plan governing authority transfer and operational fallback when primary leadership or infrastructure is incapacitated. At the Social Security Administration, I architected end-to-end verification harnesses and built a mathematical model of test coverage over time to quantify operational risk.</li>
+    <li><strong>Autonomous Embedded Engineering (T. Rowe Price):</strong> Deployed as an autonomous embedded engineer rotating across internal teams during enterprise IT modernization—given full discretion to audit unfamiliar systems, identify failure points, build custom test automation frameworks, integrate automated CI/CD gates, and report findings directly to leadership before rotating to the next team.</li>
+    <li><strong>AI Coherence &amp; Out-of-Band Attestation:</strong> Co-author of a peer-reviewed <em>Physical Review E</em> paper applying network theory to granular physics, and independent AI researcher modeling long-horizon reasoning decay, unanchored self-summarization collapse, and cross-session symbolic state transfer without transcript replay. In parallel, I invented <strong>ARO24</strong>—a patent-pending, zero-CapEx power telemetry appliance anchored in Android Keystore Trusted Execution Environments (TEE) and RSA-PSS signatures, validated live across 30+ power outages in West Africa.</li>
+  </ul>
+
+  <p>I am based in Baltimore, MD, and am fully flexible across embedded lab travel, Bay Area relocation, Washington, D.C. policy/technical roles, remote/hybrid arrangements, or specialized technical contracting. Full founder dossier: <span class="mono-inline">https://humanstorm.io/founder</span></p>
+
+  <div class="bottom-grid">
+    <div class="signature-zone">
+      <div>Sincerely,</div>
+      <div class="wet-ink-space"></div>
+      <div class="sig-name">Emmanuel Cephas, Jr.</div>
+      <div class="sig-title">Founder &amp; Principal Systems Architect · Human Storm LLC</div>
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-card-header">
+        <span>Out-of-Band Verification</span>
+        <span>ARO24</span>
+      </div>
+      <div class="qr-card-body">
+        <img src="qr.svg" alt="ARO24 Live Demo QR Code" class="qr-image">
+        <div class="qr-meta">
+          <div class="qr-title">Live Bench Demo</div>
+          Hardware-attested state transition &amp; real-time global mapping. Zero local IT dependency.
+          <div class="qr-url">humanstorm.io/#aro24-pilot</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
