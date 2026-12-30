@@ -115,6 +115,10 @@ const mottoTiles = document.querySelectorAll('.motto-tile'), mottoMeaningEls = d
 function selectMotto(i) { mottoTiles.forEach(t => t.classList.toggle('is-active', Number(t.getAttribute('data-motto-idx')) === i)); const item = MOTTO_MEANINGS[i]; if (item) mottoMeaningEls.forEach(el => el.innerHTML = `<span class="motto-meaning-word">${item.word}:</span> ${item.meaning}`); }
 mottoTiles.forEach(t => { const i = Number(t.getAttribute('data-motto-idx')); t.addEventListener('click', () => selectMotto(i)); t.addEventListener('mouseenter', () => selectMotto(i)); });
 
+// Ensure the first motto is selected and its meaning is rendered from the source array on load.
+selectMotto(0);
+
+
 // Audio (simplified, keeps oscilloscope if present)
 const mantraAudio = $('mantra-audio'), audioToggleBtn = $('audio-toggle-btn');
 let isAudioPlaying = false, audioCtx = null, analyserNode = null, scopeBuffer = null, scopeRafId = null;

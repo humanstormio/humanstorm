@@ -31,7 +31,7 @@
   <meta name="description"
     content="Human Storm LLC (Baltimore, MD, USA) — Senior software engineering, reliability & systems architecture, Software Developer Engineer in Test (SDET) Architect / Test automation Architect, edge telemetry (ARO24), Controlled Disclosure Protocol (CDP selective data reveal), and bot attestation (RAP BATTLE). 15+ years across NASA Goddard (COOP Chief Systems Engineer), SSA, T. Rowe Price, and Under Armour; led by Emmanuel Cephas, Jr." />
 
-  
+
 
   <!-- END AI & SEARCH DISCOVERY METADATA -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +84,8 @@
         <button type="button" data-nav="origin" data-view="founder">Origin</button>
         <button type="button" data-nav="work" data-view="founder">Work</button>
         <button type="button" data-nav="available" data-view="founder">Available</button>
-        <button type="button" data-nav="method" data-view="founder">Motto</button>
+        <button type="button" data-nav="method" data-view="founder">Method</button>
+        <button type="button" data-nav="motto" data-view="founder">Motto</button>
         <button type="button" data-nav="contact" data-view="founder">Contact</button>
       </nav>
 
@@ -115,6 +116,9 @@
           <span>Available</span><span aria-hidden="true">→</span>
         </button>
         <button type="button" class="mobile-drawer-link" data-nav="method" data-view="founder">
+          <span>Method</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="motto" data-view="founder">
           <span>Motto</span><span aria-hidden="true">→</span>
         </button>
         <button type="button" class="mobile-drawer-link" data-nav="contact" data-view="founder">
@@ -525,6 +529,9 @@
               Cryptographic selective-reveal protocol engineered for regulated, audit-bound, or adversarial disclosure
               contexts.
             </p>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+              Request pilot brief →
+            </span>
           </button>
 
           <button type="button" class="available-card" data-brief="rap-battle">
@@ -534,11 +541,14 @@
                 <span class="card-arrow" aria-hidden="true">↗</span>
               </div>
               <span class="domain-tag">Cybersecurity · Bot &amp; Fraud Defense</span>
-              <h3 class="card-title">R.A.P. B.A.T.T.L.E. Protocol</h3>
+              <h3 class="card-title">R.A.P. &nbsp;B.A.T.T.L.E. Protocol</h3>
             </div>
             <p class="card-summary">
-              Bots speak smooth; prove the hand.
+              <em>Bots speak smooth; prove the hand.</em>
             </p>
+            <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+              Request pilot brief →
+            </span>
           </button>
         </div>
       </div>
@@ -563,8 +573,39 @@
       </div>
     </section>
 
-    <!-- 4. OPERATING MOTTO & METHOD -->
+    <!-- 4. OPERATING METHOD -->
     <section id="method" class="section-band">
+      <div class="motto-wrap">
+        <p class="eyebrow">Method</p>
+
+        <div class="method-card">
+          <p class="quote-text">“I created my own code to follow.”</p>
+          <p class="quote-attrib">E.C.</p>
+
+          <div class="method-divider"></div>
+
+          <p class="method-statement">
+            “When a problem can't be solved in its current form, <strong>CHANGE</strong> the representation. Find
+            <strong>FREEDOM</strong> in the new shape where the solution becomes visible. <strong>OPERATE</strong>
+            there. Then <strong>RETURN</strong> — with the answer.”
+          </p>
+
+          <div class="audio-controls">
+            <audio id="mantra-audio" preload="none" src="../mantra.mp3"></audio>
+            <button type="button" id="audio-toggle-btn" class="btn-secondary cta-sweep">
+              <span id="audio-btn-icon" aria-hidden="true">▶</span>
+              <span id="audio-btn-label">Hear me say it</span>
+            </button>
+            <div id="voice-scope-wrap" class="voice-scope-wrap hidden" aria-hidden="true">
+              <canvas id="voice-scope" class="voice-scope-canvas"></canvas>
+            </div>
+            <p id="audio-status" class="audio-status hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. OPERATING MOTTO -->
+    <section id="motto" class="section-band">
       <div class="motto-wrap">
         <p class="eyebrow">Motto</p>
 
@@ -592,39 +633,12 @@
         </div>
 
         <p class="motto-meaning" id="motto-meaning">
-          <span class="motto-meaning-word">Change:</span> Reframe the problem outside the representation where it
-          appears unsolvable.
+          <span class="motto-meaning-word">Change:</span>
         </p>
-      </div>
-
-      <div class="method-card">
-        <p class="quote-text">“I created my own code to follow.”</p>
-        <p class="quote-attrib">E.C.</p>
-
-        <div class="method-divider"></div>
-
-        <p class="eyebrow-muted">Method</p>
-        <p class="method-statement">
-          “When a problem can't be solved in its current form, <strong>CHANGE</strong> the representation. Find
-          <strong>FREEDOM</strong> in the new shape where the solution becomes visible. <strong>OPERATE</strong>
-          there. Then <strong>RETURN</strong> — with the answer.”
-        </p>
-
-        <div class="audio-controls">
-          <audio id="mantra-audio" preload="none" src="../mantra.mp3"></audio>
-          <button type="button" id="audio-toggle-btn" class="btn-secondary cta-sweep">
-            <span id="audio-btn-icon" aria-hidden="true">▶</span>
-            <span id="audio-btn-label">Hear me say it</span>
-          </button>
-          <div id="voice-scope-wrap" class="voice-scope-wrap hidden" aria-hidden="true">
-            <canvas id="voice-scope" class="voice-scope-canvas"></canvas>
-          </div>
-          <p id="audio-status" class="audio-status hidden" aria-live="polite"></p>
-        </div>
       </div>
     </section>
 
-    <!-- 5. ORIGIN, TRAJECTORY & WHAT I BUILD NOW -->
+    <!-- 6. ORIGIN, TRAJECTORY & WHAT I BUILD NOW -->
     <section id="origin" class="section-band">
       <p class="eyebrow">Background &amp; Architecture</p>
       <h2 class="section-title">Origin, Trajectory &amp; Current Systems</h2>
@@ -673,7 +687,8 @@
             <a href="https://arxiv.org" target="_blank" rel="noopener noreferrer" class="inline-link">Physical Review
               E</a>,
             and I later earned a
-            <a href="https://spacegrant.org" target="_blank" rel="noopener noreferrer" class="inline-link">John Mather Nobel
+            <a href="https://spacegrant.org" target="_blank" rel="noopener noreferrer" class="inline-link">John Mather
+              Nobel
               Scholar Award</a>
             from Nobel Laureate
             <a href="https://nasa.gov" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. John C.

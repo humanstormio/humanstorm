@@ -158,6 +158,7 @@
         <button type="button" data-nav="company-pilots" data-view="company">Pilots</button>
         <button type="button" data-nav="company-advisory" data-view="company">Advisory</button>
         <button type="button" data-nav="company-method" data-view="company">Method</button>
+        <button type="button" data-nav="company-motto" data-view="company">Motto</button>
         <button type="button" data-brief="other">Contact</button>
         <button type="button" id="nav-to-founder-btn">Founder →</button>
       </nav>
@@ -197,6 +198,9 @@
         </button>
         <button type="button" class="mobile-drawer-link" data-nav="company-method" data-view="company">
           <span>Method</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-drawer-link" data-nav="company-motto" data-view="company">
+          <span>Motto</span><span aria-hidden="true">→</span>
         </button>
         <button type="button" class="mobile-drawer-link" data-brief="other">
           <span>Contact</span><span aria-hidden="true">→</span>
@@ -362,10 +366,9 @@
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <span class="domain-tag">Cybersecurity · Bot &amp; Fraud Defense</span>
-            <h3 class="card-title">R.A.P. B.A.T.T.L.E. Protocol</h3>
+            <h3 class="card-title">R.A.P. &nbsp;B.A.T.T.L.E. Protocol</h3>
             <p class="card-summary">
-              Bots speak smooth; prove the hand.
-              entropy to separate human agency from automated bots.
+              <em>Bots speak smooth; prove the hand.</em>
             </p>
           </div>
           <span style="margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
@@ -466,12 +469,44 @@
       </div>
     </section>
 
-    <!-- 3. Operating Motto & Method section -->
+     <!-- 4. OPERATING METHOD -->
     <section id="company-method" class="section-band">
       <div class="motto-wrap">
-        <p class="eyebrow">Operating Motto</p>
+        <p class="eyebrow">Method</p>
 
-        <div class="motto-grid">
+        <div class="method-card">
+          <p class="quote-text">“I created my own code to follow.”</p>
+          <p class="quote-attrib">E.C.</p>
+
+          <div class="method-divider"></div>
+
+          <p class="method-statement">
+            “When a problem can't be solved in its current form, <strong>CHANGE</strong> the representation. Find
+            <strong>FREEDOM</strong> in the new shape where the solution becomes visible. <strong>OPERATE</strong>
+            there. Then <strong>RETURN</strong> — with the answer.”
+          </p>
+
+          <div class="audio-controls">
+            <audio id="mantra-audio" preload="none" src="../mantra.mp3"></audio>
+            <button type="button" id="audio-toggle-btn" class="btn-secondary cta-sweep">
+              <span id="audio-btn-icon" aria-hidden="true">▶</span>
+              <span id="audio-btn-label">Hear me say it</span>
+            </button>
+            <div id="voice-scope-wrap" class="voice-scope-wrap hidden" aria-hidden="true">
+              <canvas id="voice-scope" class="voice-scope-canvas"></canvas>
+            </div>
+            <p id="audio-status" class="audio-status hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 5. OPERATING MOTTO -->
+    <section id="company-motto" class="section-band">
+      <div class="motto-wrap">
+        <p class="eyebrow">Motto</p>
+
+        <div class="motto-grid" id="motto-grid">
           <button type="button" class="motto-tile is-active" data-motto-idx="0">
             <span class="motto-idx">01</span>
             <span class="motto-word">Change</span>
@@ -494,23 +529,8 @@
           </button>
         </div>
 
-        <p class="motto-meaning">
-          <span class="motto-meaning-word">Change:</span> Reframe the problem outside the representation where it
-          appears unsolvable.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <p class="quote-text">“I created my own code to follow.”</p>
-        <p class="quote-attrib">E.C.</p>
-
-        <div class="method-divider"></div>
-
-        <p class="eyebrow-muted">Method</p>
-        <p class="method-statement">
-          “When a problem can't be solved in its current form, <strong>CHANGE</strong> the representation. Find
-          <strong>FREEDOM</strong> in the new shape where the solution becomes visible. <strong>OPERATE</strong>
-          there. Then <strong>RETURN</strong> — with the answer.”
+        <p class="motto-meaning" id="motto-meaning">
+          <span class="motto-meaning-word">Change:</span>
         </p>
       </div>
     </section>
