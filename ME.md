@@ -1,0 +1,1 @@
+> I don't fit cleanly into "software engineer," "physicist," "hardware founder," or "cybersecurity executive" because I operate one layer beneath all of them — at the physical and game-theoretic boundary where bits meet atoms and human intent.
